@@ -6,166 +6,297 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
   <meta name="color-scheme" content="light">
-  <title>Harnathka &amp; Agarwal · The Family Archive</title>
+  <title>The Harnathka and Agarwal Family Archive</title>
   <link rel="stylesheet" href="style.css">
   <script src="people.js" defer></script>
   <script src="history.js" defer></script>
   <script src="records.js" defer></script>
   <script src="places-work.js" defer></script>
   <script src="verification.js" defer></script>
+  <script src="hindi.js" defer></script>
+  <script src="narration.js" defer></script>
+  <script src="papers.js" defer></script>
+  <script src="archives.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="land.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-hi="मुख्य सामग्री पर जाएँ">Skip to content</a>
   <header class="header">
-    <div class="header-inner wrap">
-      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">✳</span> The Family Archive</a>
-      <nav aria-label="Main navigation">
-        <a href="#overview" aria-current="location">Overview</a><a href="#family-tree">Family tree</a><a href="#evidence">Evidence</a><a href="#timeline">Timeline</a><a href="#businesses">Businesses</a><a href="#work">Work</a><a href="#land">Land &amp; maps</a><a href="#sources">Sources</a>
-      </nav>
-      <button id="search-open" class="search-trigger" type="button"><span data-icon="search"></span><span>Search</span></button>
+    <div class="wrap header-line">
+      <a class="brand" href="#overview"><span data-icon="album"></span><span data-hi="हमारा परिवार">Our family</span></a>
+      <div class="header-controls">
+        <div class="language" role="group" aria-label="Read in" data-hi-label="पढ़ने की भाषा">
+          <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+        <button id="search-open" class="search-trigger" type="button" aria-label="Search the archive" data-hi-label="अभिलेख में खोजें"><span data-icon="search"></span><span class="search-word" data-hi="खोजें">Search</span></button>
+      </div>
     </div>
+    <nav class="wrap main-nav" aria-label="Main navigation" data-hi-label="मुख्य मेनू">
+      <a href="#overview" aria-current="page" data-hi="घर">Home</a>
+      <a href="#family-tree" data-hi="परिवार">Family</a>
+      <a href="#land" data-hi="ज़मीन">Land</a>
+      <a href="#timeline" data-hi="इतिहास">History</a>
+      <a href="#businesses" data-hi="कारोबार">Businesses</a>
+      <a href="#open-questions" data-hi="सवाल">Questions</a>
+    </nav>
   </header>
-  <main id="main" class="wrap">
-    <section id="overview" aria-label="Family archive overview">
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="archive-page" id="overview" aria-labelledby="overview-title">
       <div class="hero">
         <div class="hero-copy">
-          <h1>Harnathka <em>&amp;</em><br>Agarwal</h1>
-          <p>From Chapoli, Rajasthan to Alamnagar, Bihar</p>
-          <div class="hero-actions">
-            <a class="button button-cream" href="#family-tree">Explore the family tree <span data-icon="arrow"></span></a>
-            <a class="button button-outline" href="#sources">View sources</a>
-          </div>
+          <h1 id="overview-title" data-hi="हरनाथका और अग्रवाल परिवार">The Harnathka and Agarwal family</h1>
+          <p data-hi="हमारा घर आलमनगर में है। घर के बड़े राजस्थान के छापोली गाँव को अपना पुश्तैनी गाँव बताते हैं।">Our home is in Alamnagar. Our elders trace the family back to Chapoli in Rajasthan.</p>
+          <div class="guide-slot" data-guide="overview"></div>
         </div>
-        <span class="art-caption">Illustration inspired by Rajasthan</span>
+        <figure class="hero-art">
+          <img width="1600" height="900" src="assets/chapoli-illustration.webp" alt="Illustration of Rajasthan homes and lanes" data-hi-alt="राजस्थान के घरों और गलियों का चित्र">
+          <figcaption data-hi="राजस्थान से प्रेरित चित्र">Illustration inspired by Rajasthan</figcaption>
+        </figure>
       </div>
+      <div class="home-links">
+        <a href="#family-tree"><span data-icon="tree"></span><span><strong data-hi="परिवार देखें">Family tree</strong><small data-hi="किसका किससे रिश्ता है।">See how we are related.</small></span><span data-icon="arrow"></span></a>
+        <a href="#land"><span data-icon="map"></span><span><strong data-hi="प्लॉट खोजें">Find a plot</strong><small data-hi="नाम, खाता या खेसरा से खोजें।">Search by name, khata, or plot number.</small></span><span data-icon="arrow"></span></a>
+        <a href="#open-questions"><span data-icon="question"></span><span><strong data-hi="बाकी सवाल">Family questions</strong><small data-hi="जो बातें अभी पता करनी हैं।">See what we still need to find out.</small></span><span data-icon="arrow"></span></a>
+      </div>
+      <div class="section-links"><a href="#documented" data-hi="कागज़ों से पक्की हुई बातें">Confirmed family history</a><a href="#sources" data-hi="पुराने कागज़ और सूचियाँ">Papers and voter lists</a></div>
       <dl class="facts">
-        <div><dt>Ancestral village</dt><dd>Chapoli, Rajasthan</dd></div>
-        <div><dt>Bihar settlement</dt><dd>Alamnagar, Madhepura</dd></div>
-        <div><dt>Gotra</dt><dd>Garg</dd></div>
-        <div><dt>Kuldevi</dt><dd>Sakrai Wali Shakambhari Mata</dd></div>
+        <div><dt data-hi="परिवार की बताई जड़ें">Ancestral village</dt><dd><a href="#chapoli" data-hi="छापोली, राजस्थान">Chapoli, Rajasthan</a></dd></div>
+        <div><dt data-hi="बिहार में घर">Bihar home</dt><dd><a href="#places" data-hi="आलमनगर, मधेपुरा">Alamnagar, Madhepura</a></dd></div>
+        <div><dt data-hi="गोत्र">Gotra</dt><dd data-hi="गर्ग">Garg</dd></div>
+        <div><dt data-hi="कुलदेवी">Kuldevi</dt><dd data-hi="सकराय वाली शाकंभरी माता">Sakrai Wali Shakambhari Mata</dd></div>
       </dl>
     </section>
 
-    <section class="section" id="family-tree">
+    <section class="archive-page" id="family-tree" aria-labelledby="family-title">
       <div class="section-head">
-        <div><h2>Family tree</h2><p>Explore each branch, find a relative, and open the records behind their entry.</p></div>
-        <span id="people-count" class="count"></span>
+        <div><h2 id="family-title" data-hi="परिवार की वंशावली">Family tree</h2><p data-hi="शाखा चुनें या नाम खोजें। जानकारी के लिए नाम पर दबाएँ।">Choose a branch or search for a name. Select a person for their details.</p></div>
+        <div class="page-actions"><div class="guide-slot" data-guide="family-tree"></div><a class="button" href="#evidence" data-hi="रिश्तों के दस्तावेज़">Family records</a></div>
       </div>
       <div class="tree-frame">
         <div class="tree-main">
           <div class="tree-tools">
-            <div class="segments" id="branches" aria-label="Family branches">
-              <button type="button" data-branch="prem" aria-pressed="true">Prem Chand</button>
-              <button type="button" data-branch="tara" aria-pressed="false">Tara Chand</button>
-              <button type="button" data-branch="lakhi" aria-pressed="false">Lakhi Ram</button>
+            <div class="segments" id="branches" role="group" aria-label="Family branches" data-hi-label="परिवार की शाखाएँ">
+              <button type="button" data-branch="prem" aria-pressed="true" data-hi="प्रेम चन्द">Prem Chand</button>
+              <button type="button" data-branch="tara" aria-pressed="false" data-hi="तारा चन्द">Tara Chand</button>
+              <button type="button" data-branch="lakhi" aria-pressed="false" data-hi="लखी राम">Lakhi Ram</button>
             </div>
-            <label class="finder"><span data-icon="search"></span><input id="people-search" aria-label="Find a person" type="search" placeholder="Find a person or alternate spelling"></label>
+            <label for="people-search" data-hi="किसी का नाम खोजें">Find a person</label>
+            <div class="finder"><span data-icon="search"></span><input id="people-search" type="search" placeholder="Name or alternate spelling" data-hi-placeholder="नाम या उसकी दूसरी वर्तनी"></div>
+            <p id="people-count" class="count" role="status"></p>
           </div>
-          <div id="tree-list" class="tree-scroll" aria-label="Family members" tabindex="0"></div>
+          <div id="tree-list" class="tree-scroll" aria-label="Family members" data-hi-label="परिवार के सदस्य" tabindex="0"></div>
         </div>
-        <aside class="profile" id="profile" aria-label="Selected family member"></aside>
+        <aside class="profile" id="profile" aria-label="Selected family member" data-hi-label="चुने हुए सदस्य की जानकारी"></aside>
       </div>
-      <details class="legend"><summary>How to read the evidence labels</summary><div><span class="badge record">Record</span> A source names this person or relationship. <span class="badge supported">Supported</span> Sources and household clues agree. <span class="badge family">Family account</span> Reported or confirmed by relatives. <span class="badge open">Open</span> The identification, date or relationship needs further evidence.</div></details>
+      <p class="reading-note"><a href="#open-questions" data-hi="बाकी सवाल देखें">See questions we’re still looking into</a></p>
     </section>
 
-    <section class="section" id="evidence">
+    <section class="archive-page" id="evidence" data-nav="family-tree" aria-labelledby="evidence-title">
       <div class="section-head">
-        <div><h2>Family evidence review</h2><p>Compare the family name, the original record spelling, the relationship field, and the age reported by that source.</p></div>
+        <div><h2 id="evidence-title" data-hi="परिवार के दस्तावेज़">Family records</h2><p data-hi="नाम, उम्र और रिश्ते पढ़ें, जैसे वे दस्तावेज़ में लिखे हैं।">Read names, ages, and relationships as recorded.</p></div>
+        <div class="guide-slot" data-guide="evidence"></div>
       </div>
+      <div class="section-links"><a href="#family-tree" data-hi="वंशावली">Family tree</a><a href="#vital-records" data-hi="जन्म और मृत्यु की खोज">Birth and death search</a><a href="#open-questions" data-hi="बाकी सवाल">Open questions</a></div>
       <div class="source-tools evidence-tools">
-        <label class="finder"><span data-icon="search"></span><input id="evidence-query" type="search" aria-label="Find family evidence" placeholder="Name, Hindi spelling, or record number"></label>
-        <label class="sr-only" for="evidence-filter">Evidence filter</label>
-        <select id="evidence-filter"><option value="">All relatives</option><option value="roll">Original voter records</option><option value="conflict">Open questions and conflicts</option><option value="family">Family account only</option></select>
+        <label class="filter-field"><span data-hi="नाम या दस्तावेज़ नंबर">Name or record number</span><input id="evidence-query" type="search"></label>
+        <label class="filter-field"><span data-hi="किस तरह की जानकारी">Show</span><select id="evidence-filter">
+          <option value="" data-hi="सभी सदस्य">All relatives</option><option value="roll" data-hi="मतदाता सूची">Voter records</option>
+          <option value="conflict" data-hi="जाँच बाकी">Needs verification</option><option value="family" data-hi="परिवार से मिली जानकारी">Family accounts</option>
+        </select></label>
         <span id="evidence-count" class="count" role="status"></span>
       </div>
       <div id="evidence-list" class="evidence-list"></div>
     </section>
 
-    <section class="section" id="timeline">
-      <div class="section-head"><div><h2>Roots &amp; timeline</h2><p>The family’s migration story, the Alamnagar years and the records that remain.</p></div></div>
-      <div class="history-layout"><ol id="timeline-list" class="timeline"></ol><aside id="roots" class="roots"></aside></div>
-      <div class="research"><h3>Birth and death records</h3><div class="land-notes" id="civil-records"></div></div>
+    <section class="archive-page" id="land" aria-labelledby="land-title">
+      <div class="section-head">
+        <div><h2 id="land-title" data-hi="ज़मीन और उसके कागज़">Land and papers</h2><p data-hi="आलमनगर, मधेपुरा · मौजा 72/1">Alamnagar, Madhepura · Mauza 72/1</p><p data-hi="22 प्लॉट की 46 पंक्तियों में नाम और रकबे का मिलान रजिस्टर से हुआ। नक्शे अनुमानित हैं। हर हिस्से की चौहद्दी के लिए बँटवारे का कागज़ चाहिए।">Names and areas match all 46 register entries across 22 plots. Maps are approximate. Exact shares and boundaries require the partition deed.</p></div>
+        <div class="guide-slot" data-guide="land"></div>
+      </div>
+      <div class="parcel-tools">
+        <div class="plot-filters">
+          <label class="filter-field plot-search"><span data-hi="प्लॉट, खाता या नाम">Plot, khata, or name</span><span class="finder"><span data-icon="search"></span><input type="search" id="plot-query" placeholder="For example, 6593 or Binod" data-hi-placeholder="जैसे 6593 या बिनोद"></span></label>
+          <label class="filter-field" id="applicant-filter"><span data-hi="आवेदक चुनें">Applicant</span><select id="plot-person"><option value="" data-hi="सभी आवेदक">All applicants</option></select></label>
+        </div>
+        <div id="plot-filters" class="segments" role="group" aria-label="Filter plots" data-hi-label="प्लॉट छाँटें">
+          <button type="button" data-plot-filter="all" aria-pressed="true" data-hi="सभी प्लॉट">All plots</button>
+          <button type="button" data-plot-filter="shared" aria-pressed="false" data-hi="एक से ज़्यादा आवेदक">Shared plot number</button>
+          <button type="button" data-plot-filter="repeated" aria-pressed="false" data-hi="एक मामले में कई पंक्तियाँ">Multiple rows in one case</button>
+        </div>
+      </div>
+
+      <div class="parcel-workspace">
+        <aside class="parcel-results" aria-labelledby="plot-count">
+          <p id="plot-count" class="count" role="status"></p>
+          <ul id="plot-results"></ul>
+        </aside>
+        <section id="parcel-map" class="parcel-detail" aria-labelledby="plot-heading" tabindex="-1">
+          <div id="map-detail"></div>
+          <div id="plot-map-panel"></div>
+        </section>
+      </div>
+
+      <details class="disclosure" id="plot-details">
+        <summary><span data-hi="सभी दर्ज रकबों की तुलना">Compare all recorded areas</span><span data-icon="chevron"></span></summary>
+        <div class="detail-pad">
+          <p data-hi="100 डिसमिल = 1 एकड़। + का निशान अलग पंक्तियों के बीच है।">100 decimals = 1 acre. A plus sign separates entries in the same case.</p>
+          <div class="table-scroll" tabindex="0" id="comparison-table" aria-label="Plot comparison" data-hi-label="प्लॉट तुलना"></div>
+          <div id="land-summary" class="land-summary"></div>
+          <a class="button" href="assets/partition-plots.csv" download><span data-icon="download"></span><span data-hi="सभी 46 पंक्तियाँ डाउनलोड करें (CSV)">Download all 46 entries (CSV)</span></a>
+        </div>
+      </details>
+
+      <details class="disclosure" id="historic-plot">
+        <summary><span data-hi="पुराना प्लॉट 3002 · खाता 1857">Historical plot 3002 · Khata 1857</span><span data-icon="chevron"></span></summary>
+        <div class="detail-pad">
+          <p data-hi="पुराने रजिस्टर में लखी राम के सामने शून्य रकबा और शिवचन्द्र के सामने 4 डिसमिल दर्ज हैं। प्रारूप खतियान में 8 डिसमिल हैं।">Register II lists zero on Lakhi Ram’s old page and 4 decimals for Shivchandra. The draft khatiyan lists 8 decimals.</p>
+          <div id="historic-survey"></div>
+        </div>
+      </details>
+      <details class="disclosure" id="earlier-land">
+        <summary><span data-hi="पुराने ज़मीन के कागज़ और परिवार के नाम">Earlier land papers and family names</span><span data-icon="chevron"></span></summary>
+        <div id="historical-places" class="land-notes detail-pad"></div>
+      </details>
+      <details class="disclosure" id="draft-accounts">
+        <summary><span data-hi="प्रारूप खतियान · खातों की तुलना">Draft khatiyan accounts</span><span data-icon="chevron"></span></summary>
+        <div class="detail-pad">
+          <p data-hi="सरकारी पोर्टल पर मधेपुरा → उदाकिशुनगंज → आलमनगर → मौजा 72/1 चुनकर खाता नंबर खोजें।">On the government site, choose Madhepura → Udakishunganj → Alamnagar → Mauza 72/1 and search by khata.</p>
+          <div id="draft-land-list" class="evidence-list"></div>
+        </div>
+      </details>
+      <details class="disclosure" id="regional-records">
+        <summary><span data-hi="दूसरे शहरों की ज़मीन की खोज">Other towns and holdings</span><span data-icon="chevron"></span></summary>
+        <div id="regional-land" class="detail-pad"></div>
+      </details>
+      <details class="disclosure" id="official-survey">
+        <summary><span data-hi="सरकारी भू-नक्शा कैसे खोलें">How to open the official survey sheet</span><span data-icon="chevron"></span></summary>
+        <div class="detail-pad">
+          <p data-hi="भू-नक्शा में मधेपुरा → उदाकिशुनगंज → आलमनगर → 0389 आलमनगर (72/1) → Revisional Survey → RS Map चुनें। चुने हुए प्लॉट पर शीट नंबर लिखा है।">In BhuNaksha choose Madhepura → Udakishunganj → Alamnagar → 0389 Alamnagar (72/1) → Revisional Survey → RS Map. Use the sheet number shown on the plot.</p>
+          <a href="https://bhunaksha.bihar.gov.in/index.jsp" target="_blank" rel="noopener noreferrer" class="button" data-hi="सरकारी भू-नक्शा खोलें">Open government BhuNaksha</a>
+        </div>
+      </details>
     </section>
-    <section class="section" id="businesses">
-      <div class="section-head"><div><h2>Family businesses</h2><p>From the cloth shop to agricultural supplies and vehicle dealerships.</p></div></div>
-      <div class="business-highlight" id="featured-businesses"></div>
+
+    <section class="archive-page" id="timeline" aria-labelledby="history-title">
+      <div class="section-head">
+        <div><h2 id="history-title" data-hi="परिवार का इतिहास">Family history</h2><p data-hi="पुराने गाँव, कारोबार और परिवार के दस्तावेज़।">The villages, businesses, and records behind the family story.</p></div>
+        <div class="guide-slot" data-guide="timeline"></div>
+      </div>
+      <div class="section-links"><a href="#chapoli" data-hi="छापोली और गोकुल चन्द">Chapoli and Gokul Chand</a><a href="#places" data-hi="परिवार के स्थान">Family places</a><a href="#vital-records" data-hi="जन्म और मृत्यु की खोज">Birth and death search</a><a href="#sources" data-hi="मूल स्रोत">Sources</a></div>
+      <div class="history-layout"><ol id="timeline-list" class="timeline"></ol><aside id="roots" class="roots"></aside></div>
+      <section class="research" id="vital-records" aria-labelledby="vital-records-heading">
+        <h3 id="vital-records-heading" data-hi="आलमनगर के जन्म और मृत्यु रजिस्टर">Alamnagar birth and death registers</h3>
+        <p data-hi="गोकुल चन्द राम की मूल प्रविष्टि अभी नहीं मिली।">Gokul Chand Ram’s original entry remains unlocated.</p>
+        <details class="disclosure"><summary><span data-hi="क्या मिला और कहाँ पूछें">Search results and offices</span><span data-icon="chevron"></span></summary><div class="land-notes detail-pad" id="civil-records"></div></details>
+        <details class="disclosure">
+          <summary><span data-hi="हिन्दी में पूछताछ का मसौदा">Draft inquiry in Hindi</span><span data-icon="chevron"></span></summary>
+          <div class="detail-pad">
+            <p data-hi="यह एक मसौदा है।">Draft inquiry.</p>
+            <p lang="hi">कृपया बताएं कि आलमनगर थाना या संबंधित ग्राम पंचायत के पुराने जन्म और मृत्यु रजिस्टर किन वर्षों के लिए उपलब्ध हैं और वे किस कार्यालय में रखे हैं। यदि रजिस्टर किसी दूसरे कार्यालय को भेजे गए थे, तो कृपया उस कार्यालय और हस्तांतरण का संदर्भ बताएं।</p>
+            <p lang="hi">मैं गोकुल चन्द राम की प्रविष्टि खोज रहा हूँ। जमीन के अभिलेखों में उनका नाम गौखूल अग्रवाल, गोखूल अग्रवाल और गोकुलचन्द्र अग्रवाल मिलता है। परिवार के अनुसार उनके पिता का नाम गणपत राम (गनपत राम) था और उनके पुत्र प्रेम चन्द तथा तारा चन्द थे। जन्म और मृत्यु का वर्ष तथा स्थान अभी निश्चित नहीं हैं।</p>
+            <p lang="hi">यदि कोई मिलती-जुलती प्रविष्टि मिले, तो कृपया दर्ज नाम और पिता का नाम मूल वर्तनी में, घटना की तारीख और स्थान, रजिस्टर का वर्ष व खंड, पृष्ठ तथा प्रविष्टि क्रमांक बताएं। प्रमाणित उद्धरण पाने की प्रक्रिया और शुल्क की जानकारी भी दें।</p>
+          </div>
+        </details>
+      </section>
+    </section>
+
+    <section class="archive-page" id="chapoli" data-nav="timeline" aria-labelledby="chapoli-title">
+      <div class="section-head">
+        <div><h2 id="chapoli-title" data-hi="गोकुल चन्द राम और छापोली">Gokul Chand Ram and Chapoli</h2><p data-hi="प्रेम चन्द और तारा चन्द के पिता।">Father of Prem Chand and Tara Chand.</p></div>
+        <div class="guide-slot" data-guide="chapoli"></div>
+      </div>
+      <div class="section-links"><a href="#evidence" data-review-person="gokul" data-hi="गोकुल चन्द के दस्तावेज़">Gokul Chand’s records</a><a href="#vital-records" data-hi="जन्म और मृत्यु रजिस्टर">Birth and death registers</a><a href="#places" data-hi="गाँव का नक्शा">Village map</a></div>
+      <div class="land-notes" id="chapoli-facts"></div>
+      <details class="disclosure">
+        <summary><span data-hi="1951 की जनगणना · छापोली के मूल पन्ने">1951 census pages for Chapoli</span><span data-icon="chevron"></span></summary>
+        <div class="detail-pad">
+          <p data-hi="पंक्ति 12 में 480 आबाद मकान, 681 परिवार और 3,687 निवासी दर्ज हैं। 407 लोगों की आजीविका व्यापार पर निर्भर थी।">Row 12 lists 480 occupied houses, 681 households, and 3,687 residents. Commerce supported 407 people, including dependants.</p>
+          <div class="land-notes">
+            <a href="assets/jhu1951-46.jpg" target="_blank" rel="noopener"><span data-hi="मकान और परिवार · छपा पृष्ठ 44">Households · printed page 44</span><img class="scan" loading="lazy" src="assets/jhu1951-46.jpg" alt="1951 Jhunjhunu handbook, Chapoli row 12" data-hi-alt="1951 के झुंझुनू दस्तावेज़ में छापोली, पंक्ति 12"></a>
+            <a href="assets/jhu1951-47.jpg" target="_blank" rel="noopener"><span data-hi="आजीविका · छपा पृष्ठ 45">Occupations · printed page 45</span><img class="scan" loading="lazy" src="assets/jhu1951-47.jpg" alt="Chapoli commerce columns 21 and 22" data-hi-alt="छापोली के व्यापार के कॉलम 21 और 22"></a>
+          </div>
+        </div>
+      </details>
+      <details class="disclosure">
+        <summary><span data-hi="2002 की मतदाता सूची · गोकुल चन्द नाम के छह लोग">2002 voter lists · Six people named Gokul Chand</span><span data-icon="chevron"></span></summary>
+        <div class="detail-pad">
+          <p data-hi="छहों के पिता का नाम गणपत राम से अलग है। उम्र 2002 की सूची के अनुसार है।">All six records give a father’s name different from Ganpat Ram. Ages come from the 2002 rolls.</p>
+          <div class="table-scroll"><table><thead><tr><th scope="col" data-hi="भाग / PDF पृष्ठ">Part / PDF page</th><th scope="col" data-hi="क्रमांक">Serial</th><th scope="col" data-hi="उम्र">Age</th><th scope="col" data-hi="पिता">Father</th></tr></thead><tbody id="chapoli-rows"></tbody></table></div>
+          <p data-hi="भाग 140 के पृष्ठ 24 में गणपत राम का नाम रिश्तेदार के रूप में है। भाग 138–141 में हमारे गोकुल चन्द से संबंध नहीं मिला।">Part 140, page 24 names Ganpat Ram as a relative. Parts 138–141 yielded no matching Gokul–Ganpat pair.</p>
+          <p data-hi="खंडेला के एक उम्मीदवार गोकुल चन्द के पिता गणपतराम थे। 2018 में उनकी उम्र 37 थी।">A Khandela candidate named Gokul Chand had a father named Ganpatram. The candidate was 37 in 2018.</p>
+          <div id="chapoli-parts"></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="archive-page" id="businesses" aria-labelledby="business-title">
+      <div class="section-head">
+        <div><h2 id="business-title" data-hi="परिवार के कारोबार">Family businesses</h2><p data-hi="कपड़े की दुकान, बीज का व्यापार और वाहन एजेंसियाँ।">The cloth shop, agricultural supply businesses, and dealerships.</p></div>
+        <div class="guide-slot" data-guide="businesses"></div>
+      </div>
+      <div class="section-links"><a href="#work" data-hi="सदस्यों के काम">Work and professions</a><a href="#places" data-hi="कारोबार के स्थान">Business locations</a></div>
       <div id="business-list" class="business-list"></div>
     </section>
-    <section class="section" id="work">
-      <div class="section-head"><div><h2>Work &amp; professions</h2><p>Public work profiles, family businesses and past appointments, with links to the sources.</p></div></div>
+
+    <section class="archive-page" id="work" data-nav="businesses" aria-labelledby="work-title">
+      <div class="section-head"><div><h2 id="work-title" data-hi="काम और पेशे">Work and professions</h2></div><div class="guide-slot" data-guide="work"></div></div>
+      <div class="section-links"><a href="#businesses" data-hi="परिवार के कारोबार">Family businesses</a></div>
       <div class="source-tools">
-        <label class="finder"><span data-icon="search"></span><input id="work-query" type="search" aria-label="Search work profiles" placeholder="Search by person, employer or profession"></label>
-        <label class="sr-only" for="work-status">Profile evidence</label>
-        <select id="work-status"><option value="">All findings</option><option value="supported">Documented or family-confirmed</option><option value="open">Possible matches</option></select>
+        <label class="filter-field"><span data-hi="नाम या काम खोजें">Search by name or work</span><input id="work-query" type="search"></label>
+        <label class="filter-field"><span data-hi="किस तरह की जानकारी">Show</span><select id="work-status"><option value="" data-hi="सारी जानकारी">All findings</option><option value="supported" data-hi="परिवार या दस्तावेज़ से मिली जानकारी">Supported findings</option><option value="open" data-hi="संभावित मेल">Possible matches</option></select></label>
         <span class="count" id="work-count" role="status"></span>
       </div>
       <div id="work-list" class="business-list"></div>
-      <p class="small muted">People without a matching public work record still appear in the family tree. Job titles reflect the cited profiles and may change.</p>
     </section>
-    <section class="section" id="land">
-      <div class="section-head"><div><h2>Land records</h2><p>Alamnagar, Madhepura · Mauza 72/1 · Partition deed 3270, 26 April 2023</p></div><a class="button button-border" href="assets/partition-plots.csv" download>Download plots &amp; sheets CSV <span data-icon="download"></span></a></div>
-      <div id="land-summary" class="land-summary"></div>
-      <p class="small muted">Figures are recorded areas in the case schedules. Shared and repeated entries prevent a family-wide acreage or current title conclusion. The certified deed remains outstanding.</p>
-      <div class="parcel-explorer" id="parcel-map">
-        <div class="parcel-head">
-          <div><h3>Find a plot on the survey map</h3><p>Alamnagar 72/1 · Revisional Survey</p></div>
-          <label class="sr-only" for="map-applicant">Map applicant</label><select id="map-applicant"><option value="">All applicants</option></select>
-        </div>
-        <div class="parcel-grid">
-          <div class="parcel-selector">
-            <label>Survey sheet <select id="map-sheet"><option value="">All matching sheets</option></select></label>
-            <label>Khesra <select id="map-plot"></select></label>
-            <div id="map-detail" aria-live="polite"></div>
-          </div>
-          <div id="plot-map-panel"></div>
-        </div>
-        <details class="legend parcel-help"><summary>Open the matching official survey sheet</summary>
-          <p>In BhuNaksha select Madhepura → Udakishunganj → Alamnagar → 0389 Alamnagar (72/1) → Revisional Survey → RS Map. Choose the sheet shown for the selected khesra. Search by plot number or use the labels on the sheet. The official sheets opened during research. The plot-detail panel stalled on the tested searches.</p>
-          <a href="https://bhunaksha.bihar.gov.in/index.jsp" target="_blank" rel="noopener noreferrer">Bihar BhuNaksha ↗</a>
-        </details>
-      </div>
-      <details class="disclosure" id="plot-details"><summary>Explore all 46 schedule entries <span data-icon="chevron"></span></summary>
-        <div class="plot-tools">
-          <label>Applicant <select id="plot-person"><option value="">All applicants</option></select></label>
-          <label>Khata or plot number <input id="plot-query" type="search" placeholder="e.g. 6593"></label>
-          <span id="plot-count" class="count" role="status"></span>
-        </div>
-        <div id="plots" class="table-scroll" tabindex="0" aria-label="Plot schedule"></div>
-      </details>
-      <div id="land-notes" class="land-notes"></div>
-      <div class="research"><h3>Earlier family land entries</h3><div id="historical-places" class="land-notes"></div></div>
-      <div class="research" id="draft-accounts"><h3>Compare draft khatiyan and later entries</h3><p class="muted">Open the Bihar draft khatiyan search and choose Madhepura → Udakishunganj → Alamnagar → mauza 72/1. Search by khata. The draft portal flags possible errors and leaves title questions to the final record.</p><div id="draft-land-list" class="evidence-list"></div></div>
-      <div class="research" id="regional-records"><h3>Where we checked for other holdings</h3><div class="land-notes" id="regional-land"></div></div>
-    </section>
-    <section class="section" id="places">
-      <div class="section-head"><div><h2>Places across the family</h2><p>Ancestral sites, towns and documented business locations. Each map link shows the precision available in the source.</p></div></div>
+
+    <section class="archive-page" id="places" data-nav="timeline" aria-labelledby="places-title">
+      <div class="section-head"><div><h2 id="places-title" data-hi="परिवार से जुड़े स्थान">Family places</h2><p data-hi="गाँव, मंदिर और कारोबार के पते।">Villages, temples, and business addresses.</p></div><div class="guide-slot" data-guide="places"></div></div>
+      <div class="section-links"><a href="#timeline" data-hi="परिवार का इतिहास">Family history</a><a href="#land" data-hi="ज़मीन के नक्शे">Land maps</a></div>
       <div id="place-list" class="business-list"></div>
     </section>
-    <section class="section questions-section" id="open-questions">
-      <div class="section-head"><div><h2>Questions for the family</h2><p>Bring these to your next conversation with an elder.</p></div></div>
-      <div id="question-list" class="questions"></div>
+
+    <section class="archive-page" id="open-questions" aria-labelledby="questions-title">
+      <div class="section-head"><div><h2 id="questions-title" data-hi="परिवार से पूछने के सवाल">Questions for the family</h2><p data-hi="एक सवाल चुनकर घर के बड़ों के साथ पढ़ें।">Choose a question to read with an elder.</p></div><div class="guide-slot" data-guide="open-questions"></div></div>
+      <div class="section-links"><a href="#documented" data-hi="पक्की बातें">Confirmed facts</a><a href="#evidence" data-hi="परिवार के दस्तावेज़">Family records</a></div>
+      <div id="question-list" class="question-list"></div>
+      <section class="research" id="documented" aria-labelledby="documented-title">
+        <h3 id="documented-title" data-hi="कागज़ों से पक्की हुई बातें">Confirmed in the records</h3>
+        <div id="documented-list" class="land-notes"></div>
+      </section>
     </section>
-    <section class="section" id="sources">
-      <div class="section-head"><div><h2>Sources &amp; research notes</h2><p>Open the original record where available. The longer notes explain spelling variants, search limits and conflicting entries.</p></div></div>
+
+    <section class="archive-page" id="sources" data-nav="timeline" aria-labelledby="sources-title">
+      <div class="section-head"><div><h2 id="sources-title" data-hi="स्रोत और पुराने नोट्स">Sources and research notes</h2><p data-hi="नाम, पृष्ठ या जगह से मूल दस्तावेज़ खोजें।">Look up a source by name, page, or place.</p></div><div class="guide-slot" data-guide="sources"></div></div>
+      <p class="reading-note" data-hi="इस कंप्यूटर पर रखे कागज़ बिना इंटरनेट के खुलते हैं। नया रिकॉर्ड देखने के लिए मूल स्रोत खोलें।">Saved copies open without internet on this computer. Check the original for updates.</p>
       <div class="source-tools">
-        <label class="finder"><span data-icon="search"></span><input id="source-query" type="search" aria-label="Search source titles" placeholder="Search by source, register page or place"></label>
-        <label class="sr-only" for="source-type">Source type</label><select id="source-type"><option value="">All source types</option></select>
+        <label><input type="checkbox" id="saved-only"> <span data-hi="सिर्फ़ सहेजे हुए कागज़">Saved copies only</span></label>
+        <label class="filter-field"><span data-hi="स्रोत खोजें">Find a source</span><input id="source-query" type="search"></label>
+        <label class="filter-field"><span data-hi="स्रोत का प्रकार">Source type</span><select id="source-type"><option value="" data-hi="सभी स्रोत">All source types</option></select></label>
         <span class="count" id="source-count" role="status"></span>
       </div>
       <ul id="source-list" class="source-list"></ul>
-      <div class="research"><h3>Full research notes</h3><p class="muted">Earlier notes are preserved as a research snapshot. See the profiles and timeline for the latest family confirmations.</p><div id="research-notes"></div></div>
+      <div class="research"><h3 data-hi="पुराने शोध नोट्स (अंग्रेज़ी)">Earlier research notes (English)</h3><div id="research-notes" lang="en"></div></div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><span class="brand"><span class="brand-mark" aria-hidden="true">✳</span> The Family Archive</span><span>Private family copy · Chapoli &amp; Alamnagar</span><a href="#overview">Back to top ↑</a></div></footer>
+
+  <footer><div class="wrap footer-inner"><span data-hi="पारिवारिक अभिलेख">Family Archive</span><a href="#sources" data-hi="मूल स्रोत">Sources</a><a href="#overview" data-hi="घर पर लौटें">Back to home</a></div></footer>
+
+  <dialog id="survey-dialog" aria-labelledby="survey-title">
+    <div class="dialog-head"><h2 id="survey-title"></h2><button type="button" id="survey-zoom" class="button"><span data-hi="बड़ा करें">Zoom in</span></button><form method="dialog"><button type="submit" class="icon-button" aria-label="Close map" data-hi-label="नक्शा बंद करें"><span data-icon="close"></span></button></form></div>
+    <div class="survey-scroll" tabindex="0" aria-label="Survey image" data-hi-label="सर्वे का नक्शा"><img id="large-survey" alt=""></div>
+  </dialog>
   <dialog id="search-dialog" aria-labelledby="search-title">
-    <div class="dialog-head"><h2 id="search-title">Search the archive</h2><form method="dialog"><button class="icon-button" aria-label="Close search" type="submit"><span data-icon="close"></span></button></form></div>
-    <label class="finder"><span data-icon="search"></span><input id="archive-query" type="search" autocomplete="off" aria-label="Search people, businesses and sources" placeholder="Search people, businesses and sources"></label>
+    <div class="dialog-head"><h2 id="search-title" data-hi="अभिलेख में खोजें">Search the archive</h2><form method="dialog"><button class="icon-button" aria-label="Close search" data-hi-label="खोज बंद करें" type="submit"><span data-icon="close"></span></button></form></div>
+    <label class="filter-field"><span data-hi="नाम, कारोबार, प्लॉट या कागज़">Name, business, plot, or paper</span><input id="archive-query" type="search" autocomplete="off"></label>
     <div id="archive-results" aria-live="polite"></div>
   </dialog>
   <dialog id="profile-dialog" aria-labelledby="mobile-profile-title">
-    <div class="dialog-head"><h2 id="mobile-profile-title">Family member</h2><form method="dialog"><button class="icon-button" aria-label="Close profile" type="submit"><span data-icon="close"></span></button></form></div>
+    <div class="dialog-head"><h2 id="mobile-profile-title" data-hi="परिवार का सदस्य">Family member</h2><form method="dialog"><button class="icon-button" aria-label="Close profile" data-hi-label="जानकारी बंद करें" type="submit"><span data-icon="close"></span></button></form></div>
     <div id="mobile-profile"></div>
   </dialog>
+  <noscript><p class="wrap">Turn on JavaScript to open the family tree, land papers, and language controls.</p></noscript>
 </body>
 </html>

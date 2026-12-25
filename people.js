@@ -15,7 +15,7 @@ window.PEOPLE = [
     "branch": "prem",
     "role": "Great-grandfather",
     "status": "record",
-    "notes": "The joint Alamnagar Register II entry 5/7457 names Gokhul Agarwal as father of Prem Chand and Tara Chand. Prem’s individual page repeats Gokhul Agarwal, and Tara’s page names Gokul Chand Agarwal. The family’s account of Ganpat as Gokul’s father replaced an earlier recollection of Govind Chand.",
+    "notes": "Alamnagar Register II names Gokul Chand as the father of Prem Chand and Tara Chand. The family identifies Ganpat Ram as Gokul’s father.",
     "refs": [
       "5/7457",
       "5/7458",
@@ -80,7 +80,7 @@ window.PEOPLE = [
     "role": "Son named in the 2003 electoral roll",
     "status": "record",
     "date": "23 in the 2003 roll",
-    "notes": "The original roll 52/805 names Vinod Agarwal as father. The family has not identified him by this name. His link to Sonu and Jonu is unknown.",
+    "notes": "The original roll, part 52 serial 805, names Vinod Agarwal as father and records age 23 in 2003. His identity in the family still needs confirmation.",
     "aliases": "मनीष कुमार",
     "refs": [
       "2003 Alamnagar roll · Part 52, PDF p. 18"
@@ -164,28 +164,6 @@ window.PEOPLE = [
     ],
     "spouse": "nimisha",
     "aliases": "अमित लाठ"
-  },
-  {
-    "id": "sonu",
-    "name": "Sonu",
-    "branch": "prem",
-    "role": "Son of Binod Kumar",
-    "status": "open",
-    "notes": "The family reports that Sonu died. His formal name and dates are awaiting family confirmation.",
-    "refs": [],
-    "parent": "binod",
-    "date": "Deceased, per family"
-  },
-  {
-    "id": "jonu",
-    "name": "Jonu",
-    "branch": "prem",
-    "role": "Son of Binod Kumar",
-    "status": "open",
-    "notes": "The family reports that Jonu died. His formal name and dates are awaiting family confirmation.",
-    "refs": [],
-    "parent": "binod",
-    "date": "Deceased, per family"
   },
   {
     "id": "ghanshyam",
@@ -360,7 +338,7 @@ window.PEOPLE = [
     "branch": "tara",
     "role": "Son of Tara Chand in the records",
     "status": "record",
-    "notes": "Register II page 54/38 and 2003 electoral entry 52/800 both name Tara Chand as Sushil’s father. The family identifies Shant Devi as his adoptive mother. The adoption instrument and biological parentage are open. The Alamnagar business directory lists Sushil under Jay Ambay Agency and Balaji Distributor.",
+    "notes": "Register II page 54/38 and 2003 electoral entry 52/800 both name Tara Chand as Sushil’s father. The family identifies Shant Devi as his adoptive mother. No adoption paper was found. The Alamnagar business directory lists Sushil under Jay Ambay Agency and Balaji Distributor.",
     "refs": [
       "54/38",
       "ECI historical roll",

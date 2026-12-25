@@ -24,21 +24,33 @@ window.HISTORY = {
       refs: ['5/7457', '5/7458', '4/5941']
     },
     {
-      when: '1951–2000',
-      title: 'Alamnagar’s constituency numbers',
-      body: 'Official reports put Alamnagar at constituency 180 in 1951–52, 102 in 1957, 117 in 1967–72 and 123 in 1977–2000. A secondary listing gives 118 in 1962. The online reports supply candidate totals. Older household rolls may survive with the Madhepura election office or at a designated archive.',
-      refs: ['Bihar CEO 1951', 'ECI 1957', 'Secondary listing, verify with office', 'ECI 1967', 'Bihar CEO 1969', 'ECI 1972', 'Bihar CEO 1977', 'ECI 1980', 'Bihar CEO 1985', 'Bihar CEO 1990', 'ECI 1995', 'Bihar CEO 2000', 'ECI Electoral Rolls Manual, §13.10.3', 'Madhepura election office']
+      when: '1951',
+      title: 'Chapoli appears as village 58',
+      body: 'Jhunjhunu handbook, row 12, printed pages 44–45. Village totals cannot identify a particular household.',
+      refs: ['1951 Chapoli · Households, PDF p. 46','1951 Chapoli · Occupations, PDF p. 47']
     },
     {
-      when: '1981–82',
+      when: '1961–65',
+      title: 'Chapoli and Alamnagar in district records',
+      body: 'The census lists Chhapoli in Jhunjhunu and Alamnagar thana in Saharsa. The Saharsa Gazetteer describes the regional cloth trade and an Alamnagar grain depot. The family shop remains unidentified.',
+      refs: ['1961 census · Chhapoli, p. 60, row 106','1961 Saharsa census handbook · Alamnagar thana','Saharsa · Cloth trade, PDF p. 23','Saharsa · Grain depot, PDF p. 41']
+    },
+    {
+      when: '1951–2000',
+      title: 'Alamnagar’s constituency numbers',
+      body: 'Official reports put Alamnagar at constituency 180 in 1951–52, 102 in 1957, 118 in 1962 (page 137), 117 in 1967–72 and 123 in 1977–2000. The online reports supply candidate totals. Older household rolls may survive with the Madhepura election office or at a designated archive.',
+      refs: ['Bihar CEO 1951', 'ECI 1957', 'Bihar CEO 1962 · p. 137', 'ECI 1967', 'Bihar CEO 1969', 'ECI 1972', 'Bihar CEO 1977', 'ECI 1980', 'Bihar CEO 1985', 'Bihar CEO 1990', 'ECI 1995', 'Bihar CEO 2000', 'ECI Electoral Rolls Manual, §13.10.3', 'Madhepura election office']
+    },
+    {
+      when: '1980s',
       title: 'Prem Chand’s house and the early SP office',
-      body: 'Madhepura district was formed on 9 May 1981. The district lists Abhyanand as its first Superintendent of Police. A 2023 local history describes the early office in rented premises associated with Prem Chand Harnathka near Jeevan Sadan, a house the family recognizes. The contemporary lease and precise occupancy dates remain open.',
-      refs: ['District history', 'SP list', 'Madhepura Abtak, 9 May 2023', 'Madhepura historical article']
+      body: 'Madhepura became a district on 9 May 1981. Madhepura Abtak recalls the SP office in Prem Chand’s rented house next to Jeevan Sadan. By 1989 the office was at the collectorate.',
+      refs: ['Madhepura Abtak · 10 May 2019', 'District history', 'SP list', 'Madhepura Abtak, 9 May 2023', 'Madhepura historical article']
     },
     {
       when: '1984–2007',
       title: 'Handwritten pilgrimage registers',
-      body: 'The Bihar catalog lists Rajendra Sharma volume 20 (1984). FamilySearch displayed an image restriction even after sign-in. Jaipur lists volumes dated 1987, 2004 and 2007. The 1987 image checked was restricted. The Chintpurni reels filmed in 1983 cover Himachal Pradesh. Exact-name searches and the public Gaya directory yielded no direct family link.',
+      body: 'FamilySearch lists a pilgrimage register under Pandit Rajendra Sharma’s name (volume 20, 1984). The pages are restricted. No family entry or connection to this priest has been established.',
       refs: ['FamilySearch pilgrimage collection', 'Pandit Rajendra Sharma, volume 20, labeled 1984', 'Jaipur branch', 'Bhaiyo Sharma’s volume 36', 'Shanti Ram reels filmed in 1983', 'FamilySearch full-text index', 'Gaya Ji panda directory']
     },
     {
@@ -46,6 +58,12 @@ window.HISTORY = {
       title: 'Prem Chand’s death',
       body: 'The family recalls that Prem Chand died before 1999 and was married to Patasi Devi. His birth and death dates remain open. Alamnagar Register II records him and Tara Chand as sons of Gokul Chand.',
       refs: ['5/7457', '5/7458', '4/5941']
+    },
+    {
+      when: '2001',
+      title: 'Chhapoli in the village directory',
+      body: 'Udaipurwati, row 40, village code 00750500. The census lists 10,845 residents.',
+      refs: ['2001 census · Chhapoli, p. 25']
     },
     {
       when: '2002',
@@ -104,84 +122,96 @@ window.HISTORY = {
   ],
   businesses: [
     {
-      name: 'Harnathka Corporation',
+      name: 'Harnathka Corporation', people: ['bimal'],
       place: 'Patna, Bihar',
-      body: 'Bihar’s pesticide licence list row 20 uses Harnathka Corporation as Sulphur Mills’ Patna business address in 2011. The fertiliser list row 15 has the business as a contact address for T. Stanes & Company for 2017–2020. VNR Seeds’ licence also names the premises. These name the licensed companies. The corporation’s proprietor is still unverified.',
-      refs: ['Bihar Agriculture · Pesticide licence list', 'Bihar Agriculture · Fertiliser licence list', 'Bihar Agriculture Department · VNR Seeds licence']
+      body: 'Bimal ran the SP Verma Road office, according to the family. Patna tax records list the firm in 2012–13. The Jakariyapur address also appears in a state memo. The papers do not name the proprietor.',
+      refs: ['Patna West VAT · p. 66, row 246','Patna West VAT · p. 82, row 23','Bihar Agriculture · Jakariyapur memo, p. 1','Super Seeds · Patna business listing','Bihar Agriculture · Pesticide licence list', 'Bihar Agriculture · Fertiliser licence list', 'Bihar Agriculture Department · VNR Seeds licence']
     },
     {
       name: 'Family cloth shop',
       place: 'Alamnagar, Bihar',
-      body: 'The family recalls a cloth shop before its move into seed trading. The shop’s original name, founder and dates remain open. Searches in the Saharsa Gazetteer and trade directories yielded no entry attributable to the family.',
+      body: 'The family sold cloth before switching to seeds. The shop’s original name and dates are unknown.',
       refs: ['1965 Saharsa Gazetteer trade chapter', 'Thacker’s directories for 1940–41', '1951–53']
     },
     {
-      name: 'Mahabir Traders',
+      name: 'Mahabir Traders', people: ['binod'],
       place: 'Alamnagar, Bihar',
-      body: 'The family calls the seeds shop Mahavir Traders. Shriram Farm Solutions lists Mahabir Traders as a dealer in Alamnagar. The business directory associates the same trade name with Binod Kumar Agarwal and gives 1 July 2017 as the indexed registration date.',
-      refs: ['Shriram Farm Solutions', 'Business index']
+      body: 'The family calls the seed shop Mahavir Traders. A 2021–22 listing uses “Mahabir Traders (Binod Agrawal)” for Alamnagar. The local directory gives his name as Binod Kumar Agarwal.',
+      refs: ['Alamnagar · 2021–22, row 1411','Shriram Farm Solutions', 'Business index']
     },
     {
-      name: 'Jay Ambay Agency',
+      name: 'Jay Ambay Agency', people: ['sushil'],
       place: 'Alamnagar, Bihar',
-      body: 'The family recalls Jai Ambey Trader. The local business listing uses Jay Ambay Agency and names Sushil Kumar Harnathka. Two dealer directories list Jay Ambey Agency as a Hero outlet. The spelling and locality make the connection likely. Manufacturer confirmation of ownership remains open.',
+      body: 'The directory names Sushil Kumar Harnathka. The family recalls Jai Ambey Trader. Hero dealer listings use Jay Ambey Agency. The dealership owner is unclear.',
       refs: ['Business index', 'BikeJi', 'a second directory']
     },
     {
-      name: 'Balaji Distributor',
+      name: 'Balaji Distributor', people: ['sushil'],
       place: 'Alamnagar, Bihar',
-      body: 'The business listing names Sushil Kumar Harnathka and gives 1 July 2017 as the indexed registration date. The directory lists Balaji separately from Jay Ambay. Its connection to the Hero showroom remains open.',
+      body: 'The directory lists Sushil Kumar Harnathka from 1 July 2017. This is a separate listing from Jay Ambay Agency.',
       refs: ['Business index']
     },
     {
-      name: 'Harnathka Marketing',
+      name: 'Harnathka Marketing', people: ['ghanshyam'],
       place: 'Ranchi, Jharkhand',
-      body: 'The family confirmed that Ghanshyam Kumar Harnathka operated Harnathka Marketing in Ranchi. His public profile lists the affiliation. A VNR Seeds directory names the firm as a Ranchi contact and Religare lists Minu and Ghanshyam in the same city.',
+      body: 'Ghanshyam ran this business in Ranchi, as the family confirms. His profile and the VNR Seeds directory also list the firm.',
       refs: ['public LinkedIn listing', 'seed company listing', 'Religare row 893']
     },
     {
-      name: 'Tarun Auto Distributor',
+      name: 'Tarun Auto Distributor', people: ['sandeep'],
       place: 'Jamshedpur, Jharkhand',
-      body: 'The family confirmed that Sandeep operated an automobile showroom in Jamshedpur. The Avenue Mail names him as proprietor and Balchand at the August 2024 opening. This was a Joy e-Bike showroom. Tarun’s position in the family comes from family recollection.',
+      body: 'The Avenue Mail names Sandeep as proprietor of the Joy e-Bike showroom. Balchand attended the August 2024 opening.',
       refs: ['The Avenue Mail, 7 August 2024, p. 7', 'Ludlow’s published register p. 75']
     },
     {
-      name: 'Ridhisidhi Agri Power',
+      name: 'Ridhisidhi Agri Power', people: ['binod', 'minu', 'indu', 'nitu'],
       place: 'Alamnagar, Bihar',
-      body: 'A corporate directory shows Binod Kumar Agarwal, Minu Harnathka, Indu Devi Harnathka and Nitu Harnathka appointed as directors on 6 August 2013. The listing establishes a business association.',
+      body: 'The company directory lists these four directors with an appointment date of 6 August 2013.',
       refs: ['Ridhisidhi Agri Power']
     }
   ],
   questions: [
     {
-      title: 'Who was Gokul Chand’s father?',
-      body: 'Family memory names Ganpat Ram. The name Govind Chand came from an earlier recollection. The available Bihar and Rajasthan records have yet to establish the relationship or Ganpat’s father.',
-      refs: ['5/7457', '4/5941', '138', '139', '140', '141']
+      id: 'grandfather-sisters',
+      title: 'Did Prem Chand and Tara Chand have sisters?',
+      body: 'The land papers name both brothers. They do not list all of Gokul Chand’s children. Does anyone remember a sister’s name, married surname or town?',
+      refs: ['5/7457','5/7458','4/5941'],
+      people: ['prem','tara','gokul']
     },
     {
-      title: 'Which names belong to the Lakhi Ram branch?',
-      body: 'The family confirmed that Rameshwar Lal also went by Rameshwar Ram Marwari. Register II names him as Lakkhiram’s father. Ramniwas’s father appears as Lakhi Ram in one land record and Shri Ram in the roll. Lakkhi Prasad and Lakvir Ram occur in other records. The latter names remain distinct pending corroboration. Shivchandra is a likely match for Sochand. Bal Chand’s father remains based on family history.',
-      refs: ['7/7105', '9/3966', '10/911', '14/858', '9/3939', '11/3964', 'ECI historical roll']
+      id: 'gokul-wife',
+      title: 'What was Gokul Chand’s wife’s name?',
+      body: 'An old marriage record, genealogy book or family paper may give her name and village.',
+      refs: [],
+      people: ['gokul']
     },
     {
-      title: 'What did the original adoption papers record?',
-      body: 'The family identifies Shant Devi as Sushil’s adoptive mother. The electoral roll names Tara Chand as Shant’s husband and Sushil’s father. His biological parents and the adoption document are still unverified.',
-      refs: ['ECI historical roll', '54/38', 'Mutation case search']
+      id: 'harnath-ancestor',
+      title: 'Was there an ancestor named Harnath?',
+      body: 'Some records shorten Harnathka to Harnath. A family book or older record naming an ancestor and their children could establish the connection.',
+      refs: ['ECI historical roll' ],
+      people: []
     },
     {
-      title: 'What were Sonu and Jonu’s formal names?',
-      body: 'The family remembers them as Binod’s sons and reports that both died. Their formal names and dates are pending family confirmation.',
-      refs: []
+      id: 'lakhi-branch',
+      title: 'Who was Ramniwas’s father?',
+      body: 'One land register names Lakhi Ram. Another page has Lakkhi Prasad, and the voter roll names Shri Ram. A family paper could clarify which entries belong to him.',
+      refs: ['10/911', '14/858', '2003 Alamnagar roll · Part 51, PDF p. 1'],
+      people: ['ramniwas', 'lakhi']
     },
     {
-      title: 'When did the family settle in Bihar?',
-      body: 'The Chapoli connection is confirmed by the family. The date and migration generation remain unverified. Named Bihar rolls before 2003 were unavailable online in the searches. FamilySearch did not provide readable images for the likely volumes.',
-      refs: ['Madhepura election office', 'FamilySearch support', 'Pandit Rajendra Sharma, volume 20, labeled 1984']
+      id: 'chapoli-migration',
+      title: 'Where did the family live in Chapoli, and when did they move?',
+      body: 'The family remembers Chapoli. An old address, rent receipt or family book could identify the house and help date the move to Bihar.',
+      refs: ['1951 Chapoli · Households, PDF p. 46' ],
+      people: ['ganpat', 'gokul', 'prem']
     },
     {
-      title: 'What can be checked in original documents?',
-      body: 'Historical rent records could date Prem’s house as the early police office. The certified partition deed and schedules could clarify land entries. Earlier or unindexed holdings and current legal title remain open.',
-      refs: ['Madhepura Abtak, 9 May 2023', 'SP list', 'Bihar mutation status', 'Certified-copy service']
+      id: 'cloth-shop',
+      title: 'What was the old cloth shop called?',
+      body: 'The family remembers the shop in Alamnagar. A bill, licence or photo of its sign could give the name, owner and years it operated.',
+      refs: ['Saharsa · Cloth trade, PDF p. 23'],
+      people: []
     }
   ]
 };

@@ -1,4 +1,5 @@
 'use strict';
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const people = window.PEOPLE;
@@ -6,14 +7,41 @@ const { roots, timeline, businesses, questions } = window.HISTORY;
 const plots = window.PLOTS;
 const additions = window.ARCHIVE_ADDITIONS;
 const verification = window.FAMILY_VERIFICATION;
+const hindi = window.ARCHIVE_HINDI || {};
+const narration = window.ARCHIVE_NARRATION || {};
+const peopleById = new Map(people.map(person => [person.id, person]));
 const workFor = new Map(additions.work.map(item => [item.id, item]));
-const personCases = {binod:'395',sushil:'415',ghanshyam:'440',bimal:'455'};
-const nakshaSource = 'Bihar BhuNaksha · Official parcel viewer';
-const sheetSource = 'Naapi · Alamnagar 72/1 map and RS sheet index';
+const personCases = { binod: '395', sushil: '415', ghanshyam: '440', bimal: '455' };
+
+let language = 'en';
+try { language = localStorage.getItem('archive-language') === 'hi' ? 'hi' : 'en'; } catch {}
+const t = (english, translation) => language === 'hi' && translation ? translation : english;
+const localize = (original, translation) => language === 'hi' && translation ? {...original, ...translation} : original;
+const displayedPerson = person => localize(person, hindi.people?.[person.id]);
+const named = person => displayedPerson(person).name;
 const mapURL = query => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query);
 const coordinates = point => point.lat+', '+point.lon;
-const peopleById = new Map(people.map(person => [person.id, person]));
-const statusText = { record: 'Record', supported: 'Supported', family: 'Family account', open: 'Open' };
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+}[char]));
+const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase()
+  .replace(/[०-९]/g, digit => String(digit.charCodeAt(0) - 0x966))
+  .replace(/[़॰]/g, '');
+function fieldMatch(query, ...fields) {
+  const text = normalize(fields.join(' '));
+  return normalize(query).trim().split(/\s+/).every(term => text.includes(term));
+}
+function savedCopy(url) {
+  const [base, page] = url.split('#');
+  const path = window.localPapers[base] || window.localArchives[base];
+  return path && path + (page ? '#'+page : '');
+}
+function ext(url, label, className = '', suffix = '') {
+  const local = savedCopy(url);
+  const copy = local ? '<a class="'+className+'" href="'+escape(local)+'" target="_blank" rel="noopener">'+escape(label)+' · '+t('Saved copy','सहेजी कॉपी')+'</a> ' : '';
+  return (local ? '<span class="copy-pair">' : '')+copy+'<a class="'+(local ? 'original' : className)+'" href="'+escape(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escape(local ? t('Original','मूल स्रोत')+' · '+label : label)+'">'+escape(local ? t('Original','मूल स्रोत') : label)+suffix+'</a>'+(local ? '</span>' : '');
+}
+const empty = text => '<p class="empty">'+escape(text)+'</p>';
 const icons = {
   search: '<circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.3 4.3"/>',
   arrow: '<path d="M4.5 12h14m-5-5 5 5-5 5"/>',
@@ -21,242 +49,404 @@ const icons = {
   download: '<path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   external: '<path d="M13 5h6v6m0-6-9 9M9 5H5v14h14v-4"/>',
+  album: '<path d="M5 4h13a1 1 0 0 1 1 1v15H5a2 2 0 0 1 0-4h14M5 4a2 2 0 0 0-2 2v12M8 7h7m-7 4h5"/>',
+  tree: '<path d="M12 7v4M5 16v-5h14v5"/><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/>',
+  map: '<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/>',
+  question: '<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.6 2.6 0 0 1 5.2 0c0 2.1-2.6 2.1-2.6 4.1M12 17h.01"/>',
+  paper: '<path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6"/>',
+  audio: '<path d="M4 9v6h4l5 4V5L8 9H4Zm12 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>',
 };
 const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
-const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const fieldMatch = (query, ...fields) => {
-  const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase();
-  return normalize(query).trim().split(/\s+/).every(term => normalize(fields.join(' ')).includes(term));
-};
-const initials = name => name.split(/\s+/).slice(0,2).map(part => part[0]).join('');
-const badge = status => '<span class="badge '+status+'">'+statusText[status]+'</span>';
-const empty = text => '<p class="empty">'+escape(text)+'</p>';
-const ext = (url, label, className = '') => '<a class="'+className+'" href="'+escape(url)+'" target="_blank" rel="noopener noreferrer">'+escape(label)+'</a>';
+$$('[data-icon]').forEach(node => { node.innerHTML = icon(node.dataset.icon); });
 
+const statusText = {
+  record: ['Documented', 'कागज़ में दर्ज'],
+  supported: ['Sources agree', 'स्रोतों से मेल'],
+  family: ['Family account', 'परिवार से मिली जानकारी'],
+  open: ['Needs verification', 'जाँच बाकी'],
+};
+function badge(status) {
+  return '<span class="badge '+status+'">'+t(...statusText[status])+'</span>';
+}
+const staticText = $$('[data-hi]').map(node => [node, node.textContent, node.dataset.hi, 'textContent']);
+for (const [attribute, translation] of [['aria-label','data-hi-label'], ['placeholder','data-hi-placeholder'], ['alt','data-hi-alt']]) {
+  for (const node of $$('['+translation+']')) {
+    staticText.push([node, node.getAttribute(attribute), node.getAttribute(translation), attribute]);
+  }
+}
+function translateStatic() {
+  document.documentElement.lang = language;
+  document.title = t('The Harnathka and Agarwal Family Archive', 'हरनाथका और अग्रवाल परिवार के अभिलेख');
+  for (const [node, english, translated, attribute] of staticText) {
+    if (attribute === 'textContent') node.textContent = t(english, translated);
+    else node.setAttribute(attribute, t(english, translated));
+  }
+  $$('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+}
+translateStatic();
+
+const sourceTypeLabels = {
+  'Government records':'सरकारी अभिलेख', 'Maps and survey sheets':'नक्शे और सर्वे शीट',
+  'Professional and education':'काम और शिक्षा', 'Electoral records':'मतदाता सूचियाँ',
+  'History and genealogy':'इतिहास और वंशावली', 'Press and notices':'समाचार और सूचनाएँ',
+  'Business and other sources':'कारोबार और अन्य स्रोत'
+};
 function sourceType(url) {
   if (/bhunaksha|naapi|openstreetmap|mapsofindia/.test(url)) return 'Maps and survey sheets';
   if (/linkedin|blogs\.oracle|xiss|manchester/.test(url)) return 'Professional and education';
-  if (/\.bihar\.gov\.in|biharbhumi|bihar\.nic\.in|egazette\.gov|devasthan/.test(url) && !/ceo/.test(url)) return 'Government records';
   if (/eci\.gov|ceobihar|ceoelection|ulbharyana|voterslist/.test(url)) return 'Electoral records';
   if (/familysearch|censusindia|archive\.org|tourism|gazetteer|cdlib|pinddaan/.test(url)) return 'History and genealogy';
   if (/madhepuraabtak|livehindustan|avenuemail|rnnews|sharpbharat|biharinfratales/.test(url)) return 'Press and notices';
+  if (/\.bihar\.gov\.in|biharbhumi|bihar\.nic\.in|madhepura.nic.in|saharsa.nic.in|crsorgi.gov.in|devasthan|indiacode/.test(url)) return 'Government records';
   return 'Business and other sources';
 }
-function sourceTitle(url, labels) {
+function sourceTitle(labels) {
   const label = labels[0];
   if (/^\d+\/\d+$/.test(label)) return 'Bihar Register II · '+label;
   if (/^13[89]$|^14[01]$/.test(label)) return 'Chapoli 2002 electoral roll · Part '+label;
   const titles = {
-    'company listing': 'Ridhisidhi Agri Power · Corporate directory',
-    'Business index': 'Alamnagar · Trade directory',
-    'public LinkedIn listing': 'Ghanshyam Kumar Harnathka · LinkedIn',
-    'seed company listing': 'VNR Seeds · Harnathka Marketing listing',
-    'a second directory': 'Jay Ambey Agency · Dealer listing',
-    'BikeJi': 'Hero dealers in Madhepura · BikeJi',
-    'SP list': 'Madhepura district · Superintendent of Police list',
-    'District history': 'Madhepura district · Official history',
+    'company listing':'Ridhisidhi Agri Power · Corporate directory',
+    'Business index':'Alamnagar · Trade directory',
+    'public LinkedIn listing':'Ghanshyam Kumar Harnathka · LinkedIn',
+    'seed company listing':'VNR Seeds · Harnathka Marketing listing',
+    'a second directory':'Jay Ambey Agency · Dealer listing',
+    'BikeJi':'Hero dealers in Madhepura · BikeJi',
+    'SP list':'Madhepura district · Superintendent of Police list',
+    'District history':'Madhepura district · Official history'
   };
   return titles[label] || label;
 }
 const sourceRegistry = new Map();
 for (const group of [window.SOURCES, additions.sources, verification.sources]) {
   for (const [url, labels] of Object.entries(group)) {
-    sourceRegistry.set(url, [...new Set([...(sourceRegistry.get(url)||[]), ...labels])]);
+    sourceRegistry.set(url, [...new Set([...(sourceRegistry.get(url) || []), ...labels])]);
   }
 }
 const sourceItems = [...sourceRegistry].map(([url, labels]) => ({
-  url, labels, title: sourceTitle(url, labels), type: sourceType(url), host: new URL(url).hostname
+  url, labels, title: sourceTitle(labels), type: sourceType(url), host: new URL(url).hostname
 }));
 const linkByLabel = new Map();
 for (const source of sourceItems) {
-  for (const label of source.labels) {
-    if (!linkByLabel.has(label)) linkByLabel.set(label, source);
-  }
+  for (const label of source.labels) if (!linkByLabel.has(label)) linkByLabel.set(label, source);
+}
+function displaySourceTitle(source) {
+  const before = 'Bihar Register II · ';
+  const chapoli = 'Chapoli 2002 electoral roll · Part ';
+  if (source.title.startsWith(before)) return t(before,'बिहार रजिस्टर II · ')+source.title.slice(before.length);
+  if (source.title.startsWith(chapoli)) return t(chapoli,'2002 छापोली मतदाता सूची, भाग ')+source.title.slice(chapoli.length);
+  return t(source.title,hindi.sourceTitles?.[source.title]);
 }
 function refs(labels, collapse = false) {
-  const links = [...new Set((labels || []).map(label => linkByLabel.get(label)).filter(Boolean))];
-  if (!links.length) return '';
-  const markup = '<div class="refs">'+links.map(({url,title}) => ext(url, title+' ↗', 'ref')).join('')+'</div>';
-  return collapse && links.length > 3 ? '<details class="legend"><summary>'+links.length+' sources</summary>'+markup+'</details>' : markup;
+  const sources = [...new Set((labels || []).map(label => linkByLabel.get(label)).filter(Boolean))];
+  if (!sources.length) return '';
+  const markup = '<div class="refs">'+sources.map(source =>
+    ext(source.url, displaySourceTitle(source), 'ref', icon('external'))).join('')+'</div>';
+  return collapse && sources.length > 3 ?
+    '<details class="inline-details"><summary>'+t('See all '+sources.length+' sources', 'सभी '+sources.length+' स्रोत देखें')+'</summary>'+markup+'</details>' : markup;
 }
-$$('[data-icon]').forEach(node => { node.innerHTML = icon(node.dataset.icon); });
 
-let branch = 'prem';
-let selected = peopleById.get('gokul') || people[0];
-const personFinder = $('#people-search');
-const tree = $('#tree-list');
-const profile = $('#profile');
-const mobile = matchMedia('(max-width: 660px)');
+const pages = $$('.archive-page');
+const navLinks = $$('.main-nav a');
+const searchDialog = $('#search-dialog');
 const profileDialog = $('#profile-dialog');
+let currentPage;
+function routeArchive({scroll = true, focus = false} = {}) {
+  const hash = location.hash.slice(1);
+  let target = document.getElementById(hash);
+  const person = hash.startsWith('evidence-') && peopleById.get(hash.slice('evidence-'.length));
+  if (!target && person) {
+    evidenceQuery.value = named(person);
+    evidenceFilter.value = '';
+    renderEvidence(person.id);
+    target = document.getElementById(hash);
+  }
+  if (!target && /^plot-\d+-[\d-]+$/.test(hash)) target = $('#parcel-map');
+  const page = target?.closest('.archive-page') || (hash === 'main' ? currentPage : null) || $('#overview');
+  if (page !== currentPage && currentPage) {
+    $$('audio', currentPage).forEach(audio => audio.pause());
+  }
+  for (const section of pages) section.hidden = section !== page;
+  currentPage = page;
+  for (const link of navLinks) {
+    if (link.hash === '#'+(page.dataset.nav || page.id)) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if (target?.closest('details')) {
+    for (let detail = target.closest('details'); detail; detail = detail.parentElement.closest('details')) detail.open = true;
+  }
+  window.dispatchEvent(new Event('archive-route'));
+  if (scroll || focus) requestAnimationFrame(() => {
+    if (page !== currentPage) return;
+    const destination = target || page;
+    if (scroll) destination.scrollIntoView({block:'start'});
+    if (focus && !profileDialog.open && !searchDialog.open) {
+      const heading = destination.matches('h2, h3, main, [tabindex]') ? destination :
+        $('h2, h3, summary', destination) || destination;
+      if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+  });
+}
+function goTo(hash, focus = true) {
+  if (hash !== location.hash) history.pushState(null, '', hash);
+  routeArchive({focus});
+}
+window.addEventListener('hashchange', () => routeArchive());
+
+const mobile = matchMedia('(max-width: 760px)');
+const tree = $('#tree-list');
+const peopleSearch = $('#people-search');
+const profile = $('#profile');
+let selected = peopleById.get('gokul') || people[0];
+let branch = selected.branch;
 const partnerOf = person => people.find(entry => entry.id === person.spouse || entry.spouse === person.id);
 const childrenOf = person => people.filter(entry => entry.parent === person.id);
-const personLink = person => '<button class="person-link" type="button" data-person="'+escape(person.id)+'">'+escape(person.name)+'</button>';
-function line(person, nested = '') {
-  return '<li><button class="person-button" type="button" data-person="'+escape(person.id)+'" aria-pressed="'+(selected.id === person.id)+'"><span class="seal" aria-hidden="true">'+escape(initials(person.name))+'</span><span><strong>'+escape(person.name)+'</strong><small>'+escape(person.role)+'</small></span>'+badge(person.status)+'</button>'+nested+'</li>';
-}
+const personAnchor = (person, className = 'ref') =>
+  '<a class="'+className+'" href="#family-tree" data-profile-link="'+escape(person.id)+'">'+escape(named(person))+'</a>';
+const familyLinks = (ids = []) => ids.length ?
+  '<div class="family-links">'+ids.map(id => personAnchor(peopleById.get(id))).join('')+'</div>' : '';
 function personMatches(query, person) {
   const job = workFor.get(person.id);
-  return fieldMatch(query, person.name, person.aliases, person.role, job?.title, job?.body, ...(verification.roll[person.id] || []));
+  const translation = hindi.people?.[person.id];
+  return fieldMatch(query, person.name, person.role, person.aliases, translation?.name, translation?.role, job?.title, ...(verification.roll[person.id] || []));
+}
+function treeRow(person, nested = '') {
+  const display = displayedPerson(person);
+  return '<li><button class="person-button" type="button" data-person="'+escape(person.id)+'" aria-pressed="'+(selected.id === person.id)+'">'+
+    '<span><strong>'+escape(display.name)+'</strong><small>'+escape(display.role)+'</small></span>'+
+    badge(person.status)+'</button>'+nested+'</li>';
 }
 function renderTree() {
-  const query = personFinder.value.trim();
+  const query = peopleSearch.value.trim();
   const visible = people.filter(person => query ? personMatches(query, person) : person.branch === branch);
   const ids = new Set(visible.map(person => person.id));
   const rendered = new Set();
   function nest(person) {
     rendered.add(person.id);
+    const partner = partnerOf(person);
     const related = visible.filter(candidate => !rendered.has(candidate.id) &&
-      (candidate.parent === person.id || !candidate.parent && candidate.id === partnerOf(person)?.id));
-    return line(person, related.length ? '<ul>'+related.map(nest).join('')+'</ul>' : '');
+      (candidate.parent === person.id || (!candidate.parent && candidate.id === partner?.id)));
+    return treeRow(person, related.length ? '<ul>'+related.map(nest).join('')+'</ul>' : '');
   }
-  const roots = visible.filter(person => !ids.has(person.parent) && !(person.spouse && ids.has(person.spouse)));
-  tree.innerHTML = visible.length ? '<ul class="lineage">'+(query ? visible.map(person => line(person)).join('') :
-    roots.map(person => rendered.has(person.id) ? '' : nest(person)).join('')+
-    visible.filter(person => !rendered.has(person.id)).map(person => nest(person)).join(''))+'</ul>' :
-    empty('No matching names. Try a shorter spelling or another name.');
-  $('#people-count').textContent = (query ? visible.length+' matches' : people.length+' profiles');
+  const branchRoots = visible.filter(person => !ids.has(person.parent) && !(person.spouse && ids.has(person.spouse)));
+  tree.innerHTML = visible.length ? '<ul class="lineage">'+(query ? visible.map(person => treeRow(person)).join('') :
+    branchRoots.map(person => rendered.has(person.id) ? '' : nest(person)).join('')+
+    visible.map(person => rendered.has(person.id) ? '' : nest(person)).join(''))+'</ul>' :
+    empty(t('No matching name. Try another spelling.', 'यह नाम नहीं मिला। दूसरी वर्तनी आज़माएँ।'));
+  $('#people-count').textContent = t(visible.length+' relatives shown', visible.length+' सदस्य दिख रहे हैं');
   $$('#branches button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.branch === branch && !query)));
 }
+function needsCheck(person) {
+  return verification.conflicts.includes(person.id) || person.status === 'open';
+}
+function evidenceLabel(person) {
+  return '<span class="evidence-badges">'+badge(person.status)+
+    (needsCheck(person) && person.status !== 'open' ? badge('open') : '')+'</span>';
+}
 function renderProfile(person) {
+  const display = displayedPerson(person);
   const parent = peopleById.get(person.parent);
   const partner = partnerOf(person);
   const children = childrenOf(person);
-  const rows = [
-    ['Dates', escape(person.date || 'Birth date and age unknown')],
-    ['Also recorded as', escape(person.aliases)],
-    [person.id === 'sushil' ? 'Recorded father' : 'Parent on tree', parent && personLink(parent)],
-    ['Spouse', partner && personLink(partner)],
-    ['Children', children.length ? 'See names and ages below' : '']
-  ].filter(([,value]) => value);
-  return '<div class="profile-heading"><span class="seal" aria-hidden="true">'+escape(initials(person.name))+'</span><div><h3>'+escape(person.name)+'</h3><p class="profile-kicker">'+escape(person.role)+'</p></div></div>'+
-    badge(person.status)+'<p class="profile-story">'+escape(person.notes)+'</p>'+
-    '<dl class="profile-rows">'+rows.map(([title,value]) => '<div><dt>'+title+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'+
-    '<h4>Sources &amp; records</h4>'+(refs(person.refs) || '<p class="small muted">Family account recorded in this archive.</p>')+
-    (children.length ? '<h4>Children in this branch</h4><ul class="child-evidence">'+children.map(child => '<li>'+personLink(child)+' <small>'+escape(child.date || 'Age unknown')+'</small></li>').join('')+'</ul><p class="pc-note">Parentage follows the source or the family account on each profile. Maternal links are shown only where specifically supplied.</p>' : '')+
-    '<p class="small"><a class="ref" data-review-person="'+escape(person.id)+'" href="#evidence">Read the evidence for this person '+icon('arrow')+'</a></p>'+
-    profileAdditions(person);
-}
-function profileAdditions(person) {
-  const work = workFor.get(person.id);
-  const entry = additions.historical.find(item => item.ids.includes(person.id));
   const caseNumber = personCases[person.id];
-  const places = additions.places.filter(place => place.people.includes(person.id));
-  const jobs = work ? '<p><strong>'+escape(work.title)+'</strong> '+badge(work.status)+'</p><p>'+escape(work.body)+'</p>'+refs(work.refs,true) : '<p>No family-linked public work record was established for this profile.</p>';
-  const land = caseNumber ? '<p>Partition case '+caseNumber+' · '+plots.filter(plot=>plot.case_number===caseNumber).length+' schedule entries.</p><a class="button button-border" data-open-land="'+caseNumber+'" href="#parcel-map">Show this person’s land</a>' :
-    entry ? '<p>'+escape(entry.body)+'</p>'+refs(entry.refs)+'<a class="ref" href="#draft-accounts" data-close-profile>Compare earlier land records</a>' :
-    ['bimal','nitu'].includes(person.id) ? '<a class="ref" href="#regional-records" data-close-profile>Patna holding-tax lead</a>' :
-    '<p>No land entry in this person’s own name was linked in the records reviewed.</p>';
-  const placeLinks = places.map(place => ext(mapURL(place.lat == null ? place.query : coordinates(place)), place.name+' ↗','ref')).join(' ');
-  return '<div class="profile-additions"><h4>Work &amp; business</h4>'+jobs+('<h4>Land</h4>'+land)+(person.id==='bimal'?'<p><a class="ref" href="#regional-records" data-close-profile>Patna holding-tax lead</a></p>':'')+
-    (placeLinks ? '<h4>Places</h4><div class="refs">'+placeLinks+'</div>' : '')+'</div>';
+  const earlier = additions.historical.find(item => item.ids.includes(person.id));
+  const relatedQuestions = questions.filter(q => q.people?.includes(person.id));
+  const relatedWork = workFor.get(person.id);
+  const picture = '<div class="profile-heading"><h3>'+escape(display.name)+'</h3><p>'+escape(display.role)+'</p>'+evidenceLabel(person)+'</div>';
+  const info = [
+    [t('Dates','उम्र और तारीख़'), escape(display.date)],
+    [t('Parent','पिता या माता'), parent && personAnchor(parent)+(person.id==='gokul' ? ' '+badge('family') : '')],
+    [t('Spouse','जीवनसाथी'), partner && personAnchor(partner)],
+  ].filter(([,value]) => value);
+  const rows = '<dl class="profile-rows">'+info.map(([title,value]) => '<div><dt>'+title+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
+  const siblings = parent && person.status !== 'open' ? childrenOf(parent).filter(child => child.id !== person.id && child.status !== 'open') : [];
+  const siblingList = siblings.length ? '<h4>'+t('Siblings shown in this branch','इस शाखा के भाई-बहन')+'</h4>'+familyLinks(siblings.map(child=>child.id)) : '';
+  const childList = children.length ? '<h4>'+t('Children in this branch','इस शाखा के बच्चे')+'</h4>'+
+    '<ul class="child-evidence">'+children.map(child =>
+      '<li>'+personAnchor(child)+(displayedPerson(child).date ? '<small>'+escape(displayedPerson(child).date)+'</small>' : '')+'</li>').join('')+'</ul>' : '';
+  const paper = '<details class="inline-details"><summary>'+t('Story and source links','जानकारी और मूल स्रोत')+'</summary><p class="profile-story">'+escape(display.notes)+'</p>'+
+    (person.aliases ? '<p>'+escape(person.aliases)+'</p>' : '')+refs(person.refs)+'</details>';
+  const workLink = relatedWork ? '<a class="button" href="#work" data-work-person="'+escape(person.id)+'">'+t('Work and business','काम और कारोबार')+'</a>' : '';
+  const landLink = caseNumber ?
+    '<a class="button" href="#land" data-open-land="'+caseNumber+'">'+t('Land and papers','ज़मीन और कागज़')+'</a>' :
+    earlier ? '<a class="button" href="#earlier-land">'+t('Earlier land papers','पुराने ज़मीन के कागज़')+'</a>' : '';
+  const questionLink = relatedQuestions.map(q=>'<a class="button" href="#question-'+escape(q.id)+'">'+
+    escape(localize(q,hindi.history.questions[q.id]).title)+'</a>').join('');
+  return picture+rows+siblingList+childList+paper+'<div class="profile-actions">'+
+    '<a class="button" href="#evidence" data-review-person="'+escape(person.id)+'">'+t('Family records','रिश्ते के दस्तावेज़')+'</a>'+
+    landLink+workLink+questionLink+'</div>';
 }
 function selectPerson(id, { open = false, resetSearch = false } = {}) {
   const person = peopleById.get(id);
   if (!person) return;
   selected = person;
   branch = person.branch;
-  if (resetSearch) personFinder.value = '';
-  const previousTop = tree.scrollTop;
+  if (resetSearch) peopleSearch.value = '';
   renderTree();
-  tree.scrollTop = previousTop;
   const markup = renderProfile(person);
   profile.innerHTML = markup;
-  if (resetSearch) {
-    const row = $('.person-button[aria-pressed="true"]', tree);
-    if (row) {
-      const bounds = row.getBoundingClientRect();
-      const viewport = tree.getBoundingClientRect();
-      if (bounds.bottom > viewport.bottom || bounds.top < viewport.top)
-        tree.scrollTop += bounds.top - viewport.top - 12;
-    }
-  }
   if (open && mobile.matches) {
     $('#mobile-profile').innerHTML = markup;
     if (!profileDialog.open) profileDialog.showModal();
+    const heading = $('h3', $('#mobile-profile'));
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
   }
 }
 $('#branches').addEventListener('click', event => {
   const button = event.target.closest('[data-branch]');
   if (!button) return;
-  const first = { prem: 'gokul', tara: 'tara', lakhi: 'lakhi' }[button.dataset.branch];
-  selectPerson(first, { resetSearch: true });
+  selectPerson({prem:'gokul', tara:'tara', lakhi:'lakhi'}[button.dataset.branch], {resetSearch:true});
   tree.scrollTop = 0;
 });
-personFinder.addEventListener('input', renderTree);
-document.addEventListener('click', event => {
+peopleSearch.addEventListener('input', renderTree);
+tree.addEventListener('click', event => {
   const button = event.target.closest('[data-person]');
   if (!button) return;
-  const keep = button.closest('#tree-list');
-  selectPerson(button.dataset.person, { open: true, resetSearch: !keep });
-  if (keep && !mobile.matches) {
-    $('.person-button[aria-pressed="true"]', tree)?.focus({preventScroll:true});
-  }
+  const top = tree.scrollTop;
+  selectPerson(button.dataset.person, {open:true});
+  tree.scrollTop = top;
+  if (!mobile.matches) $('.person-button[aria-pressed="true"]', tree)?.focus({preventScroll:true});
 });
 profileDialog.addEventListener('close', () => {
-  $('.person-button[aria-pressed="true"]', tree)?.focus({preventScroll:true});
+  if (currentPage?.id === 'family-tree') $('.person-button[aria-pressed="true"]', tree)?.focus({preventScroll:true});
 });
 mobile.addEventListener('change', () => { if (!mobile.matches && profileDialog.open) profileDialog.close(); });
-selectPerson(selected.id);
 
-function articles(list) {
-  return list.map(item => '<article><h3>'+escape(item.title)+'</h3><p>'+escape(item.body)+'</p>'+refs(item.refs,true)+'</article>').join('');
+const evidenceQuery = $('#evidence-query');
+const evidenceFilter = $('#evidence-filter');
+const rollLocator = row => '2003 Alamnagar roll · Part '+row[0]+', PDF p. '+row[1];
+function evidenceBody(person) {
+  const display = displayedPerson(person);
+  const row = verification.roll[person.id];
+  const claims = verification.claims[person.id] || [];
+  const parent = peopleById.get(person.parent);
+  const partner = partnerOf(person);
+  const readRelative = row && (row[6] === 'Father' ? t('Father','पिता') :
+    row[6] === 'Husband' ? t('Husband','पति') : t('Relation under review','रिश्ते की जाँच बाकी'));
+  const original = row ? '<div class="record-data"><strong>'+t('2003 voter roll, part '+row[0]+', PDF page '+row[1]+', entry '+row[2],
+    '2003 की मतदाता सूची, भाग '+row[0]+', PDF पृष्ठ '+row[1]+', क्रमांक '+row[2])+'</strong>'+
+    '<dl><dt>'+t('Name as read','पढ़ा गया नाम')+'</dt><dd lang="hi">'+escape(row[3])+'</dd>'+
+    '<dt>'+readRelative+'</dt><dd>'+escape(row[5])+'</dd><dt>'+t('Age in 2003','2003 में दर्ज उम्र')+'</dt><dd>'+row[4]+'</dd></dl>'+
+    refs([rollLocator(row)])+'</div>' : '';
+  const about = claims.map(([heading,body,labels], index) => {
+    const translation = language==='hi' ? hindi.claims?.[person.id]?.[index] : null;
+    return '<div class="evidence-claim"><h4>'+escape(translation?.[0] || heading)+'</h4><p>'+escape(translation?.[1] || body)+'</p>'+refs(labels)+'</div>';
+  }).join('');
+  return '<div class="evidence-content">'+original+
+    (display.date ? '<p><strong>'+t('Dates and ages','उम्र और तारीख़ें')+'</strong> '+escape(display.date)+'</p>' : '')+
+    familyLinks([parent,partner].filter(Boolean).map(relative => relative.id))+
+    (person.aliases ? '<p class="evidence-meta">'+t('Other spellings','दूसरी वर्तनियाँ')+' · '+escape(person.aliases)+'</p>' : '')+
+    '<p class="profile-story">'+escape(display.notes)+'</p>'+about+refs(person.refs)+
+    '<p>'+personAnchor(person,'button')+'</p></div>';
 }
-$('#timeline-list').innerHTML = timeline.map(event => '<li><span class="timestamp">'+escape(event.when)+'</span><h3>'+escape(event.title)+'</h3><p>'+escape(event.body)+'</p>'+refs(event.refs,true)+'</li>').join('');
-$('#roots').innerHTML = articles(roots);
-$('#question-list').innerHTML = articles([
-  ...questions,
-  {title:'Was there an ancestor named Harnath?',body:'The family raised Harnath as a possible distant ancestor. The voter index uses हरनाथ as a shortened surname for known Harnathka relatives. A named entry and an unbroken chain of relationships would be needed to determine whether Harnath was a person in this line.',refs:['ECI historical roll','Pandit Rajendra Sharma, volume 20, labeled 1984']}
-]);
-$('#business-list').innerHTML = businesses.map((business, index) => '<article id="business-'+index+'"><div><span class="timestamp">'+escape(business.place)+'</span><h3>'+escape(business.name)+'</h3></div><div><p>'+escape(business.body)+'</p>'+refs(business.refs,true)+'</div></article>').join('');
-
-const applicants = [
-  ['395','Binod Kumar Agrawal','53/96'], ['415','Sushil Kumar Harnathka','54/38'],
-  ['440','Ghanshyam Harnathka','54/79'], ['455','Bimal Kumar Harnathka','54/80']
-];
-const area = plot => Number(plot.acres)*100+Number(plot.decimals);
-const applicantOptions = applicants.map(([number,name]) => '<option value="'+number+'">'+escape(name)+'</option>').join('');
-const registrarRefs = Object.fromEntries(applicants.map(([number,,ref])=>[number,ref]));
-$('#land-summary').innerHTML = applicants.map(([caseNumber, name, ref]) => {
-  const data = plots.filter(plot => plot.case_number === caseNumber);
-  const acres = Number((data.reduce((total,plot) => total + area(plot), 0)/100).toFixed(5));
-  return '<article'+(['395','415'].includes(caseNumber)?' class="highlight-land"':'')+'><h3>'+escape(name)+'</h3><strong>'+acres+' acres</strong><p class="small muted">Case '+caseNumber+' · '+data.length+' schedule entries</p>'+refs([ref])+
-    '<a class="ref" href="#parcel-map" data-open-land="'+caseNumber+'">See plots '+icon('arrow')+'</a></article>';
-}).join('');
-$('#plot-person').insertAdjacentHTML('beforeend', applicantOptions);
-function renderPlots() {
-  const person = $('#plot-person').value, query = $('#plot-query').value;
-  const visible = plots.filter(plot => (!person || person === plot.case_number) && fieldMatch(query,plot.khata,plot.khesra));
-  $('#plot-count').textContent = visible.length+' of '+plots.length+' entries';
-  const cells = ['applicant','case_number','khata','khesra','acres','decimals'];
-  $('#plots').innerHTML = visible.length ? '<table class="plot-table"><caption class="sr-only">2023 Alamnagar partition schedule</caption><thead><tr>'+
-    ['Applicant','Case','Khata','Plot','Acres','Decimals','Survey'].map(label => '<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+
-    visible.map(plot => '<tr>'+cells.map(cell => '<td>'+escape(plot[cell])+'</td>').join('')+
-    '<td><a class="ref" href="#parcel-map" data-open-land="'+plot.case_number+'" data-plot="'+escape(plot.khesra)+'">RS '+escape(additions.sheets[plot.khesra] || '–')+' '+icon('arrow')+'</a></td></tr>').join('')+'</tbody></table>' : empty('No plot entries match these filters.');
+function renderEvidence(activeId) {
+  const filter = evidenceFilter.value;
+  const visible = people.filter(person => {
+    const row = verification.roll[person.id];
+    const matches = personMatches(evidenceQuery.value,person) || row && fieldMatch(evidenceQuery.value,row[0]+'/'+row[2],rollLocator(row));
+    return matches && (!filter || filter==='roll' && row || filter==='conflict' && needsCheck(person) || filter==='family' && person.status==='family');
+  });
+  $('#evidence-count').textContent = t(visible.length+' of '+people.length+' people', people.length+' में से '+visible.length+' सदस्य');
+  $('#evidence-list').innerHTML = visible.length ? visible.map(person =>
+    '<details id="evidence-'+escape(person.id)+'" class="evidence-entry"'+(activeId===person.id ? ' open' : '')+'>'+
+    '<summary><span><strong>'+escape(named(person))+'</strong><small>'+escape(displayedPerson(person).date || displayedPerson(person).role)+'</small></span>'+
+    evidenceLabel(person)+icon('chevron')+'</summary>'+evidenceBody(person)+'</details>').join('') :
+    empty(t('No matching records. Try another name or filter.', 'मेल नहीं मिला। दूसरा नाम या विकल्प चुनें।'));
 }
-$('#plot-person').addEventListener('change', renderPlots);
-$('#plot-query').addEventListener('input', renderPlots);
-renderPlots();
-$('#land-notes').innerHTML = articles([
-  {title:'Ghanshyam’s overlapping entries',body:'Plot 6593, khata 1928, appears on two earlier pages with areas of 2 acres 12 decimals and zero. The larger amount appears again in case 440 and is included in the 4.8225 acres. Two other earlier plots appear on page 31/2808.',refs:['9/4493','9/2792','31/2808','54/79']},
-  {title:'Prem Chand, Tara Chand and Gokul',body:'Prem and Tara have joint and separate historical entries. Their father Gokul is named. No matching holding in Gokul’s own name surfaced in the Alamnagar index search. Limited Madhepura and Naugachia searches yielded no confirmed parcel there.',refs:['5/7457','5/7458','4/5941','Bihar mutation status']}
-]);
+evidenceQuery.addEventListener('input',() => renderEvidence());
+evidenceFilter.addEventListener('change',() => renderEvidence());
 
+function articles(list, translations) {
+  return list.map((original,index) => {
+    const item = localize(original, translations?.[original.id ?? index]);
+    return '<article><h3>'+escape(item.title)+'</h3><p>'+escape(item.body)+'</p>'+familyLinks(item.people)+refs(item.refs,true)+'</article>';
+  }).join('');
+}
+function renderHistory() {
+  $('#roots').innerHTML = articles(roots,hindi.history?.roots);
+  const expanded = new Set($$('#timeline-list details[open]').map(item => item.dataset.entry));
+  $('#timeline-list').innerHTML = timeline.map((item,index) => {
+    const display = localize(item,hindi.history?.timeline?.[index]);
+    return '<li><details data-entry="'+index+'"'+(expanded.has(String(index))?' open':'')+'><summary><span class="timestamp">'+escape(display.when)+'</span>'+
+      '<strong>'+escape(display.title)+'</strong></summary><p>'+escape(display.body)+'</p>'+refs(item.refs,true)+'</details></li>';
+  }).join('');
+  $('#chapoli-facts').innerHTML = articles(verification.chapoli,hindi.chapoli);
+  $('#civil-records').innerHTML = articles(verification.civil,hindi.civil);
+  const fatherNames = ['साँवर मल','दत्त राम','देवी सहाय','मंगल चन्द','कालू राम','भेरू राम'];
+  $('#chapoli-rows').innerHTML = verification.chapoliRoll.map(([part,page,serial,age,father],index) =>
+    '<tr><td>'+ext(linkByLabel.get(String(part)).url+'#page='+page,part+' / '+page,'ref',icon('external'))+'</td>'+
+    '<td>'+serial+'</td><td>'+age+'</td><td>'+escape(t(father,fatherNames[index]))+'</td></tr>').join('');
+  $('#chapoli-parts').innerHTML = refs(['138','139','140','141','Khandela · 2018 candidate affidavit summary']);
+}
+function renderQuestions() {
+  const expanded = new Set($$('#question-list details[open]').map(item=>item.id));
+  $('#question-list').innerHTML = questions.map(question => {
+    const display = localize(question,hindi.history?.questions?.[question.id]);
+    const id = 'question-'+question.id;
+    return '<details class="disclosure" id="'+id+'"'+(expanded.has(id)?' open':'')+'><summary><span>'+escape(display.title)+'</span>'+icon('chevron')+'</summary>'+
+      '<div class="detail-pad"><p>'+escape(display.body)+'</p>'+familyLinks(question.people)+refs(question.refs,true)+'</div></details>';
+  }).join('');
+  $('#documented-list').innerHTML = articles(verification.confirmed,hindi.confirmed);
+}
+function renderBusinesses() {
+  const expanded = new Set($$('#business-list details[open]').map(item => item.id));
+  $('#business-list').innerHTML = businesses.map((business,index) => {
+    const display = localize(business,hindi.history?.businesses?.[index]);
+    const id = 'business-'+index;
+    const names = (business.people || []).map(id=>named(peopleById.get(id))).join(', ');
+    return '<details class="disclosure" id="'+id+'"'+(expanded.has(id)?' open':'')+'>'+
+      '<summary><span><strong>'+escape(display.name)+'</strong><small>'+escape([display.place,names].filter(Boolean).join(' · '))+'</small></span>'+icon('chevron')+'</summary>'+
+      '<div class="detail-pad">'+familyLinks(business.people)+'<p>'+escape(display.body)+'</p>'+refs(business.refs,true)+'</div></details>';
+  }).join('');
+}
+function renderWork() {
+  const query = $('#work-query').value;
+  const kind = $('#work-status').value;
+  const entries = additions.work.filter(job => {
+    const display = localize(job,hindi.work?.[job.id]);
+    return (!kind || (kind === 'open' ? job.status === 'open' : job.status !== 'open')) &&
+      (personMatches(query,peopleById.get(job.id)) || fieldMatch(query,job.title,job.body,display.title,display.body));
+  });
+  $('#work-count').textContent = t(entries.length+' entries', entries.length+' प्रविष्टियाँ');
+  $('#work-list').innerHTML = entries.length ? entries.map(job => {
+    const display = localize(job,hindi.work?.[job.id]);
+    return '<details class="disclosure"><summary><span><strong>'+escape(named(peopleById.get(job.id)))+
+      '</strong><small>'+escape(display.title)+'</small></span>'+badge(job.status)+icon('chevron')+'</summary><div class="detail-pad">'+
+      '<p>'+escape(display.body)+'</p>'+familyLinks([job.id])+refs(job.refs,true)+'</div></details>';
+  }).join('') : empty(t('No matching work entries.', 'काम की कोई मिलती जानकारी नहीं मिली।'));
+}
+$('#work-query').addEventListener('input',renderWork);
+$('#work-status').addEventListener('change',renderWork);
+function renderPlaces() {
+  $('#place-list').innerHTML = additions.places.map((entry,index) => {
+    const place = localize(entry,hindi.places?.[index]);
+    const query = place.lat == null ? place.query : coordinates(place);
+    return '<article><div><h3>'+escape(place.name)+'</h3><p>'+escape(place.label)+'</p></div><div>'+
+      '<p>'+escape(place.body)+'</p>'+familyLinks(place.people)+'<div class="refs">'+
+      ext(mapURL(query), t('Open map','नक्शा खोलें'), 'button', icon('external'))+'</div>'+refs(place.refs,true)+'</div></article>';
+  }).join('');
+}
 const sourceTypes = [...new Set(sourceItems.map(source => source.type))].sort();
-$('#source-type').insertAdjacentHTML('beforeend', sourceTypes.map(type => '<option>'+escape(type)+'</option>').join(''));
 function sourceMatch(query, source) {
-  return fieldMatch(query, source.title, source.host, source.type, source.url, ...source.labels);
+  return fieldMatch(query,source.title,hindi.sourceTitles?.[source.title],source.host,source.type,sourceTypeLabels[source.type],source.url,...source.labels);
 }
 function renderSources() {
-  const type = $('#source-type').value, query = $('#source-query').value;
-  const visible = sourceItems.filter(source => (!type || source.type === type) && sourceMatch(query, source));
-  $('#source-count').textContent = visible.length+' of '+sourceItems.length+' sources';
+  const selection = $('#source-type');
+  const type = selection.value;
+  selection.innerHTML = '<option value="">'+t('All source types','सभी स्रोत')+'</option>'+sourceTypes.map(label =>
+    '<option value="'+escape(label)+'">'+escape(t(label,sourceTypeLabels[label]))+'</option>').join('');
+  selection.value = type;
+  const visible = sourceItems.filter(source => (!$('#saved-only').checked || savedCopy(source.url)) && (!type || source.type === type) && sourceMatch($('#source-query').value,source));
+  $('#source-count').textContent = t(visible.length+' sources', visible.length+' स्रोत');
   $('#source-list').innerHTML = visible.length ? visible.map(source =>
-    '<li><a href="'+escape(source.url)+'" target="_blank" rel="noopener noreferrer"><span>'+escape(source.title)+'<small>'+escape(source.type+' · '+source.host)+'</small></span>'+icon('external')+'</a></li>').join('') :
-    '<li>'+empty('No matching sources.')+'</li>';
+    '<li>'+ext(source.url,displaySourceTitle(source),'ref',icon('external'))+
+    '<small>'+escape(t(source.type,sourceTypeLabels[source.type])+' · '+source.host)+'</small></li>').join('') :
+    '<li>'+empty(t('No matching sources.', 'कोई स्रोत नहीं मिला।'))+'</li>';
 }
+$('#saved-only').addEventListener('change',renderSources);
 $('#source-type').addEventListener('change',renderSources);
 $('#source-query').addEventListener('input',renderSources);
-renderSources();
 
 const titles = Object.keys(window.NOTES);
 const noteFiles = {'Harnathka-family-tree.md':0,'Older-family-records.md':1,'Family-land-records.md':2};
@@ -312,219 +502,154 @@ $('#research-notes').addEventListener('click', event => {
   if (link) $('#note-'+link.dataset.note).open = true;
 });
 
-const searchDialog = $('#search-dialog'), archiveQuery = $('#archive-query');
+const archiveQuery = $('#archive-query');
+function plotHash(group) {
+  return '#plot-'+group.khata+'-'+group.khesra.replaceAll('/','-');
+}
 function archiveSearch() {
   const query = archiveQuery.value.trim();
   if (!query) {
-    $('#archive-results').innerHTML = empty('Try Gokul, Harnathka Marketing or a register page like 7/7105.');
+    $('#archive-results').innerHTML = empty(t('Try a family name, 6593, or Chapoli.', 'किसी का नाम, 6593 या छापोली खोजें।'));
     return;
   }
-  const result = (name,kind,attributes) => '<a class="result" '+attributes+'><span>'+escape(name)+'</span><span>'+kind+'</span></a>';
-  const matchedPeople = people.filter(person => personMatches(query,person));
-  const matchedBusinesses = businesses.map((business,index) => ({...business,index})).filter(business => fieldMatch(query,business.name,business.place,business.body));
-  const matchedSources = sourceItems.filter(source => sourceMatch(query,source));
+  const result = (name,kind,attributes) =>
+    '<a class="result" '+attributes+'><span>'+escape(name)+'</span><small>'+escape(kind)+'</small></a>';
+  const matches = people.filter(person => personMatches(query,person));
+  const matchedBusinesses = businesses.map((item,index)=>({item,index,display:localize(item,hindi.history?.businesses?.[index])}))
+    .filter(({item,display})=>fieldMatch(query,item.name,item.place,item.body,display.name,display.place,display.body));
+  const matchingPlots = /^\d+(?:[\/-]\d*)?$/.test(normalize(query)) ?
+    groupSchedule(plots).filter(group=>fieldMatch(query,group.khata,group.khesra)) : [];
+  const matchedSources = sourceItems.filter(source=>sourceMatch(query,source));
   const results = [
-    ...matchedPeople.map(person => result(person.name,'Family member','href="#family-tree" data-search-person="'+escape(person.id)+'"')),
-    ...matchedBusinesses.map(business => result(business.name,'Business','href="#business-'+business.index+'"')),
-    ...matchedSources.map(source => result(source.title,'Source ↗','href="'+escape(source.url)+'" target="_blank" rel="noopener noreferrer"'))
+    ...matches.map(person => result(named(person),t('Family','परिवार'),'href="#family-tree" data-profile-link="'+escape(person.id)+'"')),
+    ...matchingPlots.map(group => result(t('Plot ','प्लॉट ')+group.khesra+' · '+t('Khata ','खाता ')+group.khata,t('Land','ज़मीन'),'href="'+plotHash(group)+'"')),
+    ...(['3002','1857'].includes(normalize(query)) ?
+      [result(t('Plot 3002 · Khata 1857','प्लॉट 3002 · खाता 1857'),t('Earlier land paper','पुराना ज़मीन का कागज़'),'href="#historic-plot"')] : []),
+    ...matchedBusinesses.map(({index,display})=>result(display.name,t('Business','कारोबार'),'href="#business-'+index+'"')),
+    ...(fieldMatch(query,'Chapoli Chhapoli Rajasthan छापोली गोकुल चन्द') ? [result(t('Chapoli and Gokul Chand','छापोली और गोकुल चन्द'),t('History','इतिहास'),'href="#chapoli"')] : []),
+    ...matchedSources.map(source=>result(displaySourceTitle(source),t('Paper','दस्तावेज़'),'href="'+escape(savedCopy(source.url) || source.url)+'" target="_blank" rel="noopener noreferrer"'))
   ];
-  $('#archive-results').innerHTML = results.join('') || empty('No matching people, businesses or sources.');
+  $('#archive-results').innerHTML = results.join('') || empty(t('No results. Try a shorter name or a plot number.', 'कुछ नहीं मिला। छोटा नाम या प्लॉट नंबर खोजें।'));
 }
-function openSearch() { archiveSearch(); searchDialog.showModal(); archiveQuery.focus(); }
-$('#search-open').addEventListener('click', openSearch);
-archiveQuery.addEventListener('input', archiveSearch);
-$('#archive-results').addEventListener('click', event => {
-  const link = event.target.closest('a');
-  if (!link) return;
-  searchDialog.close();
-  if (link.dataset.searchPerson) {
-    selectPerson(link.dataset.searchPerson,{open:true,resetSearch:true});
-    $('.person-button[aria-pressed="true"]',tree)?.scrollIntoView({block:'nearest'});
-  }
-});
-document.addEventListener('keydown', event => {
-  if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey &&
-      !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName) &&
-      !searchDialog.open && !profileDialog.open) {
+$('#search-open').addEventListener('click', () => { archiveSearch(); searchDialog.showModal(); archiveQuery.focus(); });
+archiveQuery.addEventListener('input',archiveSearch);
+document.addEventListener('keydown',event => {
+  if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !event.target.matches('input, textarea, select, [contenteditable]') && !$('dialog[open]')) {
     event.preventDefault();
-    openSearch();
+    $('#search-open').click();
   }
 });
-const nav = $$('nav a');
-const sectionPositions = nav.map(link => $(link.getAttribute('href')));
-function activeSection() {
-  const offset = $('.header').offsetHeight + 35;
-  let current = 0;
-  sectionPositions.forEach((section,index) => { if (section.getBoundingClientRect().top <= offset) current = index; });
-  nav.forEach((link,index) => {
-    if (index === current) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  });
-}
-window.addEventListener('scroll',activeSection,{passive:true});
-activeSection();
-
-function renderWork() {
-  const query = $('#work-query').value;
-  const kind = $('#work-status').value;
-  const visible = additions.work.filter(job => {
-    const person = peopleById.get(job.id);
-    return (kind === '' || (kind === 'open' ? job.status === 'open' : job.status !== 'open')) &&
-      fieldMatch(query, person.name, person.aliases, job.title, job.body);
-  });
-  $('#work-count').textContent = visible.length+' of '+additions.work.length+' findings';
-  $('#work-list').innerHTML = visible.length ? visible.map(job => '<article><div><h3><a href="#family-tree" data-profile-link="'+job.id+'">'+escape(peopleById.get(job.id).name)+'</a></h3>'+
-    badge(job.status)+'</div><div><p class="work-title">'+escape(job.title)+'</p><p>'+escape(job.body)+'</p>'+refs(job.refs,true)+'</div></article>').join('') :
-    empty('No work findings match this search.');
-}
-$('#work-query').addEventListener('input', renderWork);
-$('#work-status').addEventListener('change', renderWork);
-renderWork();
-
-$('#place-list').innerHTML = additions.places.map(place => {
-  const query = place.lat == null ? place.query : coordinates(place);
-  return '<article><div><span class="timestamp">'+escape(place.precision)+'</span><h3>'+escape(place.name)+'</h3><p>'+escape(place.label)+'</p></div><div><p>'+
-    escape(place.body)+'</p><div class="refs">'+ext(mapURL(query),'Open map ↗','ref')+'</div>'+refs(place.refs,true)+'</div></article>';
-}).join('');
-
-$('#historical-places').innerHTML = additions.historical.map(entry =>
-  '<article><h3>'+escape(entry.title)+'</h3><p><strong>'+escape(entry.plots)+'</strong></p><p>'+escape(entry.body)+'</p>'+refs(entry.refs)+'</article>'
-).join('');
-
-const mapApplicant = $('#map-applicant'), mapSheet = $('#map-sheet'), mapPlot = $('#map-plot');
-mapApplicant.insertAdjacentHTML('beforeend',applicantOptions);
-const mapEntries = () => plots.filter(plot => !mapApplicant.value || plot.case_number === mapApplicant.value);
-const sortedKhesras = rows => [...new Set(rows.map(row => row.khesra))].sort((a,b) => parseInt(a,10)-parseInt(b,10));
-
-function updateMapChoices(preferred) {
-  const entries = mapEntries();
-  const sheets = [...new Set(entries.map(entry => additions.sheets[entry.khesra]).filter(Boolean))].sort((a,b)=>a-b);
-  const lastSheet = mapSheet.value;
-  mapSheet.innerHTML = '<option value="">All matching sheets</option>'+sheets.map(sheet=>'<option value="'+sheet+'">RS '+String(sheet).padStart(2,'0')+'</option>').join('');
-  if (sheets.includes(Number(lastSheet))) mapSheet.value = lastSheet;
-  const khesras = sortedKhesras(entries.filter(plot=>!mapSheet.value || String(additions.sheets[plot.khesra])===mapSheet.value));
-  mapPlot.innerHTML = khesras.map(khesra => '<option value="'+escape(khesra)+'">'+escape(khesra)+'</option>').join('');
-  mapPlot.value = khesras.includes(preferred) ? preferred : khesras[0] || '';
-  renderParcel();
-}
-
-function surveyDiagram(point) {
-  const village = additions.village;
-  // Approximate local equirectangular projection. East is right, north is up.
-  const km = 111.2;
-  const east = (point.lon - village.lon)*km*Math.cos(village.lat*Math.PI/180);
-  const south = (village.lat - point.lat)*km;
-  const x = 145+east*82, y = 43+south*82;
-  return '<div class="map-graphic"><svg viewBox="0 0 440 242" role="img" aria-label="Relative position of Alamnagar village centre and plot 6593, approximately 1.7 kilometres south">'+
-    '<path d="M145 43 L'+x+' '+y+'" fill="none" stroke="#9a683e" stroke-width="1.4" stroke-dasharray="4 5"/>'+
-    '<circle cx="145" cy="43" r="5" fill="#294b36" stroke="#fffaf0" stroke-width="2"/>'+
-    '<text x="158" y="42" font-size="13" fill="#294b36" font-family="system-ui">Alamnagar village centre</text>'+
-    '<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="#a34423" stroke="#fffaf0" stroke-width="2"/>'+
-    '<text x="'+(x+12)+'" y="'+(y-4)+'" font-size="14" font-weight="700" fill="#7f361c" font-family="system-ui">Plot 6593</text>'+
-    '<text x="'+(x+12)+'" y="'+(y+15)+'" font-size="11" fill="#596054" font-family="system-ui">Approximate survey point</text>'+
-    '<path d="M395 54v-22l-4 8m4-8 4 8M28 218h82m-82-3v6m82-6v6" stroke="#294b36" fill="none" stroke-width="1.4"/>'+
-    '<text x="391" y="26" font-size="11" fill="#294b36" font-family="system-ui">N</text><text x="54" y="232" font-size="10" fill="#294b36" font-family="system-ui">1 km</text></svg></div>';
-}
-
-function renderParcel() {
-  const khesra = mapPlot.value, sheet = additions.sheets[khesra], point = additions.plotPoints[khesra];
-  const entries = mapEntries().filter(plot=>plot.khesra === khesra);
-  const text = entries.map(plot => '<li><strong>'+escape(plot.applicant)+'</strong><span>'+escape(Number((area(plot)/100).toFixed(6)))+' acres</span><small>Case '+escape(plot.case_number)+' · Khata '+escape(plot.khata)+'</small></li>').join('');
-  $('#map-detail').innerHTML = '<p class="parcel-number">Khesra '+escape(khesra)+'</p><p class="small muted">RS sheet '+escape(String(sheet || '–').padStart(2,'0'))+' · '+entries.length+' schedule '+(entries.length===1?'entry':'entries')+'</p>'+
-    '<ul class="plot-breakdown">'+text+'</ul>'+refs(entries.map(plot=>registrarRefs[plot.case_number]),true);
-  const baseLinks = refs([nakshaSource,sheetSource]);
-  $('#plot-map-panel').innerHTML = point ?
-    surveyDiagram(point)+'<div class="map-caption"><strong>Approximate point · '+escape(coordinates(point))+'</strong>'+
-    ext(mapURL(coordinates(point)), 'Open this plot point in Maps ↗','ref')+
-    '<div class="outline-preview"><svg viewBox="0 0 130 65" role="img" aria-label="Simplified outline of the full survey plot 6593"><path d="M9 45 L17 11 L102 23 L100 42 L122 46 L120 59 Z" fill="#e8c8a8" stroke="#a34423" stroke-width="1.6"/><text x="52" y="39" font-family="system-ui" font-size="13" fill="#6c331c">6593</text></svg><span>Simplified whole-plot outline · RS 05</span></div>'+
-    '<p>Naapi’s whole-plot estimate is 400.16 decimals. Case 440 lists Ghanshyam’s 212 decimals within the plot. The share’s physical boundary remains unlocated.</p>'+baseLinks+'</div>' :
-    '<div class="sheet-empty"><span class="timestamp">Survey sheet identified</span><h4>RS sheet '+escape(String(sheet || '–').padStart(2,'0'))+'</h4>'+
-    '<p>The sheet index locates '+(khesra.includes('/')?'both labels 4458 and 7732 on sheet 04. The original parcel schedule could clarify the combined entry.':'khesra '+escape(khesra)+'. A plot-level GPS coordinate remains unavailable for this entry.')+'</p>'+
-    baseLinks+'<div class="refs">'+ext(mapURL(coordinates(additions.village)), 'Open Alamnagar village centre ↗','ref')+'</div></div>';
-}
-mapApplicant.addEventListener('change',()=>updateMapChoices(mapPlot.value));
-mapSheet.addEventListener('change',()=>updateMapChoices(mapPlot.value));
-mapPlot.addEventListener('change',renderParcel);
-updateMapChoices('6593');
-
-document.addEventListener('click',event=>{
-  const landLink=event.target.closest('[data-open-land]');
-  const profileLink=event.target.closest('[data-profile-link]');
-  if (event.target.closest('[data-close-profile]') && profileDialog.open) profileDialog.close();
-  if (landLink) {
-    if (profileDialog.open) profileDialog.close();
-    mapApplicant.value=landLink.dataset.openLand;
-    mapSheet.value='';
-    updateMapChoices(landLink.dataset.plot || (mapApplicant.value==='440'?'6593':''));
-  }
-  if (profileLink) selectPerson(profileLink.dataset.profileLink,{open:true,resetSearch:true});
-});
-
-const evidenceQuery = $('#evidence-query'), evidenceFilter = $('#evidence-filter');
-function rollLocator(row) {
-  return '2003 Alamnagar roll · Part '+row[0]+', PDF p. '+row[1];
-}
-function evidenceLabel(person) {
-  if (verification.conflicts.includes(person.id) || person.status === 'open') return badge('open');
-  return badge(person.status);
-}
-function evidenceBody(person) {
-  const row = verification.roll[person.id];
-  const claims = verification.claims[person.id] || [];
-  const parent = peopleById.get(person.parent);
-  const partner = partnerOf(person);
-  const record = row ? '<div class="record-data"><strong>'+escape(rollLocator(row))+' · serial '+row[2]+'</strong>'+
-    '<dl><dt>Name as read</dt><dd lang="hi">'+escape(row[3])+'</dd><dt>Relative on that row</dt><dd>'+escape(row[6])+ ' · <span lang="hi">'+escape(row[5])+'</span></dd>'+
-    '<dt>Age in that record</dt><dd>'+row[4]+' in 2003'+(person.id==='minu'?' · disputed entry':'')+'</dd></dl>'+refs([rollLocator(row)])+'</div>' : '';
-  return '<div class="evidence-content">'+record+
-    '<p><strong>Dates and ages</strong> · '+escape(person.date || 'No reliable age or exact date established.')+'</p>'+
-    (parent||partner?'<p class="evidence-meta"><strong>Family tree link</strong> · '+[parent&&('Parent '+parent.name),partner&&('Spouse '+partner.name)].filter(Boolean).map(escape).join(' · ')+'</p>':'')+
-    (person.aliases?'<p class="evidence-meta"><strong>Other spellings and names</strong> · '+escape(person.aliases)+'</p>':'')+
-    '<p class="profile-story">'+escape(person.notes)+'</p>'+
-    claims.map(([heading,body,labels])=>'<div class="evidence-claim"><h4>'+escape(heading)+'</h4><p>'+escape(body)+'</p>'+refs(labels)+'</div>').join('')+
-    (person.refs.length?'<div class="evidence-claim"><h4>Other sources on this profile</h4>'+refs(person.refs)+'</div>':'<p class="small muted">Source for this profile is the family account.</p>')+
-    '<p class="small"><a href="#family-tree" class="ref" data-profile-link="'+escape(person.id)+'">Open profile and children '+icon('arrow')+'</a></p></div>';
-}
-function renderEvidence(activeId) {
-  const query = evidenceQuery.value, filter = evidenceFilter.value;
-  const visible = people.filter(person=>{
-    const row = verification.roll[person.id];
-    const isConflict = verification.conflicts.includes(person.id) || person.status==='open';
-    return (filter==='' || filter==='roll'&&row || filter==='conflict'&&isConflict ||
-      filter==='family'&&!row&&person.refs.length===0) &&
-      (personMatches(query,person) || row&&fieldMatch(query,row[0]+'/'+row[2],rollLocator(row)));
-  });
-  $('#evidence-count').textContent = visible.length+' of '+people.length+' relatives';
-  $('#evidence-list').innerHTML = visible.length ? visible.map(person=>{
-    const row = verification.roll[person.id];
-    return '<details id="evidence-'+escape(person.id)+'" class="evidence-entry"'+(activeId===person.id?' open':'')+'>'+
-      '<summary><span><strong>'+escape(person.name)+'</strong><small>'+escape(row?'Part '+row[0]+' · serial '+row[2]+' · '+row[4]+' in the 2003 record':person.date||person.role)+'</small></span>'+
-      evidenceLabel(person)+icon('chevron')+'</summary>'+evidenceBody(person)+'</details>';
-  }).join('') : empty('No relatives match that query and filter.');
-}
-evidenceQuery.addEventListener('input',()=>renderEvidence());
-evidenceFilter.addEventListener('change',()=>renderEvidence());
-renderEvidence();
-document.addEventListener('click',event=>{
-  const link = event.target.closest('[data-review-person]');
-  if (!link) return;
+document.addEventListener('click',event => {
+  const link = event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (searchDialog.open && link.closest('#archive-results')) searchDialog.close();
+  const hash = link.getAttribute('href');
+  if (!hash.startsWith('#')) return;
   event.preventDefault();
-  if (profileDialog.open) profileDialog.close();
-  evidenceQuery.value = peopleById.get(link.dataset.reviewPerson).name;
-  evidenceFilter.value = '';
-  renderEvidence(link.dataset.reviewPerson);
-  location.hash = 'evidence';
-  $('.evidence-entry[open] summary')?.focus({preventScroll:true});
+
+  const personId = link.dataset.profileLink;
+  const evidenceId = link.dataset.reviewPerson;
+  if (profileDialog.open && !personId) profileDialog.close();
+  if (link.dataset.workPerson) {
+    $('#work-query').value = named(peopleById.get(link.dataset.workPerson));
+    $('#work-status').value = '';
+    renderWork();
+    $('#work-list details')?.setAttribute('open','');
+  }
+  if (evidenceId) {
+    evidenceQuery.value = named(peopleById.get(evidenceId));
+    evidenceFilter.value = '';
+    renderEvidence(evidenceId);
+    goTo('#evidence-'+evidenceId);
+    return;
+  }
+  if (personId) {
+    if (currentPage?.id !== 'family-tree') goTo('#family-tree');
+    selectPerson(personId,{open:true,resetSearch:true});
+    if (!mobile.matches) {
+      const personButton = $('[aria-pressed="true"]',tree);
+      if (personButton) {
+        tree.scrollTop += personButton.getBoundingClientRect().top-tree.getBoundingClientRect().top-12;
+        personButton.focus({preventScroll:true});
+      }
+    }
+    return;
+  }
+  goTo(hash);
 });
-$('#draft-land-list').innerHTML = verification.draftLand.map((account,index)=>
-  '<details class="evidence-entry"'+(index===0?' open':'')+'>'+
-  '<summary><span><strong>Khata '+escape(account.account)+'</strong><small>'+escape(account.holders)+'</small></span><span class="badge family">Draft</span>'+icon('chevron')+'</summary>'+
-  '<div class="evidence-content"><div class="record-data"><strong>'+escape(account.area)+'</strong><p>Father field · '+escape(account.father)+'</p><p>Plots · '+escape(account.plots)+'</p></div><p>'+escape(account.note)+'</p>'+
-  refs(['Bihar draft khatiyan search','Bihar khatiyan search guide'])+'</div></details>'
-).join('');
-$('#regional-land').innerHTML = articles(verification.regions);
-$('#civil-records').innerHTML = articles(verification.civil);
-$('#featured-businesses').innerHTML = [
-  {title:'Binod Kumar Agarwal',body:'Mahabir Traders is listed for agricultural supplies in Alamnagar. The 2017 date is an indexed tax-registration date. His 2013 directorship at Ridhisidhi Agri Power is historical.',refs:['Shriram Farm Solutions','Business index','Ridhisidhi Agri Power · Directory status']},
-  {title:'Sushil Kumar Harnathka',body:'Jay Ambay Agency and Balaji Distributor are separate Alamnagar listings. Hero dealer directories name Jay Ambey Agency. The public profile gives a Hero affiliation. No matching outlet for either business was found in the other towns searched.',refs:['Business index','Autocar India · Jay Ambey Agency listing','Sushil Kumar Harnathka · LinkedIn']},
-].map(item=>'<article><h3>'+escape(item.title)+'</h3><p>'+escape(item.body)+'</p>'+refs(item.refs)+'</article>').join('');
+
+function renderGuides() {
+  for (const slot of $$('[data-guide]')) {
+    const chapter = slot.dataset.guide;
+    const transcripts = narration[chapter];
+    if (!transcripts) continue;
+    let button = $('button',slot);
+    if (!button) {
+      const id = 'audio-'+chapter;
+      slot.innerHTML = '<button class="button listen" type="button" aria-controls="'+id+'" aria-expanded="false">'+icon('audio')+'<span></span></button>'+
+        '<div class="audio-panel" id="'+id+'" hidden><audio controls preload="none"></audio><p class="audio-status" role="status"></p>'+
+        '<details><summary></summary><p class="transcript"></p></details></div>';
+      button = $('button',slot);
+      const audio = $('audio',slot);
+      const panel = $('.audio-panel',slot);
+      function updateButton() {
+        $('span',button).textContent = panel.hidden ? t('Listen','सुनें') : t('Close audio','ऑडियो बंद करें');
+        button.setAttribute('aria-expanded',String(!panel.hidden));
+      }
+      button.addEventListener('click',() => {
+        panel.hidden = !panel.hidden;
+        updateButton();
+        if (panel.hidden) { audio.pause(); return; }
+        const src = 'assets/audio/'+chapter+'-'+language+'.mp3';
+        if (audio.getAttribute('src') !== src) audio.src = src;
+        $('.audio-status',panel).textContent = '';
+        audio.play().catch(error => {
+          if (error.name !== 'AbortError') $('.audio-status',panel).textContent = t('Use the play button or open the transcript.', 'चलाने का बटन दबाएँ या लिखित पाठ पढ़ें।');
+        });
+      });
+      audio.addEventListener('play',() => {
+        for (const other of $$('audio')) if (other !== audio) other.pause();
+      });
+      audio.addEventListener('error',() => {
+        if (audio.hasAttribute('src')) $('.audio-status',panel).textContent = t('Audio could not load. The transcript is below.', 'ऑडियो लोड नहीं हुआ। पाठ नीचे है।');
+      });
+    }
+    const panel = $('.audio-panel',slot);
+    const audio = $('audio',slot);
+    audio.pause();
+    if (audio.hasAttribute('src')) {
+      audio.removeAttribute('src');
+      audio.load();
+      panel.hidden = true;
+    }
+    $('.audio-status',slot).textContent = '';
+    $('span',button).textContent = panel.hidden ? t('Listen','सुनें') : t('Close audio','ऑडियो बंद करें');
+    button.setAttribute('aria-expanded',String(!panel.hidden));
+    audio.setAttribute('aria-label',t('Section narration','इस भाग का ऑडियो'));
+    $('summary',slot).textContent = t('Read the transcript','लिखित पाठ पढ़ें');
+    $('.transcript',slot).textContent = transcripts[language];
+  }
+}
+function renderArchive() {
+  const openEvidence = $('#evidence-list details[open]')?.id.slice('evidence-'.length);
+  selectPerson(selected.id,{open:profileDialog.open});
+  renderEvidence(openEvidence);
+  renderHistory();
+  renderQuestions();
+  renderBusinesses();
+  renderWork();
+  renderPlaces();
+  renderSources();
+  renderGuides();
+  if (searchDialog.open) archiveSearch();
+}
+$$('[data-language]').forEach(button => button.addEventListener('click',() => {
+  if (language === button.dataset.language) return;
+  language = button.dataset.language;
+  try { localStorage.setItem('archive-language',language); } catch {}
+  translateStatic();
+  renderArchive();
+  window.dispatchEvent(new Event('archive-language'));
+}));
+renderArchive();
+routeArchive({scroll:Boolean(location.hash)});
