@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Harnathka &amp; Agarwal · The Family Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="people.js" defer></script>
+  <script src="history.js" defer></script>
+  <script src="records.js" defer></script>
+  <script src="places-work.js" defer></script>
+  <script src="verification.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">✳</span> The Family Archive</a>
+      <nav aria-label="Main navigation">
+        <a href="#overview" aria-current="location">Overview</a><a href="#family-tree">Family tree</a><a href="#evidence">Evidence</a><a href="#timeline">Timeline</a><a href="#businesses">Businesses</a><a href="#work">Work</a><a href="#land">Land &amp; maps</a><a href="#sources">Sources</a>
+      </nav>
+      <button id="search-open" class="search-trigger" type="button"><span data-icon="search"></span><span>Search</span></button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section id="overview" aria-label="Family archive overview">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Harnathka <em>&amp;</em><br>Agarwal</h1>
+          <p>From Chapoli, Rajasthan to Alamnagar, Bihar</p>
+          <div class="hero-actions">
+            <a class="button button-cream" href="#family-tree">Explore the family tree <span data-icon="arrow"></span></a>
+            <a class="button button-outline" href="#sources">View sources</a>
+          </div>
+        </div>
+        <span class="art-caption">Illustration inspired by Rajasthan</span>
+      </div>
+      <dl class="facts">
+        <div><dt>Ancestral village</dt><dd>Chapoli, Rajasthan</dd></div>
+        <div><dt>Bihar settlement</dt><dd>Alamnagar, Madhepura</dd></div>
+        <div><dt>Gotra</dt><dd>Garg</dd></div>
+        <div><dt>Kuldevi</dt><dd>Sakrai Wali Shakambhari Mata</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="family-tree">
+      <div class="section-head">
+        <div><h2>Family tree</h2><p>Explore each branch, find a relative, and open the records behind their entry.</p></div>
+        <span id="people-count" class="count"></span>
+      </div>
+      <div class="tree-frame">
+        <div class="tree-main">
+          <div class="tree-tools">
+            <div class="segments" id="branches" aria-label="Family branches">
+              <button type="button" data-branch="prem" aria-pressed="true">Prem Chand</button>
+              <button type="button" data-branch="tara" aria-pressed="false">Tara Chand</button>
+              <button type="button" data-branch="lakhi" aria-pressed="false">Lakhi Ram</button>
+            </div>
+            <label class="finder"><span data-icon="search"></span><input id="people-search" aria-label="Find a person" type="search" placeholder="Find a person or alternate spelling"></label>
+          </div>
+          <div id="tree-list" class="tree-scroll" aria-label="Family members" tabindex="0"></div>
+        </div>
+        <aside class="profile" id="profile" aria-label="Selected family member"></aside>
+      </div>
+      <details class="legend"><summary>How to read the evidence labels</summary><div><span class="badge record">Record</span> A source names this person or relationship. <span class="badge supported">Supported</span> Sources and household clues agree. <span class="badge family">Family account</span> Reported or confirmed by relatives. <span class="badge open">Open</span> The identification, date or relationship needs further evidence.</div></details>
+    </section>
+
+    <section class="section" id="evidence">
+      <div class="section-head">
+        <div><h2>Family evidence review</h2><p>Compare the family name, the original record spelling, the relationship field, and the age reported by that source.</p></div>
+      </div>
+      <div class="source-tools evidence-tools">
+        <label class="finder"><span data-icon="search"></span><input id="evidence-query" type="search" aria-label="Find family evidence" placeholder="Name, Hindi spelling, or record number"></label>
+        <label class="sr-only" for="evidence-filter">Evidence filter</label>
+        <select id="evidence-filter"><option value="">All relatives</option><option value="roll">Original voter records</option><option value="conflict">Open questions and conflicts</option><option value="family">Family account only</option></select>
+        <span id="evidence-count" class="count" role="status"></span>
+      </div>
+      <div id="evidence-list" class="evidence-list"></div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="section-head"><div><h2>Roots &amp; timeline</h2><p>The family’s migration story, the Alamnagar years and the records that remain.</p></div></div>
+      <div class="history-layout"><ol id="timeline-list" class="timeline"></ol><aside id="roots" class="roots"></aside></div>
+      <div class="research"><h3>Birth and death records</h3><div class="land-notes" id="civil-records"></div></div>
+    </section>
+    <section class="section" id="businesses">
+      <div class="section-head"><div><h2>Family businesses</h2><p>From the cloth shop to agricultural supplies and vehicle dealerships.</p></div></div>
+      <div class="business-highlight" id="featured-businesses"></div>
+      <div id="business-list" class="business-list"></div>
+    </section>
+    <section class="section" id="work">
+      <div class="section-head"><div><h2>Work &amp; professions</h2><p>Public work profiles, family businesses and past appointments, with links to the sources.</p></div></div>
+      <div class="source-tools">
+        <label class="finder"><span data-icon="search"></span><input id="work-query" type="search" aria-label="Search work profiles" placeholder="Search by person, employer or profession"></label>
+        <label class="sr-only" for="work-status">Profile evidence</label>
+        <select id="work-status"><option value="">All findings</option><option value="supported">Documented or family-confirmed</option><option value="open">Possible matches</option></select>
+        <span class="count" id="work-count" role="status"></span>
+      </div>
+      <div id="work-list" class="business-list"></div>
+      <p class="small muted">People without a matching public work record still appear in the family tree. Job titles reflect the cited profiles and may change.</p>
+    </section>
+    <section class="section" id="land">
+      <div class="section-head"><div><h2>Land records</h2><p>Alamnagar, Madhepura · Mauza 72/1 · Partition deed 3270, 26 April 2023</p></div><a class="button button-border" href="assets/partition-plots.csv" download>Download plots &amp; sheets CSV <span data-icon="download"></span></a></div>
+      <div id="land-summary" class="land-summary"></div>
+      <p class="small muted">Figures are recorded areas in the case schedules. Shared and repeated entries prevent a family-wide acreage or current title conclusion. The certified deed remains outstanding.</p>
+      <div class="parcel-explorer" id="parcel-map">
+        <div class="parcel-head">
+          <div><h3>Find a plot on the survey map</h3><p>Alamnagar 72/1 · Revisional Survey</p></div>
+          <label class="sr-only" for="map-applicant">Map applicant</label><select id="map-applicant"><option value="">All applicants</option></select>
+        </div>
+        <div class="parcel-grid">
+          <div class="parcel-selector">
+            <label>Survey sheet <select id="map-sheet"><option value="">All matching sheets</option></select></label>
+            <label>Khesra <select id="map-plot"></select></label>
+            <div id="map-detail" aria-live="polite"></div>
+          </div>
+          <div id="plot-map-panel"></div>
+        </div>
+        <details class="legend parcel-help"><summary>Open the matching official survey sheet</summary>
+          <p>In BhuNaksha select Madhepura → Udakishunganj → Alamnagar → 0389 Alamnagar (72/1) → Revisional Survey → RS Map. Choose the sheet shown for the selected khesra. Search by plot number or use the labels on the sheet. The official sheets opened during research. The plot-detail panel stalled on the tested searches.</p>
+          <a href="https://bhunaksha.bihar.gov.in/index.jsp" target="_blank" rel="noopener noreferrer">Bihar BhuNaksha ↗</a>
+        </details>
+      </div>
+      <details class="disclosure" id="plot-details"><summary>Explore all 46 schedule entries <span data-icon="chevron"></span></summary>
+        <div class="plot-tools">
+          <label>Applicant <select id="plot-person"><option value="">All applicants</option></select></label>
+          <label>Khata or plot number <input id="plot-query" type="search" placeholder="e.g. 6593"></label>
+          <span id="plot-count" class="count" role="status"></span>
+        </div>
+        <div id="plots" class="table-scroll" tabindex="0" aria-label="Plot schedule"></div>
+      </details>
+      <div id="land-notes" class="land-notes"></div>
+      <div class="research"><h3>Earlier family land entries</h3><div id="historical-places" class="land-notes"></div></div>
+      <div class="research" id="draft-accounts"><h3>Compare draft khatiyan and later entries</h3><p class="muted">Open the Bihar draft khatiyan search and choose Madhepura → Udakishunganj → Alamnagar → mauza 72/1. Search by khata. The draft portal flags possible errors and leaves title questions to the final record.</p><div id="draft-land-list" class="evidence-list"></div></div>
+      <div class="research" id="regional-records"><h3>Where we checked for other holdings</h3><div class="land-notes" id="regional-land"></div></div>
+    </section>
+    <section class="section" id="places">
+      <div class="section-head"><div><h2>Places across the family</h2><p>Ancestral sites, towns and documented business locations. Each map link shows the precision available in the source.</p></div></div>
+      <div id="place-list" class="business-list"></div>
+    </section>
+    <section class="section questions-section" id="open-questions">
+      <div class="section-head"><div><h2>Questions for the family</h2><p>Bring these to your next conversation with an elder.</p></div></div>
+      <div id="question-list" class="questions"></div>
+    </section>
+    <section class="section" id="sources">
+      <div class="section-head"><div><h2>Sources &amp; research notes</h2><p>Open the original record where available. The longer notes explain spelling variants, search limits and conflicting entries.</p></div></div>
+      <div class="source-tools">
+        <label class="finder"><span data-icon="search"></span><input id="source-query" type="search" aria-label="Search source titles" placeholder="Search by source, register page or place"></label>
+        <label class="sr-only" for="source-type">Source type</label><select id="source-type"><option value="">All source types</option></select>
+        <span class="count" id="source-count" role="status"></span>
+      </div>
+      <ul id="source-list" class="source-list"></ul>
+      <div class="research"><h3>Full research notes</h3><p class="muted">Earlier notes are preserved as a research snapshot. See the profiles and timeline for the latest family confirmations.</p><div id="research-notes"></div></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span class="brand"><span class="brand-mark" aria-hidden="true">✳</span> The Family Archive</span><span>Private family copy · Chapoli &amp; Alamnagar</span><a href="#overview">Back to top ↑</a></div></footer>
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-head"><h2 id="search-title">Search the archive</h2><form method="dialog"><button class="icon-button" aria-label="Close search" type="submit"><span data-icon="close"></span></button></form></div>
+    <label class="finder"><span data-icon="search"></span><input id="archive-query" type="search" autocomplete="off" aria-label="Search people, businesses and sources" placeholder="Search people, businesses and sources"></label>
+    <div id="archive-results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="profile-dialog" aria-labelledby="mobile-profile-title">
+    <div class="dialog-head"><h2 id="mobile-profile-title">Family member</h2><form method="dialog"><button class="icon-button" aria-label="Close profile" type="submit"><span data-icon="close"></span></button></form></div>
+    <div id="mobile-profile"></div>
+  </dialog>
+</body>
+</html>
