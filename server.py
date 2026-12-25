@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent
 FILES = {"/", "/index.html", "/style.css", "/app.js", "/land.js", "/people.js",
          "/history.js", "/records.js", "/places-work.js", "/verification.js", "/hindi.js", "/narration.js",
          "/assets/chapoli-illustration.webp", "/assets/partition-plots.csv", "/assets/jhu1951-46.jpg",
-         "/assets/jhu1951-47.jpg"}
+         "/assets/jhu1951-47.jpg", "/assets/portraits/shruti-xiss.png"}
 CHAPTERS = ("overview", "family-tree", "evidence", "land", "timeline", "chapoli",
             "businesses", "work", "places", "open-questions", "sources")
 FILES.update(f"/assets/audio/{chapter}-{language}.mp3"

@@ -95,8 +95,8 @@ function sourceType(url) {
   if (/bhunaksha|naapi|openstreetmap|mapsofindia/.test(url)) return 'Maps and survey sheets';
   if (/linkedin|blogs\.oracle|xiss|manchester/.test(url)) return 'Professional and education';
   if (/eci\.gov|ceobihar|ceoelection|ulbharyana|voterslist/.test(url)) return 'Electoral records';
-  if (/familysearch|censusindia|archive\.org|tourism|gazetteer|cdlib|pinddaan/.test(url)) return 'History and genealogy';
-  if (/madhepuraabtak|livehindustan|avenuemail|rnnews|sharpbharat|biharinfratales/.test(url)) return 'Press and notices';
+  if (/jainqq|searcharchives|familysearch|censusindia|archive\.org|tourism|gazetteer|cdlib|pinddaan/.test(url)) return 'History and genealogy';
+  if (/madhepuraabtak|livehindustan|avenuemail|rnnews|sharpbharat|biharinfratales|hamarasamachar|rashtradoot/.test(url)) return 'Press and notices';
   if (/\.bihar\.gov\.in|biharbhumi|bihar\.nic\.in|madhepura.nic.in|saharsa.nic.in|crsorgi.gov.in|devasthan|indiacode/.test(url)) return 'Government records';
   return 'Business and other sources';
 }
@@ -152,6 +152,14 @@ const profileDialog = $('#profile-dialog');
 let currentPage;
 function routeArchive({scroll = true, focus = false} = {}) {
   const hash = location.hash.slice(1);
+  if (hash === 'khatu') showBranch('khatu');
+  else if (hash === 'family-tree' && branch === 'khatu') showBranch('prem');
+  if (hash === 'name-matches') {
+    $('#roll-coverage').open = false;
+    peopleSearch.value = '';
+    renderTree();
+    $('#name-matches').open = true;
+  }
   let target = document.getElementById(hash);
   const person = hash.startsWith('evidence-') && peopleById.get(hash.slice('evidence-'.length));
   if (!target && person) {
@@ -193,14 +201,14 @@ function goTo(hash, focus = true) {
 }
 window.addEventListener('hashchange', () => routeArchive());
 
-const mobile = matchMedia('(max-width: 760px)');
 const tree = $('#tree-list');
 const peopleSearch = $('#people-search');
 const profile = $('#profile');
 let selected = peopleById.get('gokul') || people[0];
-let branch = selected.branch;
+let expandedId = 'prem';
+let branch = 'prem';
 const partnerOf = person => people.find(entry => entry.id === person.spouse || entry.spouse === person.id);
-const childrenOf = person => people.filter(entry => entry.parent === person.id);
+const childrenOf = person => people.filter(entry => entry.parent === person.id || entry.otherParent === person.id);
 const personAnchor = (person, className = 'ref') =>
   '<a class="'+className+'" href="#family-tree" data-profile-link="'+escape(person.id)+'">'+escape(named(person))+'</a>';
 const familyLinks = (ids = []) => ids.length ?
@@ -208,32 +216,185 @@ const familyLinks = (ids = []) => ids.length ?
 function personMatches(query, person) {
   const job = workFor.get(person.id);
   const translation = hindi.people?.[person.id];
-  return fieldMatch(query, person.name, person.role, person.aliases, translation?.name, translation?.role, job?.title, ...(verification.roll[person.id] || []));
+  return fieldMatch(query, person.name, person.role, person.aliases, person.notes, translation?.notes, translation?.name, translation?.role, job?.title, ...(verification.roll[person.id] || []));
 }
-function treeRow(person, nested = '') {
+function treeRow(person) {
   const display = displayedPerson(person);
   return '<li><button class="person-button" type="button" data-person="'+escape(person.id)+'" aria-pressed="'+(selected.id === person.id)+'">'+
-    '<span><strong>'+escape(display.name)+'</strong><small>'+escape(display.role)+'</small></span>'+
-    badge(person.status)+'</button>'+nested+'</li>';
+    '<span><strong>'+escape(display.name)+'</strong><small>'+escape(display.role)+'</small>'+
+    (verification.portraits[person.id] ? '<small class="photo-label">'+t('Photo available','तस्वीर उपलब्ध')+'</small>' : '')+'</span>'+
+    badge(person.status)+'</button></li>';
 }
+function nameMatches(query) {
+  return verification.nameMatches.filter(m => {
+    const event = verification.sharedEvents[m.event];
+    return fieldMatch(query,m.name,m.hi,m.clue,m.hindi,event?.en,event?.hi);
+  });
+}
+function matchSections(matches) {
+  const sections = Object.entries(verification.sharedEvents).map(([key,event]) => {
+    const guests = matches.filter(m => m.event === key);
+    if (!guests.length) return '';
+    return '<section><h4>'+escape(t(event.en,event.hi))+'</h4><strong>'+
+      guests.map(m => escape(t(m.name,m.hi))).join(' · ')+'</strong><p>'+
+      [...new Set(guests.map(m => escape(t(m.clue,m.hindi))))].join(' ')+'</p>'+
+      '<small>'+t('Also named in this report','इसी खबर में ये नाम भी हैं')+'</small>'+
+      familyLinks(event.people)+refs(event.refs)+'</section>';
+  });
+  return sections.join('') + matches.filter(m => !m.event).map(m =>
+    '<section><h4>'+escape(t(m.name,m.hi))+'</h4><p>'+escape(t(m.clue,m.hindi))+'</p>'+refs(m.refs)+'</section>').join('');
+}
+function renderRollCoverage() {
+  const entries = Object.entries(verification.roll);
+  $('#roll-coverage').innerHTML = '<summary>'+t('Alamnagar · 2003 voter lists · '+entries.length+' entries','आलमनगर · 2003 की मतदाता सूची · '+entries.length+' प्रविष्टियाँ')+'</summary>'+
+    '<p>'+t('Alamnagar parts 51 and 52 cover 1,974 entries. Some names are tentative. Younger children and people registered elsewhere may be absent.',
+    'आलमनगर के भाग 51 और 52 में कुल 1,974 प्रविष्टियाँ हैं। कुछ नामों का मिलान बाकी है। बच्चे और दूसरी जगह दर्ज लोग यहाँ नहीं भी मिल सकते हैं।')+'</p>'+
+    '<details class="inline-details"><summary>'+t('Alamnagar · 2025 search','आलमनगर · 2025 की खोज')+'</summary><p>'+
+    t('Bihar · Madhepura · 70 Alamnagar · SIR Final Roll 2025. Parts 244–246 list Alamnagar Middle School. These PDFs could not be retrieved. The 2003 school may have covered different households.',
+    'बिहार · मधेपुरा · 70 आलमनगर · अंतिम मतदाता सूची 2025। भाग 244–246 में आलमनगर मध्य विद्यालय है। इनकी PDF नहीं मिल सकी। 2003 के मतदान केंद्र का क्षेत्र अलग हो सकता है।')+'</p>'+
+    ext('https://voters.eci.gov.in/download-eroll',t('ECI voter lists','चुनाव आयोग की सूची'),'ref')+'</details>'+
+    [51,52].map(part => '<h4>'+t('Part ','भाग ')+part+'</h4><ul class="child-evidence">'+
+      entries.filter(([,r])=>r[0]===part).sort((a,b)=>a[1][2]-b[1][2]).map(([id,r])=>{
+        const p=peopleById.get(id);
+        const relation=r[6]==='Father'?t('Father','पिता'):r[6]==='Husband'?t('Husband','पति'):t('Disputed field','विवादित रिश्ता');
+        return '<li>'+personAnchor(p)+' '+evidenceLabel(p)+'<small>'+relation+' · '+escape(r[5])+' · '+t('Age in 2003','2003 में उम्र')+' '+r[4]+'</small>'+
+          '<a class="ref" href="#evidence-'+id+'" data-review-person="'+id+'">'+t('Page ','पृष्ठ ')+r[1]+t(' · Entry ',' · क्रमांक ')+r[2]+'</a></li>';
+      }).join('')+'</ul>').join('');
+  $('#jamshedpur').innerHTML = '<summary>'+t('Jamshedpur East · 2003 voter lists','जमशेदपुर पूर्व · 2003 की मतदाता सूची')+'</summary><p>'+
+    t('We searched the available text of 85 parts (1,558 pages), including Telco Colony. We could not verify an entry for Sandeep or Tarun naming Balchand as father.',
+      'टेल्को कॉलोनी सहित 85 भागों के 1,558 पन्नों में उपलब्ध पाठ खोजा। संदीप या तरुण के पिता के रूप में बालचंद की पुष्टि करने वाली प्रविष्टि नहीं मिली।')+
+    '</p><a href="#name-matches">'+t('Tatanagar names awaiting a link','टाटानगर के नाम जिनका रिश्ता पता नहीं')+'</a>'+familyLinks(['balchand','sandeep','tarun'])+'<p>'+t('Part 220, page 2, entry 13 names Har Nath Agarwal as Satyanarayan’s father. No link to this family is known.',
+      'भाग 220, पृष्ठ 2, क्रमांक 13 में सत्यनारायण के पिता हरनाथ अग्रवाल हैं। हमारे परिवार से कोई कड़ी नहीं मिली।')+
+    '</p>'+refs(['Jamshedpur East · 142, p. 1','Jamshedpur East · 148, p. 1','Jamshedpur East · 220, p. 2'])+
+    '<details class="inline-details"><summary>'+t('Which parts were searched?','कौन से भाग देखे गए?')+'</summary><p>19, 28, 39, 47, 59, 68, 79, 88, 98, 108–154, 156, 170, 185, 201, 209–230, 237, 252, 263</p><p>'+
+    t('Old fonts can hide names. The 2024 and 2026 downloads for Telco failed.','पुराने फ़ॉन्ट से नाम छूट सकते हैं। टेल्को की 2024 और 2026 की फ़ाइलें डाउनलोड नहीं हुईं।')+
+    '</p>'+ext('https://voters.eci.gov.in/download-eroll',t('ECI voter lists','चुनाव आयोग की सूची'),'ref')+'</details>';
+}
+function renderDaughtersResearch() {
+  const cards = verification.daughters.map(entry => {
+    const copy = localize(entry,hindi.daughters[entry.id]);
+    return '<article id="daughter-review-'+entry.id+'"><h3>'+escape(copy.title)+'</h3>'+
+      '<p>'+escape(copy.body)+'</p>'+familyLinks(entry.people)+refs(entry.refs,true)+'</article>';
+  }).join('');
+  $('#daughters-research').innerHTML = '<summary>'+t('Daughters and their families · records checked',
+    'बेटियाँ और उनके परिवार · देखे गए दस्तावेज़')+'</summary><div class="land-notes">'+cards+'</div>';
+}
+function ageLabel(person) {
+  if (person.id === 'arjeet') return t('You','आप');
+  if (['prem','tara','uma'].includes(person.id)) return displayedPerson(person).date;
+  if (['nimisha','shyam'].includes(person.id)) return t('Ages differ','उम्र में अंतर');
+  const age = window.ageAt(person,verification.roll[person.id]);
+  if (age === null) return '';
+  if (person.birth) return t('Age ','उम्र ')+age+' · '+person.birth[0];
+  return t('About ','लगभग ')+age+t(' years',' वर्ष');
+}
+function treeHousehold({person,partner,count,pending,expanded}) {
+  const personButton = (p,role) => '<button type="button" class="person-button" data-person="'+p.id+
+    '" aria-haspopup="dialog" aria-pressed="'+(p.id === selected.id)+'">'+(role ? '<small>'+role+'</small>' : '')+
+    '<strong>'+escape(named(p))+'</strong>'+(ageLabel(p) ? '<small>'+escape(ageLabel(p))+'</small>' : '')+
+    (verification.portraits[p.id] ? '<small class="photo-label">'+t('Photo available','तस्वीर उपलब्ध')+'</small>' : '')+'</button>';
+  const uncertain = window.childLinkStatus(person) === 'open';
+  const note = uncertain ? t('Check link','रिश्ते की जाँच बाकी') :
+    person.id === 'gokul' ? t('Link to Ganpat under review','गणपत से रिश्ते की जाँच बाकी') :
+    ['ganpat','balchand'].includes(person.id) ? t('Family account','परिवार के अनुसार') : '';
+  const spouse = partner?.possibleSpouse ? t('Possible spouse','संभावित जीवनसाथी') : t('Spouse','जीवनसाथी');
+  const known = count - pending;
+  const action = !person.parent ? t('Show branch','शाखा देखें') : [
+    known && t(known+(known === 1 ? ' child' : ' children'),known+(known === 1 ? ' संतान' : ' संतानें')),
+    pending && t(pending+' to check',pending+' की जाँच बाकी')
+  ].filter(Boolean).join(' · ');
+  return '<li class="household'+(expanded?' expanded':'')+(uncertain?' uncertain':'')+'">'+
+    (note ? '<small class="tree-note">'+note+'</small>' : '')+personButton(person,'')+
+    (partner ? personButton(partner,spouse) : '')+
+    (count && (person.parent || !expanded) ? '<button type="button" class="descend" data-expand="'+person.id+
+      '" aria-expanded="'+expanded+'" aria-label="'+escape(named(person))+' · '+action+'">'+action+icon('chevron')+'</button>' : '')+'</li>';
+}
+function generation(members,label) {
+  return '<ul class="generation" style="--size:'+members.length+'" aria-label="'+escape(label)+'">'+members.join('')+'</ul>';
+}
+function khatuChart() {
+  const records = verification.khatu;
+  const node = ([en,hi,serial,age,wife,wifeHi,wifeSerial],active=false) =>
+    '<li class="household'+(active?' expanded':'')+'"><strong>'+escape(t(en,hi))+'</strong><small>'+
+    (serial ? t('Age '+age+' · #'+serial,'उम्र '+age+' · #'+serial) : t('Father in entry 611','क्रमांक 611 में पिता'))+'</small>'+
+    (wife ? '<small class="roll-spouse">'+escape(t('Wife · '+wife,'पत्नी · '+wifeHi))+' #'+wifeSerial+'</small>' : '')+'</li>';
+  return '<div id="khatu"><h3>'+t('Khatu Shyamji · 2002','खाटूश्यामजी · 2002')+'</h3><p>'+
+    t('The Khatu roll lists Ganpat Lal. Our Bihar family remembers Ganpat Ram. No record yet connects the two.',
+      'यह अलग परिवार है। यहाँ गणपत लाल का नाम है। बिहार में परिवार गणपत राम को याद करता है। कोई साझा पूर्वज अभी प्रमाणित नहीं है।')+'</p></div>'+
+    generation([node(records.father,true)],t('Father','पिता'))+
+    generation([node(records.ganpat,true)],t('Ganpat Lal','गणपत लाल'))+
+    generation(records.sons.map(row=>node(row)),t('Sons listed with Ganpat Lal','गणपत लाल के नाम से दर्ज बेटे'))+
+    '<div class="tree-citation"><p>'+t('Ages are from 2002. Entry 622 names Mukesh without Kumar. Entry 625 names Govardhan as Sangeeta Devi’s husband, a possible match for Gordhan. These entries omit surnames. The six names also appear with close spelling variants in petition 14303/2025. Petition 14297/2025 names Puran Mal Harnathka, son of Ganpat Lal Harnathka.',
+      'उम्र 2002 की है। क्रमांक 622 में मुकेश के साथ कुमार नहीं लिखा है। 625 में संगीतादेवी के पति गोवर्धन हैं, जो गोरधन हो सकते हैं। सूची में उपनाम नहीं हैं। याचिका 14303/2025 में इन छह नामों से मिलते नाम हैं। याचिका 14297/2025 में पूरण मल हरनाथका के पिता गणपत लाल हरनाथका हैं।')+
+    '</p>'+refs(records.refs)+'<details class="inline-details"><summary>'+t('Where the surname appears in Khatu','खाटू में हरनाथका उपनाम कहाँ मिला?')+'</summary><p>'+
+    t('Rashtradoot reported a 2023 cricket tournament in memory of Ganpat Lal Harnathka. The report names Suresh Harnathka as a guest. A 2024 report names Suresh, Kedar Mal and Mukesh as Harnathkas. Neither article specifies their relationship.',
+      'राष्ट्रदूत में 2023 के क्रिकेट टूर्नामेंट की खबर में स्व. गणपत लाल हरनाथका की स्मृति और अतिथि सुरेश हरनाथका का ज़िक्र है। 2024 की खबर में सुरेश, केदारमल और मुकेश के साथ हरनाथका लिखा है। दोनों खबरों में आपसी रिश्ता नहीं बताया गया।')+
+    '</p>'+refs(records.press)+'</details></div>';
+}
+// Draw between measured rows so connectors follow wrapped names and translated text.
+function connectRows() {
+  const lines = $('svg.tree-lines', tree);
+  if (!lines || !tree.offsetWidth) return;
+  const rows = $$('.generation',tree);
+  const paths = [];
+  for (let i=1; i<rows.length; i++) {
+    const from = $('.expanded',rows[i-1]);
+    const nodes = [...rows[i].children];
+    const x = from.offsetLeft + from.offsetWidth/2;
+    const y = from.offsetTop + from.offsetHeight;
+    const mid = nodes[0].offsetTop - (nodes[0].offsetTop - y > 32 ? 9 : 16);
+    // Route the line around any siblings stacked below the expanded household.
+    const start = from.nextElementSibling?.offsetTop > from.offsetTop
+      ? 'M'+(from.offsetLeft + from.offsetWidth)+' '+(y-22)+' h8 V'+(rows[i-1].offsetTop + rows[i-1].offsetHeight + 8)+' H'+x
+      : 'M'+x+' '+y;
+    const stacked = nodes.length > 1 && nodes[1].offsetTop !== nodes[0].offsetTop;
+    const spine = nodes[0].offsetLeft - 12;
+    const tentative = $('[data-person="ganpat"]',from) ? ' class="tentative-line"' : '';
+    for (const to of nodes) {
+      const end = stacked ? spine+' V'+(to.offsetTop + to.offsetHeight/2)+' H'+to.offsetLeft :
+        (to.offsetLeft + to.offsetWidth/2)+' V'+to.offsetTop;
+      paths.push('<path'+tentative+' d="'+start+' V'+mid+' H'+end+'"/>');
+    }
+  }
+  lines.innerHTML = paths.join('');
+}
+new ResizeObserver(connectRows).observe(tree);
 function renderTree() {
   const query = peopleSearch.value.trim();
-  const visible = people.filter(person => query ? personMatches(query, person) : person.branch === branch);
-  const ids = new Set(visible.map(person => person.id));
-  const rendered = new Set();
-  function nest(person) {
-    rendered.add(person.id);
-    const partner = partnerOf(person);
-    const related = visible.filter(candidate => !rendered.has(candidate.id) &&
-      (candidate.parent === person.id || (!candidate.parent && candidate.id === partner?.id)));
-    return treeRow(person, related.length ? '<ul>'+related.map(nest).join('')+'</ul>' : '');
+  const matches = nameMatches(query);
+  const panel = $('#name-matches');
+  panel.hidden = !matches.length;
+  panel.open = !!query || location.hash === '#name-matches';
+  panel.innerHTML = '<summary>'+t('Names awaiting a family link','इनका रिश्ता अभी पता नहीं')+' ('+matches.length+')</summary>'+
+    '<p>'+t('These names are outside the tree. Appearing in the same report does not establish kinship.','ये नाम अभी वंशवृक्ष से अलग हैं। एक ही खबर में नाम आने से रिश्ता साबित नहीं होता।')+'</p>'+matchSections(matches);
+  const count = $('#people-count');
+  const lines = '<svg class="tree-lines" aria-hidden="true"></svg>';
+  if (query) {
+    const found = people.filter(p=>personMatches(query,p));
+    const khatu = [verification.khatu.father,verification.khatu.ganpat,...verification.khatu.sons]
+      .some(row=>fieldMatch(query,...row,'Khatu खाटू'));
+    tree.innerHTML = (found.length ? '<ul class="lineage">'+found.map(treeRow).join('')+'</ul>' : '')+
+      (khatu ? '<a href="#khatu" class="button">'+t('Khatu · separate tree','खाटू · अलग परिवार')+'</a>' : '')+
+      (!found.length && !khatu && !matches.length ? empty(t('No match. Try another spelling.', 'यह नाम नहीं मिला। दूसरी वर्तनी आज़माएँ।')) : '');
+    count.textContent = t(found.length+' matches in the family tree', 'वंशवृक्ष में '+found.length+' नाम मिले');
+  } else if (branch === 'khatu') {
+    tree.innerHTML = lines+khatuChart();
+    count.textContent = t('Dantaramgarh · Part 99 · pages 15–16','दांतारामगढ़ · भाग 99 · पृष्ठ 15–16');
+  } else {
+    const rows = window.familyRows(people,expandedId);
+    tree.innerHTML = lines + '<div class="tree-key"><a href="#question-ganpat-link">'+
+      t('Ganpat and Gokul · relationship under review','गणपत और गोकुल · रिश्ते की जाँच बाकी')+'</a><small>'+
+      t('Approximate ages use the 2003 roll, projected to ','अनुमानित उम्र 2003 की सूची से ')+new Date().getFullYear()+
+      t(' if living.',' तक है, यदि जीवित हैं।')+'</small></div>' + rows.map((row,i) => {
+      const parent = rows[i-1]?.find(group => group.expanded)?.person;
+      const label = parent?.id === 'ganpat' ? t('Family line · exact link unverified','पारिवारिक वंश · रिश्ते की पुष्टि बाकी') :
+        parent ? t('Children of '+named(parent),named(parent)+' की संतानें') : t('Brothers according to the family','परिवार के अनुसार दोनों भाई थे');
+      return (parent ? '<div class="generation-caption">'+escape(label)+'</div>' : '<p class="brothers">'+label+'</p>')+
+        generation(row.map(treeHousehold),label);
+    }).join('');
+    count.textContent = t(rows.length+' generations in view · Select a name for sources',rows.length+' पीढ़ियाँ · स्रोत के लिए नाम दबाएँ');
   }
-  const branchRoots = visible.filter(person => !ids.has(person.parent) && !(person.spouse && ids.has(person.spouse)));
-  tree.innerHTML = visible.length ? '<ul class="lineage">'+(query ? visible.map(person => treeRow(person)).join('') :
-    branchRoots.map(person => rendered.has(person.id) ? '' : nest(person)).join('')+
-    visible.map(person => rendered.has(person.id) ? '' : nest(person)).join(''))+'</ul>' :
-    empty(t('No matching name. Try another spelling.', 'यह नाम नहीं मिला। दूसरी वर्तनी आज़माएँ।'));
-  $('#people-count').textContent = t(visible.length+' relatives shown', visible.length+' सदस्य दिख रहे हैं');
+  connectRows();
   $$('#branches button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.branch === branch && !query)));
 }
 function needsCheck(person) {
@@ -243,27 +404,51 @@ function evidenceLabel(person) {
   return '<span class="evidence-badges">'+badge(person.status)+
     (needsCheck(person) && person.status !== 'open' ? badge('open') : '')+'</span>';
 }
+function childEvidence(child, parent) {
+  const other = child.otherParent === parent.id;
+  const row = !other && verification.roll[child.id];
+  const display = displayedPerson(child);
+  const status = other ? 'family' : window.childLinkStatus(child);
+  const role = other && child.adoptiveMother ? t('Adopted son','दत्तक पुत्र') : display.role;
+  const locator = row ? t('2003 roll · Part '+row[0]+' · p. '+row[1]+' · entry '+row[2],
+    '2003 मतदाता सूची · भाग '+row[0]+' · पृ. '+row[1]+' · क्रमांक '+row[2]) : t('View evidence','जानकारी देखें');
+  return '<li>'+personAnchor(child)+' '+badge(status)+'<small>'+escape(role)+
+    (display.date ? ' · '+escape(display.date) : '')+'</small>'+
+    '<a class="ref" href="#evidence-'+child.id+'" data-review-person="'+child.id+'">'+locator+'</a></li>';
+}
 function renderProfile(person) {
   const display = displayedPerson(person);
   const parent = peopleById.get(person.parent);
   const partner = partnerOf(person);
+  const possible = people.find(p => p.possibleSpouse === person.id || p.id === person.possibleSpouse);
+  const brother = people.find(p => p.familyBrother === person.id || p.id === person.familyBrother);
   const children = childrenOf(person);
   const caseNumber = personCases[person.id];
   const earlier = additions.historical.find(item => item.ids.includes(person.id));
   const relatedQuestions = questions.filter(q => q.people?.includes(person.id));
+  const daughterRecord = verification.daughters.find(entry => entry.people.includes(person.id));
   const relatedWork = workFor.get(person.id);
-  const picture = '<div class="profile-heading"><h3>'+escape(display.name)+'</h3><p>'+escape(display.role)+'</p>'+evidenceLabel(person)+'</div>';
+  const portrait = verification.portraits[person.id];
+  const photo = portrait?.image ? '<a class="profile-portrait" href="'+escape(portrait.image)+'" target="_blank" rel="noopener"><img src="'+
+    escape(portrait.image)+'" alt="'+escape(t('Open portrait of ','तस्वीर खोलें · ')+display.name)+'" width="137" height="169"></a>' : '';
+  const picture = '<div class="profile-heading">'+photo+'<div><h3>'+escape(display.name)+'</h3><p>'+escape(display.role)+'</p>'+
+    evidenceLabel(person)+(portrait ? '<div class="profile-photo-source">'+t('Photo source','तस्वीर का स्रोत')+refs([portrait.ref])+'</div>' : '')+'</div></div>';
   const info = [
-    [t('Dates','उम्र और तारीख़'), escape(display.date)],
-    [t('Parent','पिता या माता'), parent && personAnchor(parent)+(person.id==='gokul' ? ' '+badge('family') : '')],
+    [t('Dates','उम्र और तारीख़'), escape([...new Set([ageLabel(person),display.date].filter(Boolean))].join(' · '))],
+    [person.id === 'gokul' ? t('Reported father','परिवार के अनुसार पिता') : t('Parent','पिता या माता'),
+      parent && personAnchor(parent)+' '+badge(window.childLinkStatus(person))],
+    [t('Brother','भाई'), brother && personAnchor(brother)+' '+badge('family')],
+    [person.adoptiveMother ? t('Adoptive mother','दत्तक माता') : t('Other parent','दूसरे अभिभावक'),
+      person.otherParent && personAnchor(peopleById.get(person.otherParent))+' '+badge('family')],
+    [t('Possible spouse','संभावित जीवनसाथी'), possible && personAnchor(possible)],
     [t('Spouse','जीवनसाथी'), partner && personAnchor(partner)],
   ].filter(([,value]) => value);
   const rows = '<dl class="profile-rows">'+info.map(([title,value]) => '<div><dt>'+title+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
-  const siblings = parent && person.status !== 'open' ? childrenOf(parent).filter(child => child.id !== person.id && child.status !== 'open') : [];
+  const siblings = parent && person.id !== 'manish' && person.status !== 'open' ? childrenOf(parent).filter(child => child.id !== person.id && child.id !== 'manish' && child.status !== 'open') : [];
   const siblingList = siblings.length ? '<h4>'+t('Siblings shown in this branch','इस शाखा के भाई-बहन')+'</h4>'+familyLinks(siblings.map(child=>child.id)) : '';
-  const childList = children.length ? '<h4>'+t('Children in this branch','इस शाखा के बच्चे')+'</h4>'+
-    '<ul class="child-evidence">'+children.map(child =>
-      '<li>'+personAnchor(child)+(displayedPerson(child).date ? '<small>'+escape(displayedPerson(child).date)+'</small>' : '')+'</li>').join('')+'</ul>' : '';
+  const childList = children.length ? '<h4>'+(person.id === 'ganpat' ? t('Reported descendant','परिवार के अनुसार वंशज') :
+    t('Children listed','दर्ज बच्चे'))+' ('+children.length+')</h4>'+
+    '<ul class="child-evidence">'+children.map(child => childEvidence(child,person)).join('')+'</ul>' : '';
   const paper = '<details class="inline-details"><summary>'+t('Story and source links','जानकारी और मूल स्रोत')+'</summary><p class="profile-story">'+escape(display.notes)+'</p>'+
     (person.aliases ? '<p>'+escape(person.aliases)+'</p>' : '')+refs(person.refs)+'</details>';
   const workLink = relatedWork ? '<a class="button" href="#work" data-work-person="'+escape(person.id)+'">'+t('Work and business','काम और कारोबार')+'</a>' : '';
@@ -272,46 +457,88 @@ function renderProfile(person) {
     earlier ? '<a class="button" href="#earlier-land">'+t('Earlier land papers','पुराने ज़मीन के कागज़')+'</a>' : '';
   const questionLink = relatedQuestions.map(q=>'<a class="button" href="#question-'+escape(q.id)+'">'+
     escape(localize(q,hindi.history.questions[q.id]).title)+'</a>').join('');
-  return picture+rows+siblingList+childList+paper+'<div class="profile-actions">'+
+  const mentions = Object.entries(verification.sharedEvents).filter(([,event]) => event.people.includes(person.id))
+    .map(([key,event]) => '<h4>'+escape(t(event.en,event.hi))+'</h4><p>'+
+      verification.nameMatches.filter(m => m.event === key).map(m => escape(t(m.name,m.hi))).join(' · ')+'</p>'+refs(event.refs)).join('');
+  const reports = mentions ? '<details class="inline-details"><summary>'+t('In the same reports · relationship unknown','एक ही खबर में नाम · रिश्ता अज्ञात')+'</summary>'+mentions+'</details>' : '';
+  const research = ['ganpat','gokul','rameshwar'].includes(person.id) ?
+    '<a class="button" href="#chapoli">'+t('Ancestry and surname records','पूर्वज और उपनाम के दस्तावेज़')+'</a>' : '';
+  const daughterLink = daughterRecord ? '<a class="button" href="#daughter-review-'+daughterRecord.id+'">'+
+    t('Daughters’ records','बेटियों के दस्तावेज़')+'</a>' : '';
+  return picture+rows+siblingList+childList+reports+paper+'<div class="profile-actions">'+daughterLink+
     '<a class="button" href="#evidence" data-review-person="'+escape(person.id)+'">'+t('Family records','रिश्ते के दस्तावेज़')+'</a>'+
-    landLink+workLink+questionLink+'</div>';
+    research+landLink+workLink+questionLink+'</div>';
 }
-function selectPerson(id, { open = false, resetSearch = false } = {}) {
-  const person = peopleById.get(id);
-  if (!person) return;
-  selected = person;
-  branch = person.branch;
-  if (resetSearch) peopleSearch.value = '';
-  renderTree();
-  const markup = renderProfile(person);
-  profile.innerHTML = markup;
-  if (open && mobile.matches) {
-    $('#mobile-profile').innerHTML = markup;
-    if (!profileDialog.open) profileDialog.showModal();
-    const heading = $('h3', $('#mobile-profile'));
-    heading.tabIndex = -1;
-    heading.focus({preventScroll:true});
+function showProfile(person) {
+  profile.innerHTML = renderProfile(person);
+  if (!profileDialog.open) profileDialog.showModal();
+  profileDialog.scrollTop = 0;
+  const heading = $('h3',profile);
+  heading.tabIndex = -1;
+  heading.focus({preventScroll:true});
+}
+function selectPerson(id) {
+  if (location.hash === '#khatu') history.replaceState(null,'','#family-tree');
+  selected = peopleById.get(id);
+  if (peopleSearch.value || !tree.querySelector('[data-person="'+id+'"]')) {
+    peopleSearch.value = '';
+    branch = selected.branch;
+    expandedId = selected.spouse || selected.possibleSpouse || selected.id;
+    renderTree();
   }
+  $$('[data-person]',tree).forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.person===id)));
+  showProfile(selected);
+}
+function showBranch(id) {
+  branch = id;
+  peopleSearch.value = '';
+  $('#roll-coverage').open = false;
+  $('#jamshedpur').open = false;
+  if (id !== 'khatu') {
+    expandedId = id;
+    selected = peopleById.get(id);
+  }
+  renderTree();
+  $('#name-matches').open = false;
 }
 $('#branches').addEventListener('click', event => {
   const button = event.target.closest('[data-branch]');
   if (!button) return;
-  selectPerson({prem:'gokul', tara:'tara', lakhi:'lakhi'}[button.dataset.branch], {resetSearch:true});
-  tree.scrollTop = 0;
+  const next = button.dataset.branch;
+  history.replaceState(null,'',next === 'khatu' ? '#khatu' : '#family-tree');
+  showBranch(next);
 });
-peopleSearch.addEventListener('input', renderTree);
+peopleSearch.addEventListener('input', () => {
+  $('#roll-coverage').open = false;
+  renderTree();
+});
 tree.addEventListener('click', event => {
-  const button = event.target.closest('[data-person]');
-  if (!button) return;
-  const top = tree.scrollTop;
-  selectPerson(button.dataset.person, {open:true});
-  tree.scrollTop = top;
-  if (!mobile.matches) $('.person-button[aria-pressed="true"]', tree)?.focus({preventScroll:true});
+  const button = event.target.closest('button');
+  if (button?.dataset.person) selectPerson(button.dataset.person);
+  if (!button?.dataset.expand) return;
+  selected = peopleById.get(button.dataset.expand);
+  if (!selected.parent) {
+    const rootId = selected.id;
+    showBranch(selected.branch);
+    $('[data-person="'+rootId+'"]',tree).focus({preventScroll:true});
+    return;
+  }
+  expandedId = button.getAttribute('aria-expanded') === 'true' ? selected.parent : selected.id;
+  branch = selected.branch;
+  renderTree();
+  const toggle = $('[data-expand="'+selected.id+'"]',tree);
+  toggle.focus({preventScroll:true});
+  if (toggle.getAttribute('aria-expanded') === 'true') {
+    const next = $$('.generation', tree).at(-1);
+    if (next.getBoundingClientRect().bottom > innerHeight) {
+      if (next.previousElementSibling.offsetHeight) next.previousElementSibling.scrollIntoView({block:'start'});
+      else toggle.scrollIntoView({block:'center'});
+    }
+  }
 });
 profileDialog.addEventListener('close', () => {
-  if (currentPage?.id === 'family-tree') $('.person-button[aria-pressed="true"]', tree)?.focus({preventScroll:true});
+  if (currentPage?.id === 'family-tree') $('[data-person][aria-pressed="true"]', tree)?.focus();
 });
-mobile.addEventListener('change', () => { if (!mobile.matches && profileDialog.open) profileDialog.close(); });
 
 const evidenceQuery = $('#evidence-query');
 const evidenceFilter = $('#evidence-filter');
@@ -335,7 +562,7 @@ function evidenceBody(person) {
   }).join('');
   return '<div class="evidence-content">'+original+
     (display.date ? '<p><strong>'+t('Dates and ages','उम्र और तारीख़ें')+'</strong> '+escape(display.date)+'</p>' : '')+
-    familyLinks([parent,partner].filter(Boolean).map(relative => relative.id))+
+    familyLinks([parent,peopleById.get(person.otherParent),partner].filter(Boolean).map(relative => relative.id))+
     (person.aliases ? '<p class="evidence-meta">'+t('Other spellings','दूसरी वर्तनियाँ')+' · '+escape(person.aliases)+'</p>' : '')+
     '<p class="profile-story">'+escape(display.notes)+'</p>'+about+refs(person.refs)+
     '<p>'+personAnchor(person,'button')+'</p></div>';
@@ -522,6 +749,7 @@ function archiveSearch() {
   const matchedSources = sourceItems.filter(source=>sourceMatch(query,source));
   const results = [
     ...matches.map(person => result(named(person),t('Family','परिवार'),'href="#family-tree" data-profile-link="'+escape(person.id)+'"')),
+    ...nameMatches(query).map(m => result(t(m.name,m.hi),t('Family link unknown','रिश्ता अज्ञात'),'href="#name-matches" data-match-name="'+escape(m.name)+'"')),
     ...matchingPlots.map(group => result(t('Plot ','प्लॉट ')+group.khesra+' · '+t('Khata ','खाता ')+group.khata,t('Land','ज़मीन'),'href="'+plotHash(group)+'"')),
     ...(['3002','1857'].includes(normalize(query)) ?
       [result(t('Plot 3002 · Khata 1857','प्लॉट 3002 · खाता 1857'),t('Earlier land paper','पुराना ज़मीन का कागज़'),'href="#historic-plot"')] : []),
@@ -547,6 +775,12 @@ document.addEventListener('click',event => {
   if (!hash.startsWith('#')) return;
   event.preventDefault();
 
+  if (link.dataset.matchName) {
+    goTo('#name-matches');
+    peopleSearch.value = link.dataset.matchName;
+    renderTree();
+    return;
+  }
   const personId = link.dataset.profileLink;
   const evidenceId = link.dataset.reviewPerson;
   if (profileDialog.open && !personId) profileDialog.close();
@@ -564,15 +798,9 @@ document.addEventListener('click',event => {
     return;
   }
   if (personId) {
-    if (currentPage?.id !== 'family-tree') goTo('#family-tree');
-    selectPerson(personId,{open:true,resetSearch:true});
-    if (!mobile.matches) {
-      const personButton = $('[aria-pressed="true"]',tree);
-      if (personButton) {
-        tree.scrollTop += personButton.getBoundingClientRect().top-tree.getBoundingClientRect().top-12;
-        personButton.focus({preventScroll:true});
-      }
-    }
+    if (link.closest('#roll-coverage')) $('#roll-coverage').open = false;
+    if (link.closest('#roll-coverage, #name-matches, #jamshedpur') || currentPage?.id !== 'family-tree') goTo('#family-tree');
+    selectPerson(personId);
     return;
   }
   goTo(hash);
@@ -631,8 +859,11 @@ function renderGuides() {
   }
 }
 function renderArchive() {
+  renderRollCoverage();
+  renderDaughtersResearch();
   const openEvidence = $('#evidence-list details[open]')?.id.slice('evidence-'.length);
-  selectPerson(selected.id,{open:profileDialog.open});
+  renderTree();
+  if (profileDialog.open) showProfile(selected);
   renderEvidence(openEvidence);
   renderHistory();
   renderQuestions();

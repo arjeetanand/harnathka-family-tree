@@ -170,3 +170,117 @@ test('family prompts and business sources stay linked in both languages', () => 
   assert.equal(HISTORY.businesses.length,sandbox.window.ARCHIVE_HINDI.history.businesses.length);
   assert(HISTORY.businesses.find(b=>b.name==='Mahabir Traders').refs.some(r=>r.includes('1411')));
 });
+
+test('unplaced names stay outside the lineage and tentative spouses are separate', () => {
+  for (const item of v.nameMatches) {
+    assert(item.hi && item.hindi && item.clue);
+    const report = item.event && v.sharedEvents[item.event];
+    if (item.event) assert(report && report.people.every(id => people.has(id)));
+    const refs = report ? report.refs : item.refs;
+    assert(refs.length);
+    checkRefs(refs);
+    assert(!PEOPLE.some(person => person.name === item.name));
+  }
+  for (const person of PEOPLE.filter(p => p.possibleSpouse)) {
+    assert(people.has(person.possibleSpouse));
+    assert(!person.spouse && people.get(person.possibleSpouse).spouse !== person.id);
+  }
+});
+
+test('secondary parent links and electoral coverage have traceable sources', () => {
+  for (const p of PEOPLE.filter(p => p.otherParent)) {
+    assert.equal(people.get(p.otherParent).spouse, p.parent);
+    assert(p.otherParent !== p.parent);
+  }
+  assert.equal(people.get('sushil').adoptiveMother,true);
+  const seen = new Set();
+  for (const [id,[part,page,serial]] of Object.entries(v.roll)) {
+    assert(people.has(id));
+    assert(labels.has('2003 Alamnagar roll · Part '+part+', PDF p. '+page));
+    assert(!seen.has(part+'/'+serial));
+    seen.add(part+'/'+serial);
+  }
+});
+
+test('each profile has a route through the tree and partners stay in the same generation', () => {
+  const rowsFor = id => sandbox.window.familyRows(PEOPLE,id);
+  for (const p of PEOPLE) {
+    const rows = rowsFor(p.id);
+    const shown = rows.flat().flatMap(node => [node.person.id,node.partner?.id]).filter(Boolean);
+    assert(shown.includes(p.id), p.id);
+    assert.equal(new Set(shown).size,shown.length);
+    rows.forEach((row,i) => {
+      assert.equal(row.filter(node=>node.expanded).length, i === rows.length-1 ? 0 : 1);
+      if (i) assert(row.every(node=>node.person.parent===rows[i-1].find(n=>n.expanded).person.id));
+    });
+  }
+  assert.deepEqual(Array.from(rowsFor('prem')[2], n=>n.person.id),['prem','tara']);
+  for (const [id,root] of [['prem','ganpat'],['sandeep','rameshwar']]) {
+    const elders = rowsFor(id)[0];
+    assert.deepEqual(Array.from(elders, n=>n.person.id),['ganpat','rameshwar']);
+    assert.equal(elders.find(n=>n.expanded).person.id, root);
+  }
+  assert.deepEqual(Array.from(rowsFor('shant').at(-1),n=>n.person.id),['sushil','madhuri']);
+  assert.equal(rowsFor('neetu').flat().find(n=>n.partner?.id==='neetu').person.id,'sandeep');
+});
+test('a named voter is not counted as a confirmed child when the parent link is pending', () => {
+  const groups = sandbox.window.familyRows(PEOPLE,'binod').flat();
+  const binod = groups.find(n=>n.person.id==='binod');
+  assert.equal(binod.count - binod.pending, 2);
+  assert.equal(binod.pending, 1);
+  assert.equal(sandbox.window.childLinkStatus(people.get('manish')), 'open');
+  assert.equal(sandbox.window.childLinkStatus(people.get('gokul')), 'family');
+});
+test('the Khatu roll is a comparison only, with two source pages and a distinct Suresh entry', () => {
+  checkRefs(v.khatu.refs);
+  checkRefs(v.khatu.press);
+  assert.deepEqual(Array.from(v.khatu.sons,row=>row[2]),[613,615,617,619,621,624]);
+  assert(!PEOPLE.some(p=>p.branch==='khatu'));
+});
+
+test('extended households preserve parentage and the unverified ancestor stays outside the tree', () => {
+  const children = id => PEOPLE.filter(p=>p.parent===id);
+  assert.equal(children('prem').length,7);
+  assert.equal(children('meera').length,3);
+  assert.equal(children('sushil').length,5);
+  assert.equal(people.get('prashant').parent,'sushil');
+  assert.equal(children('ankit')[0].otherParent,'shalini');
+  assert(!people.get('ganpat').parent);
+  assert(HISTORY.questions.some(q=>q.id==='bhajan-lal'));
+});
+test('age respects the birthday, avoids conflicting rolls and projects dated ages', () => {
+  const age = (id,d) => sandbox.window.ageAt(people.get(id),v.roll[id],new Date(2026,3,d));
+  assert.equal(age('ghanshyam',15),54);
+  assert.equal(age('ghanshyam',16),55);
+  assert.equal(age('binod',16),65);
+  assert.equal(age('nimisha',16),null);
+  assert.equal(age('prashant',16),null);
+});
+
+test('daughters research links real profiles and sources without adding candidate relatives', () => {
+  const reviews = new Map(v.daughters.map(entry => [entry.id, entry]));
+  for (const id of ['uma','neelam','usha','meera','madhuri','gokul','binod']) {
+    const entry = reviews.get(id);
+    assert(entry.people.every(id => people.has(id)));
+    assert(sandbox.window.ARCHIVE_HINDI.daughters[id]?.body);
+    checkRefs(entry.refs);
+  }
+  assert(reviews.get('uma').refs.includes('Supaul 2003 · Part 64, PDF p. 11'));
+  assert.equal(people.get('uma').status,'family');
+  assert(!PEOPLE.some(p => /santhalia/i.test(p.name)));
+});
+
+test('portraits are assigned to named profiles with a source and local images exist', () => {
+  for (const [id, portrait] of Object.entries(v.portraits)) {
+    assert(people.has(id));
+    checkRefs([portrait.ref]);
+    if (portrait.image) {
+      const bytes = readFileSync(join(__dirname, '..', portrait.image));
+      assert.equal(bytes.subarray(1,4).toString(), 'PNG');
+    }
+  }
+  assert.equal(people.get('gokul').status, 'record');
+  assert.equal(sandbox.window.childLinkStatus(people.get('gokul')), 'family');
+  assert(HISTORY.questions.some(q => q.id === 'ganpat-link' && /grandfather/.test(q.title)));
+  assert.match(people.get('prem').date, /^Deceased/);
+});

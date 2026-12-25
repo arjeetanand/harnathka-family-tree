@@ -1,6 +1,186 @@
 /* Source locators used by the evidence review. Ages refer to the source year. */
 window.FAMILY_VERIFICATION = {
+  portraits: {
+    arjeet: {ref:'Oracle · Arjeet Anand author bio'},
+    shruti: {ref:'XISS · Shruti Harnathka placement profile', image:'assets/portraits/shruti-xiss.png'}
+  },
+  // A comparison household only. No link to the Bihar family has been proved.
+  khatu: {
+    father:['Shyo Pratap','श्यो प्रताप'],
+    ganpat:['Ganpat Lal','गणपत लाल',611,79,'Gyarasi','ग्यारसी',612],
+    sons:[
+      ['Kedar Mal','केदार मल',613,50,'Kamla','कमला',614],
+      ['Puran Mal','पूरण मल',615,45,'Savitri','सावित्री',616],
+      ['Sita Ram','सीता राम',617,42,'Kiran','किरण',618],
+      ['Suresh Kumar','सुरेश कुमार',619,37,'Surgyan','सुरग्यान',620],
+      ['Mukesh Kumar','मुकेश कुमार',621,32,'Usha Devi','उषा देवी',622],
+      ['Gordhan','गोरधन',624,30]
+    ],
+    refs:['Khatu · Part 99, p. 15','Khatu · Part 99, p. 16','Court transcript · 14297 & 14303/2025'],
+    press:['Rashtradoot · 4 Jan 2023, printed p. 5, PDF p. 8','Hamara Samachar · 9 Apr 2024']
+  },
+  sharedEvents: {
+    showroom: {en:'Sakchi showroom opening · August 2024', hi:'साकची शोरूम का उद्घाटन · अगस्त 2024', people:['balchand','sandeep','neetu'], refs:['The Avenue Mail, 7 August 2024, p. 7']},
+    festival: {en:'Shakambhari festival · Jamshedpur', hi:'शाकंभरी उत्सव · जमशेदपुर', people:['sandeep','neetu'], refs:['Shakambhari event']}
+  },
+  nameMatches: [
+    {name:'Naresh Harnathka',hi:'नरेश हरनाथका',clue:'Tatanagar · treasurer of the dharamshala committee in 2015. No family link established.',hindi:'टाटानगर · 2015 में धर्मशाला समिति के कोषाध्यक्ष। रिश्ता अज्ञात है।',refs:['Tatanagar committee · 2015']},
+    {name:'Suresh Harnathka',hi:'सुरेश हरनाथका',clue:'Tatanagar · named with Sitaram and Naresh in 2015. No link to Khatu proved.',hindi:'टाटानगर · 2015 में सीताराम और नरेश के साथ नाम है। खाटू से संबंध अज्ञात है।',refs:['Tatanagar committee · 2015']},
+    {name:'Sitaram Harnathka',hi:'सीताराम हरनाथका',clue:'Tatanagar · trustee in the 2015 report.',hindi:'टाटानगर · 2015 की खबर में ट्रस्टी।',refs:['Tatanagar committee · 2015']},
+    {name:'Abhishek Kumar Harnathka',hi:'अभिषेक कुमार हरनाथका',clue:'Jamshedpur · CA, Harnathka & Associates. Possible match for Abhishek.',hindi:'जमशेदपुर · सीए, हरनाथका एंड एसोसिएट्स। अभिषेक से मिलान बाकी है।',refs:['ASL Industries · 2022, p. 10']},
+    {name:'Anubhav Harnathka',hi:'अनुभव हरनाथका',event:'showroom',clue:'Listed among the guests.',hindi:'अतिथियों की सूची में नाम है।'},
+    {name:'Hari Harnathka',hi:'हरि हरनाथका',event:'showroom',clue:'Listed among the guests.',hindi:'अतिथियों की सूची में नाम है।'},
+    {name:'Tanvi Harnathka',hi:'तन्वी हरनाथका',event:'festival',clue:'Honoured at the festival.',hindi:'उत्सव में सम्मानित हुईं।'},
+    {name:'Anand Harnathka',hi:'आनंद हरनाथका',event:'festival',clue:'The report lists Pooja and Anand together.',hindi:'खबर में पूजा और आनंद का नाम साथ लिखा है।'},
+    {name:'Pooja Harnathka',hi:'पूजा हरनाथका',event:'festival',clue:'The report lists Pooja and Anand together.',hindi:'खबर में पूजा और आनंद का नाम साथ लिखा है।'},
+    {name:'Lalak Harnathka', hi:'ललक हरनाथका', clue:'IIT Roorkee · 2019 department gold medal, Process Engineering with MBA', hindi:'आईआईटी रुड़की · 2019 में प्रोसेस इंजीनियरिंग और एमबीए के लिए विभागीय स्वर्ण पदक', refs:['IIT Roorkee · 2019 medals']},
+    {name:'Vatika Harnathka', hi:'वाटिका हरनाथका', clue:'St. Xavier’s College, Kolkata · 2020 quiz list, entry 116', hindi:'सेंट ज़ेवियर्स कॉलेज, कोलकाता · 2020 की प्रश्नोत्तरी सूची, क्रमांक 116', refs:['St. Xavier’s · p. 10']},
+    {name:'Nivedan Harnathka', hi:'निवेदन हरनाथका', clue:'LinkedIn · Eli Lilly, Bengaluru', hindi:'LinkedIn · एली लिली, बेंगलुरु', refs:['Nivedan · LinkedIn']},
+    {name:'Harsh Harnathka', hi:'हर्ष हरनाथका', clue:'ARKA Jain University · MBA project at Tata Steel, Jamshedpur, 2021', hindi:'अर्का जैन विश्वविद्यालय · 2021 में टाटा स्टील, जमशेदपुर में एमबीए प्रोजेक्ट', refs:['ARKA Jain · p. 5']}
+  ],
+  daughters: [
+    {
+      "id": "uma",
+      "title": "Late Uma · Supaul",
+      "people": [
+        "uma",
+        "anil",
+        "sunil"
+      ],
+      "refs": [
+        "Supaul 2003 · Part 64, PDF p. 11",
+        "Supaul Times · Sunil, March 2025",
+        "Supaul Times · Anil, March 2026"
+      ],
+      "body": "A possible match appears in the 2003 roll. Uma Devi (46, entry 541) names Gopal Prasad Santhalia as husband. Anil Kumar Santhalia (30, entry 542) and Sunil Kumar Santhalia (27, entry 545) name Gopal as father. Neetu Kumari and Ritu Kumari (543–544) also name him as father. Rinki Santhalia (546) names Anil as husband. These rows give no maternal relationship. Uma’s link to Prem Chand and the reported accounting work remain unverified. The search covered Supaul AC 112 parts 60–86."
+    },
+    {
+      "id": "neelam",
+      "title": "Neelam Bohra · Patna",
+      "people": [
+        "neelam",
+        "krishna",
+        "nidhi",
+        "surbhi"
+      ],
+      "refs": [
+        "BIT Mesra · 2022 list, PDF p. 10",
+        "CEO Bihar · old Patna constituencies"
+      ],
+      "body": "BIT Mesra’s 2022 list names a Krishna Bohra from Patna and gives no parent name. No shared record linked Neelam, Krishna, Nidhi Saraf or Surbhi Bohra. Patna Central part 95 showed unrelated Neelam entries. Other Patna roll downloads returned HTTP 406, leaving citywide coverage incomplete."
+    },
+    {
+      "id": "usha",
+      "title": "Usha Agarwal · Surat",
+      "people": [
+        "usha",
+        "aibhai",
+        "shubham"
+      ],
+      "refs": [
+        "Gujarat CEO · 2002 name search"
+      ],
+      "body": "Gujarat’s 2002 search covered ACs 169–172 (Surat North, East, West and Chorasi). અગ્રવાલ ઉષા returned 17 entries. All 10 entries for ઉષા with relative પ્રેમ recorded Prem as husband. No result named Prem Chand as Usha’s father. Searches for શુભમ with relative ઉષા and the tentative spelling આઈભાઈ returned no results in those four seats."
+    },
+    {
+      "id": "meera",
+      "title": "Meera · Naugachia",
+      "people": [
+        "meera",
+        "priyum",
+        "happy",
+        "meera-third"
+      ],
+      "refs": [
+        "Naugachia 2003 · Part 104 sample",
+        "Naugachia · Municipal roll index 2022"
+      ],
+      "body": "The searchable text of 21 Gopalpur AC 151 parts from 2003 (104–122, 181 and 184) and 63 municipal PDFs from 2022 yielded no household linked to Meera, Priyum and Happy. Some names were hard to read. Meera’s married surname and third child’s name remain unknown."
+    },
+    {
+      "id": "madhuri",
+      "title": "Madhuri Agarwal · Raxaul",
+      "people": [
+        "madhuri",
+        "tara"
+      ],
+      "refs": [
+        "Raxaul 2003 · Part 109 sample"
+      ],
+      "body": "The searchable text of Raxaul AC 10 parts 109–131 from 2003 gave 12 recognizable Madhuri entries. No entry named Tara Chand as her father. Madhuri’s spouse and children remain unidentified."
+    },
+    {
+      "id": "gokul",
+      "title": "Prem Chand and Tara Chand’s sisters",
+      "people": [
+        "gokul",
+        "prem",
+        "tara"
+      ],
+      "refs": [
+        "2002 Chapoli roll · Part 138, PDF p. 4",
+        "2002 Chapoli roll · Part 138, PDF p. 6",
+        "2002 Chapoli roll · Part 138, PDF p. 7",
+        "2003 Alamnagar roll · Part 52, PDF p. 11",
+        "Chapoli · 2026 polling part index",
+        "Chapoli 2026 · Part 225 sample"
+      ],
+      "body": "Chapoli 2002 parts 138–141 and Alamnagar 2003 parts 51–52 yielded no readable daughter entry naming Gokul Chand as father. Chapoli part 138 entries 130 and 242 name Gokul Chand as husband. Entry 247 names a Sushil whose father is Gokul. Alamnagar names Tara Chand as our Sushil’s father. The sisters’ names and married villages remain unknown. Hindi OCR of 337 pages in the 2026 Udaipurwati final roll, parts 225–233, found no readable link. Image quality limits that search."
+    },
+    {
+      "id": "binod",
+      "title": "Daughters documented · Alamnagar",
+      "people": [
+        "binod",
+        "nimisha",
+        "manisha"
+      ],
+      "refs": [
+        "2003 Alamnagar roll · Part 52, PDF p. 18"
+      ],
+      "body": "Part 52, PDF page 18 names विनोद अग्रवाल as father of नीमीषा कुमारी (21, entry 803) and मनीषा कुमारी (18, entry 804). Their profiles give the sources for married names and children."
+    }
+  ],
   sources: {
+    'https://icvtestingold.nvli.in/system/files/nvli_pdfs/SR165.pdf#page=68':['Bhagalpur settlement report · 1912 scan'],
+    'https://dspace.gipe.ac.in/xmlui/bitstream/handle/1/38317/GIPE-017797.pdf?isAllowed=y&sequence=3#page=166':['Bhagalpur gazetteer · Alamnagar, printed p. 157'],
+    'https://www.eci.gov.in/sir/f3/S20/data/OLDSIRROLL/S20/26/S20_26_138.pdf#page=7':['2002 Chapoli roll · Part 138, PDF p. 7'],
+    'https://election.rajasthan.gov.in/ListofPS2026/AC30.pdf#page=10':['Chapoli · 2026 polling part index'],
+    'https://voters.eci.gov.in/eroll/2026/s20/sir-finalroll/30/2026-EROLLGEN-S20-30-SIR-FinalRoll-Revision1-HIN-225-WI.pdf':['Chapoli 2026 · Part 225 sample'],
+    "https://www.eci.gov.in/eci-backend/public/ER/s04/14%20Supaul/14%20Supaul/14%20Supaul_A112_A1120064.pdf#page=11": ["Supaul 2003 · Part 64, PDF p. 11"],
+    "https://www.eci.gov.in/eci-backend/public/ER/s04/21%20Bhagalpur/21%20Bhagalpur/21%20Bhagalpur_A151_A1510104.pdf#page=1": ["Naugachia 2003 · Part 104 sample"],
+    "https://www.eci.gov.in/eci-backend/public/ER/s04/02%20East%20Champaran/02%20East%20Champaran/02%20East%20Champaran_A010_A0100109.pdf#page=1": ["Raxaul 2003 · Part 109 sample"],
+    "https://bhagalpur.nic.in/nagar-palika-final-prakashan-second-phase-2022/": ["Naugachia · Municipal roll index 2022"],
+    "https://ceoelection.bihar.gov.in/PDF/Year_2025/SpecialIntensiveRevision2025/AC%20and%20DIstrict%20%20wise%20comperative%20detail%20of%20Pre%20and%20Post%20Delimitation.pdf#page=4": ["CEO Bihar · old Patna constituencies"],
+    "https://chunavsetu-search.gujarat.gov.in/SIRSearch.aspx": ["Gujarat CEO · 2002 name search"],
+    "https://bitmesra.ac.in/UploadedDocuments/admadmission/files/List%201%20to%20be%20uploaded.pdf#page=10": ["BIT Mesra · 2022 list, PDF p. 10"],
+    "https://www.supaultimes.com/2025/03/blog-post_315.html": ["Supaul Times · Sunil, March 2025"],
+    "https://www.supaultimes.com/2026/03/blog-post_83.html": ["Supaul Times · Anil, March 2026"],
+    'https://www.eci.gov.in/sir/f3/S20/data/OLDSIRROLL/S20/26/S20_26_140.pdf#page=24':['Chapoli · Part 140, p. 24'],
+    'https://avenuemail.in/cm-to-inaugurate-basuki-vatika-at-basukinath-on-july-21/':['Tatanagar committee · 2015'],
+    'https://www.aslindustries.in/pdf/2022/outcome-of-bm-30may22.pdf#page=10':['ASL Industries · 2022, p. 10'],
+    'https://epaper.rashtradoot.com/uploads/newspaper/1274526571RDJaipur-4jan23.pdf#page=8':['Rashtradoot · 4 Jan 2023, printed p. 5, PDF p. 8'],
+    'https://www.hamarasamachar.in/rajasthan/https-www-hamarasamachar-in-salasar4':['Hamara Samachar · 9 Apr 2024'],
+    'https://www.eci.gov.in/sir/f3/S20/data/OLDSIRROLL/S20/34/S20_34_99.pdf#page=15':['Khatu · Part 99, p. 15'],
+    'https://www.eci.gov.in/sir/f3/S20/data/OLDSIRROLL/S20/34/S20_34_99.pdf#page=16':['Khatu · Part 99, p. 16'],
+    'https://juris-codex.com/other-high-courts/2026/dinesh-kumar-sharma-son-of-late-shri-radhakrishan-alias-radhakishan-sharma-vs-state-of-rajasthan.html':['Court transcript · 14297 & 14303/2025'],
+    'https://www.eci.gov.in/sir/f3/S20/data/OLDSIRROLL/S20/26/S20_26_141.pdf#page=5':['Chapoli · Part 141, p. 5'],
+    'https://jainqq.org/booktext/Agarwal_Jati_Ka_Prachin_Itihas/020021':['Vidyalankar · 1938, pp. 266–267'],
+    'https://dlrs.bihar.gov.in/CscDistrict.aspx':['Bihar survey · genealogy lookup'],
+    'https://dlrs.bihar.gov.in/docs/Form/Prapatra_3_1.pdf':['Genealogy form 3(1)'],
+    'https://searcharchives.bl.uk/catalog/040-000150480':['Bhagalpur survey · 1902–10'],
+    'https://landrevenue.rajasthan.gov.in/content/dam/landrevenue/revenuedepartment/pdf/Rules/land%20records%20rules%2C1957%20updated%202023.pdf#page=111':['Rajasthan land records · p. 111'],
+    'https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_142.pdf#page=1':['Jamshedpur East · 142, p. 1'],
+    'https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_148.pdf#page=1':['Jamshedpur East · 148, p. 1'],
+    'https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_220.pdf#page=2':['Jamshedpur East · 220, p. 2'],
+    'https://www.ludlowjute.com/pdf/unpaid_dividend/2009-2010.pdf#page=81':['Ludlow · 2009–10, p. 81'],
+    'https://www.ludlowjute.com/pdf/unpaid_dividend/2012-2013.pdf#page=71':['Ludlow · 2012–13, p. 71'],
+
+    'https://www.iitr.ac.in/convocation2019/Medals.html':['IIT Roorkee · 2019 medals'],
+    'https://www.sxccal.edu/wp-content/uploads/2020/12/NAMES-OF-STUDENTS-WHO-GAVE-ALL-CORRECT-ANSWERS-FOR-THE-QUIZ-ON-HUMAN-RIGHT-SEM-I-and-III_MAIN-CAMPUS.pdf#page=10':['St. Xavier’s · p. 10'],
+    'https://in.linkedin.com/in/nivedan-harnathka':['Nivedan · LinkedIn'],
+    'https://arkajainuniversity.ac.in/naac/Criteria%201/1.3.4/1_3_4_DOCUMENTS/MBA/AJU200061.pdf#page=5':['ARKA Jain · p. 5'],
+    'https://avenuemail.in/wp-content/uploads/2025/01/The-Avenue-Mail-Jan-14.pdf#page=5':['The Avenue Mail · 14 Jan 2025, p. 5'],
     'https://myneta.info/party/index.php?action=donation&id=14&page=48&year=2021':['Alamnagar · 2021–22, row 1411'],
     'https://www.madhepuraabtak.com/?p=8776':['Madhepura Abtak · 10 May 2019'],
     'https://www.biharcommercialtax.gov.in/bweb/download/cir_noti/CIR/patna%20west%20Division.pdf#page=66':['Patna West VAT · p. 66, row 246'],
@@ -109,7 +289,7 @@ window.FAMILY_VERIFICATION = {
     sochand:[['Likely alias','The government records call him Shivchandra and consistently give his father as Lakhi Ram. The matching sons support the family’s Sochand identification. The sources still use different given names.',['9/3966','2003 Alamnagar roll · Part 51, PDF p. 1']]],
     sambhi:[['Shambhu candidate','Part 51 serial 66 names Shambhu as Shivchandra’s son. Nearby rows name Saroj as wife of Shambhu and Nikhil and Ravi with father Shambhu. The family nickname Sambhi and the age gap between the recorded father and son still need confirmation.',['2003 Alamnagar roll · Part 51, PDF p. 1','2003 Alamnagar roll · Part 51, PDF p. 13']]],
     balchand:[['Two namesake tests','Family and Jamshedpur sources connect Bal Chand to Sandeep. Alamnagar Register II 11/3964 has Balchand Ram with father Khiri Ram, which does not establish the family connection to Lakhi. Lal Chand and Bal Chand are kept separate pending a matching father, household or property.',['11/3964','Ludlow’s published register p. 75','The Avenue Mail, 7 August 2024, p. 7']]],
-    sandeep:[['Jamshedpur branch','The Ludlow register lists Sandeep and Balchand in its father/husband column. The dated showroom article names both, and the family confirms the branch. None gives his birth date.',['Ludlow’s published register p. 75','The Avenue Mail, 7 August 2024, p. 7']]],
+    sandeep:[['Repeated entries for Balchand Ram','Ludlow’s 2009–10 and 2012–13 registers repeat the same pairing as 2011–12. The column combines father and husband. These are three editions from one issuer.',['Ludlow · 2009–10, p. 81','Ludlow · 2012–13, p. 71']],['Jamshedpur branch','The Ludlow register lists Sandeep and Balchand in its father/husband column. The dated showroom article names both, and the family confirms the branch. None gives his birth date.',['Ludlow’s published register p. 75','The Avenue Mail, 7 August 2024, p. 7']]],
     neetu:[['Possible Jamshedpur spouse','An indexed newspaper affidavit and event report support the pairing. The original affidavit remains unverified. Distinct from Nitu in Bimal’s branch.',['indexed affidavit notice, p. 2','Shakambhari event']]],
     ramniwas:[['Conflicting father names','Register II 10/911 gives Lakhi Ram; 14/858 gives Lakkhi Prasad; 9/3939 gives Ram Nivesh with Lakvir Ram. Electoral 51/73 gives Shri Ram. Draft khatas 1807 and 1080 name different original holders, so their numbers alone cannot resolve the link.',['10/911','14/858','9/3939','2003 Alamnagar roll · Part 51, PDF p. 1','Bihar draft khatiyan search']]],
     murari:[['Likely adjacent household','Serial 80 names a Ramniwas Agarwal as father. The surname is absent for Murari. The original places him in the same section and house as Ramniwas’s serial 73. That supports the link. His mother remains unnamed.',['2003 Alamnagar roll · Part 51, PDF p. 12']]],
@@ -159,8 +339,12 @@ window.FAMILY_VERIFICATION = {
     {title:'Patna · Bimal and Nitu lead',body:'A secondary Ward 28 holding-tax extract, row 2001450, lists Nitu Harnathka and Bimal Harnathka together. The city’s primary lookup did not load. This is a tax listing lead and a registered deed or certified extract is still needed to establish title.',refs:['Secondary extract · Patna municipal holdings, Ward 28','Patna Municipal Corporation · Original holding search']},
   ],
   chapoli: [
-    {title:'Parents, wife and age',body:'The family names Ganpat Ram as Gokul’s father. His mother, wife, age and dates remain unknown. Patasi Devi is remembered as Prem’s wife.'},
-    {title:'Two documented sons',body:'Prem Chand and Tara Chand share a father in Alamnagar land records. No daughter or additional child has been verified.',refs:['5/7457','5/7458','4/5941']},
+    {title:'Ganpat Ram · father or grandfather?',body:'The earlier family account names Ganpat as Gokul’s father. The grandfather possibility would require an intervening parent whose name is still unknown. The three Alamnagar records identify Gokul’s sons. They give no parent for Gokul.',people:['ganpat','gokul'],refs:['5/7457','5/7458','4/5941']},
+    {title:'Where does Harnathka come from?',body:'In 1938, Satyaketu Vidyalankar described Agarwal family names that came from a forebear or a place. See बंक और अल्ल, scans 268–269. The passage does not trace Harnathka. Garg is the family’s gotra. No record places a Harnath seven generations back.',refs:['Vidyalankar · 1938, pp. 266–267']},
+    {title:'Ganpat, Har Nath and Gokul namesakes',body:'Part 141 records Ganpat (84, entry 172), father Mangla, and Har Nath (39, entry 173), father Ganpat. Har Nath was around Binod’s generation. The oldest Gokul Chand in the Chapoli parts was 77 (part 138, entry 241), with father Datt Ram. The two elders’ ages are seven years apart. Those entries give no support to a grandfather–grandson match and no link to our Gokul.',refs:['Chapoli · Part 141, p. 5','2002 Chapoli roll · Part 138, PDF p. 6','2003 Alamnagar roll · Part 52, PDF p. 11']},
+    {title:'Where to look in older records',body:'The Bhagalpur gazetteer places Alamnagar in pargana Chhāl. The 1912 settlement report, PDF page 68, says cultivators in Shah Alamnagar and Gangapur received separate khatians. Shah Alamnagar’s relationship to today’s mauza 72/1 is undetermined. In Chapoli, Rule 211 points to the village file index and the शजरा नसब (genealogy) sent to the Sadar Qanungo. These sources locate record series. A family entry still needs to be found. Bihar’s online genealogy lookup requires a filing reference.',refs:['Bhagalpur gazetteer · Alamnagar, printed p. 157','Bhagalpur settlement report · 1912 scan','Rajasthan land records · p. 111','Bihar survey · genealogy lookup','Genealogy form 3(1)']},
+    {title:'Mother, wife and age',body:'Gokul’s mother, wife and dates remain unknown. The family remembers Patasi Devi as Prem’s wife.'},
+    {title:'Two documented sons',body:'Alamnagar Register II names गोखुल अग्रवाल on the joint page 5/7457 and Prem’s page 5/7458. Tara’s page 4/5941 reads गोकुल चंद्र अग्रवाल. No additional child has been verified.',people:['prem','tara'],refs:['5/7457','5/7458','4/5941']},
     {title:'Where did they live?',body:'Family memory points to Chapoli in Udaipurwati, Jhunjhunu. The census lists Chhapoli in 1961. Village codes are 00750500 (2001) and 071735 (2011). The family’s street, house and migration year remain unknown.',refs:['1961 census · Chhapoli, p. 60, row 106','2011 village directory · p. 139, row 20','Gazette of India, p. 2940']},
     {title:'From cloth to seeds',body:'Relatives remember a cloth shop in Alamnagar. Later listings link Binod to Mahabir Traders, called Mahavir at home. The old shop’s founder and any Chapoli business connection remain unverified.',refs:['Thacker’s directories for 1940–41','Business index','Shriram Farm Solutions']},
   ],
