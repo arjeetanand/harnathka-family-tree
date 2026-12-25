@@ -174,8 +174,9 @@ window.HISTORY = {
     {
       id: 'grandfather-sisters',
       title: 'Did Prem Chand and Tara Chand have sisters?',
-      body: 'The land papers name both brothers. They do not list all of Gokul Chand’s children. Does anyone remember a sister’s name, married surname or town?',
-      refs: ['5/7457','5/7458','4/5941'],
+      body: 'No sister’s name was confirmed in the records checked. The Alamnagar land register names Gokul Chand as the brothers’ father. The 2003 roll lists Shant Devi as Tara Chand’s wife. In Chapoli’s 2002 roll, part 138, entries 130 and 242 give Gokul Chand as the husband. Does anyone remember a sister’s given name, married surname or the town where she lived?',
+      refs: ['5/7457','5/7458','4/5941','2003 Alamnagar roll · Part 52, PDF p. 11',
+        '2002 Chapoli roll · Part 138, PDF p. 4','2002 Chapoli roll · Part 138, PDF p. 6'],
       people: ['prem','tara','gokul']
     },
     {

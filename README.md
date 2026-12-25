@@ -16,7 +16,7 @@ Family profiles show which facts come from a document or the family. Questions f
 
 ## Land papers
 
-Open [Land](http://127.0.0.1:4002/#land). Search using a plot, khata, or applicant name, then choose a result. The plot pane links each applicant to the exact Bihar Register II page and shows earlier paper links when available. Use [a plot link](http://127.0.0.1:4002/#plot-1069-2301) to return to a specific record. The four cases cite deed 3270, whose certified copy remains pending.
+Open [Land](http://127.0.0.1:4002/#land). Search using a plot, khata, or applicant name, then choose a result. Each plot shows its locality, khata, thana and RS sheet. The map pin opens the approximate location. The plot pane links each applicant to the exact Bihar Register II page and shows earlier sheets and papers where available. Use [a plot link](http://127.0.0.1:4002/#plot-999-7313) to return to a specific record. The four cases cite deed 3270, whose certified copy remains pending.
 
 The comparison table retains all 46 rows across 22 scheduled keys. The plot pane flags repeated amounts and survey discrepancies. The combined 4458/7732 entry shows both map images. Historical plot 3002 and its papers are also searchable. Map points and outlines are approximate. Use the government survey and deed to check the actual boundaries. The CSV export gives the recorded rows and approximate single-plot points.
 

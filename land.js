@@ -18,6 +18,7 @@ let activePlot = schedule.find(group=>group.khesra==='4196');
 const decimals = row => Number(row.acres)*100 + Number(row.decimals);
 const areaLabel = value => String(Number(value.toFixed(5)));
 const paperLabel = label => t('Register II '+label, 'रजिस्टर II '+label);
+const plotLocality = () => t('Alamnagar, Madhepura district, Bihar', 'आलमनगर, ज़िला मधेपुरा, बिहार');
 
 function plotWarning(group) {
   const point = additions.plotPoints[group.khesra];
@@ -56,17 +57,18 @@ function renderPlotList({ keepSelection = false } = {}) {
   const visible = visiblePlots();
   if (!keepSelection && !visible.includes(activePlot)) activePlot = visible[0];
   $('#plot-count').textContent = t(visible.length+' of '+schedule.length+' plots', schedule.length+' में से '+visible.length+' प्लॉट');
+  const locality = '<small>'+t('Alamnagar, Madhepura','आलमनगर, मधेपुरा')+'</small>';
   const rows = visible.map(group => {
     const current = group === activePlot ? ' aria-current="true"' : '';
     return '<li><a href="'+plotHash(group)+'"'+current+'><span><strong>'+t('Plot ','प्लॉट ')+escape(group.khesra)+'</strong>'+
-      '<small>'+t('Khata ','खाता ')+escape(group.khata)+'</small></span><span class="plot-flags">'+
+      '<small>'+t('Khata ','खाता ')+escape(group.khata)+'</small>'+locality+'</span><span class="plot-flags">'+
       (group.shared ? '<small class="shared-tag">'+group.cases.size+' '+t('applicants','आवेदक')+'</small>' : '')+
       '</span>'+icon('arrow')+'</a></li>';
   }).join('');
   const historicMatch = landSearch.value.trim() && !landApplicant.value && landFilter === 'all' &&
     fieldMatch(landSearch.value,'3002 1857 Lakhi Ram Shivchandra लखी राम शिवचन्द्र');
   const historic = historicMatch ? '<li><a href="#historic-plot"><span><strong>'+t('Plot 3002','प्लॉट 3002')+
-    '</strong><small>'+t('Khata 1857','खाता 1857')+'</small></span><small>'+t('Earlier record','पुराना रिकॉर्ड')+'</small>'+icon('arrow')+'</a></li>' : '';
+    '</strong><small>'+t('Khata 1857','खाता 1857')+'</small>'+locality+'</span><small>'+t('Earlier record','पुराना रिकॉर्ड')+'</small>'+icon('arrow')+'</a></li>' : '';
   if (!visible.length && historicMatch) $('#plot-count').textContent = t('One earlier plot','एक पुराना प्लॉट');
   plotResults.innerHTML = rows || historic ? rows+historic : '<li>'+empty(t('No plots match. Try another number or clear the filters.', 'कोई प्लॉट नहीं मिला। दूसरा नंबर खोजें या सारे विकल्प हटाएँ।'))+
     '<button class="button" type="button" data-clear-plots>'+t('Clear filters','खोज साफ़ करें')+'</button></li>';
@@ -127,6 +129,13 @@ function plotApplicants(group) {
       paperButton(entry.paper)+'</li>';
   }).join('');
 }
+function plotMapLinks(labels) {
+  return '<div class="plot-map-links">'+labels.map(label =>
+    ext(mapURL(coordinates(additions.plotPoints[label])),
+      labels.length === 1 ? t('Open approximate map pin','नक्शे पर अनुमानित जगह देखें') :
+        t('Approximate pin · Plot ','अनुमानित जगह · प्लॉट ')+label,
+      'button',icon('external'))).join('')+'</div>';
+}
 function renderParcel(group) {
   const mapDetail = $('#map-detail');
   const mapPanel = $('#plot-map-panel');
@@ -139,6 +148,7 @@ function renderParcel(group) {
 
   const warning = plotWarning(group);
   const sheet = String(additions.sheets[group.khesra]).padStart(2,'0');
+  const images = group.khesra.split('/').filter(label=>additions.plotPoints[label]);
   const earlier = verification.earlierLandRefs[group.khata+'/'+group.khesra] || [];
   const draft = verification.draftLand.find(account=>account.account===group.khata);
   const deedInfo = '<details class="inline-details deed-detail"><summary>'+t('Deed 3270 and case lookup','दस्तावेज़ 3270 और मामले की खोज')+'</summary>'+
@@ -147,8 +157,11 @@ function renderParcel(group) {
     paperButton('Bihar mutation status',t('Find a mutation case','दाखिल-खारिज मामला खोजें'))+' '+
     paperButton('Certified-copy service',t('Certified copy service','प्रमाणित नकल सेवा'))+'</details>';
   mapDetail.innerHTML = '<div class="plot-title"><div><h3 id="plot-heading">'+t('Plot ','प्लॉट ')+escape(group.khesra)+'</h3>'+
-    '<p>'+t('Khata ','खाता ')+escape(group.khata)+' <span aria-hidden="true">·</span> '+t('Survey sheet ','सर्वे शीट ')+sheet+'</p></div>'+
+    '<p class="plot-locality">'+plotLocality()+'</p>'+
+    '<p>'+t('Khata ','खाता ')+escape(group.khata)+' · '+t('Thana no. 72/1','थाना नंबर 72/1')+
+      ' · '+t('RS sheet ','RS शीट ')+sheet+'</p></div>'+
     '<span class="badge record">'+t('Register entry confirmed','रजिस्टर से मिलान हुआ')+'</span></div>'+
+    plotMapLinks(images)+
     '<ul class="paper-rows">'+plotApplicants(group)+'</ul>'+
     (earlier.length ? '<div class="earlier-papers"><h4>'+t('Earlier papers for this plot','इस प्लॉट के पुराने कागज़')+'</h4>'+
       '<div class="refs">'+earlier.map(label=>paperButton(label)).join('')+'</div></div>' : '')+
@@ -156,14 +169,13 @@ function renderParcel(group) {
       t('Compare draft khatiyan for khata ','खाते का प्रारूप खतियान देखें ')+escape(group.khata)+'</a></p>' : '')+
     (warning ? '<details class="inline-details"><summary>'+t('Area and boundary notes','रकबे और चौहद्दी की जानकारी')+'</summary><p>'+escape(warning)+'</p></details>' : '')+deedInfo;
 
-  const images = group.khesra.split('/').filter(label=>additions.plotPoints[label]);
   mapPanel.innerHTML = '<div class="plot-map-header"><h4>'+t('Survey map','सर्वे नक्शा')+'</h4>'+
     '<a class="ref" href="#official-survey">'+t('Official sheet','सरकारी शीट')+'</a></div>'+
-    images.map(renderSurvey).join('');
+    images.map(label=>renderSurvey(label, group.khata, sheet)).join('');
 }
-function renderSurvey(label) {
+function renderSurvey(label, khata, sheet) {
   const point = additions.plotPoints[label];
-  const alt = t('Naapi survey view of plot '+label,'प्लॉट '+label+' का नापी नक्शा');
+  const alt = t('Naapi survey view of plot '+label,'प्लॉट '+label+' का नापी नक्शा')+' · '+plotLocality();
   const caution = label === '4292' ? t('A previous tracing gave 35.67 decimals. The outlines need checking against the official sheet.',
     'पहले बने नक्शे में 35.67 डिसमिल आए थे। सरकारी शीट से रेखाओं की जाँच बाकी है।') :
     label === '6593' ? t('Two readings put the estimated point about 43 metres apart.',
@@ -172,9 +184,10 @@ function renderSurvey(label) {
   return '<figure class="survey-figure"><button type="button" class="survey-preview" data-image="'+label+'">'+
     '<img width="2628" height="1917" loading="lazy" src="assets/survey/'+label+'.png" alt="'+escape(alt)+'"><span>'+
     t('Enlarge plot ','प्लॉट बड़ा करके देखें ')+label+'</span></button><figcaption>'+
-    '<strong>'+t('Plot ','प्लॉट ')+label+'</strong> · '+t('Naapi estimate for whole plot','नापी में पूरे प्लॉट का अनुमान')+' '+point.decimals+' '+t('decimals','डिसमिल')+
-    '<p>'+t('Location and outline are approximate.','जगह और रेखाएँ अनुमानित हैं।')+(caution?' '+caution:'')+'</p>'+
-    ext(mapURL(coordinates(point)),t('Open approximate location','अनुमानित जगह खोलें'),'ref',icon('external'))+'</figcaption></figure>';
+    '<strong>'+t('Plot ','प्लॉट ')+label+' · '+plotLocality()+'</strong>'+
+    '<p>'+t('Khata ','खाता ')+escape(khata)+' · '+t('RS sheet ','RS शीट ')+sheet+' · '+
+      t('Naapi estimate for whole plot','नापी में पूरे प्लॉट का अनुमान')+' '+point.decimals+' '+t('decimals','डिसमिल')+'</p>'+
+    '<p>'+t('Location and outline are approximate.','जगह और रेखाएँ अनुमानित हैं।')+(caution?' '+caution:'')+'</p></figcaption></figure>';
 }
 const surveyDialog = $('#survey-dialog');
 const fullImage = $('#large-survey');
@@ -196,9 +209,11 @@ $('#land').addEventListener('click',event=>{
 });
 
 function renderLandNotes() {
-  $('#historic-survey').innerHTML = familyLinks(['lakhi','sochand'])+
+  $('#historic-survey').innerHTML = '<p class="plot-locality">'+plotLocality()+' · '+t('Thana no. 72/1','थाना नंबर 72/1')+'</p>'+
+    plotMapLinks(['3002'])+familyLinks(['lakhi','sochand'])+
     '<div class="refs">'+['7/7105','9/3966'].map(label=>paperButton(label)).join('')+'</div>'+
-    renderSurvey('3002')+refs(['Naapi · Alamnagar 72/1 map and RS sheet index']);
+    renderSurvey('3002', '1857', String(additions.sheets['3002']).padStart(2,'0'))+
+    refs(['Naapi · Alamnagar 72/1 map and RS sheet index']);
   const historical = additions.historical.map((entry,index)=>{
     const display = localize(entry,hindi.historical?.[index]);
     return '<article><h3>'+escape(display.title)+'</h3><p>'+escape(display.plots)+'</p><p>'+escape(display.body)+'</p>'+

@@ -61,7 +61,11 @@ test('removed entries and references are absent from the displayed archive', () 
 test('the original schedule still contains 46 entries and the four recorded amounts', () => {
   assert.equal(PLOTS.length,46);
   assert.equal(new Set(PLOTS.map(p=>p.khata+'/'+p.khesra)).size,22);
-  for (const p of PLOTS) assert(ARCHIVE_ADDITIONS.sheets[p.khesra],p.khesra);
+  for (const p of PLOTS) {
+    assert(ARCHIVE_ADDITIONS.sheets[p.khesra],p.khesra);
+    assert.deepEqual([p.mauza, p.circle, p.district, p.mauza_thana],
+      ['Alamnagar', 'Alamnagar', 'Madhepura', '72/1'], p.khesra);
+  }
   for (const [caseId, acres] of [['395',2.95375],['415',2.89125],['440',4.8225],['455',1.065]]) {
     const rows = PLOTS.filter(p => p.case_number === caseId);
     const sum = rows.reduce((total, p) => total+Number(p.acres)+Number(p.decimals)/100,0);
@@ -159,6 +163,9 @@ test('filter controls have unique targets', () => {
 test('family prompts and business sources stay linked in both languages', () => {
   const q = HISTORY.questions.find(q=>q.id==='grandfather-sisters');
   assert(q.people.includes('prem') && q.people.includes('tara') && q.refs.includes('5/7457'));
+  assert(q.refs.includes('2003 Alamnagar roll · Part 52, PDF p. 11'));
+  assert(q.refs.includes('2002 Chapoli roll · Part 138, PDF p. 4'));
+  assert(q.refs.includes('2002 Chapoli roll · Part 138, PDF p. 6'));
   assert(!HISTORY.questions.some(q=>['partition-land','bimal-business'].includes(q.id)));
   assert.equal(HISTORY.businesses.length,sandbox.window.ARCHIVE_HINDI.history.businesses.length);
   assert(HISTORY.businesses.find(b=>b.name==='Mahabir Traders').refs.some(r=>r.includes('1411')));
