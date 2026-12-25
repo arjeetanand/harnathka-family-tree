@@ -284,3 +284,15 @@ test('portraits are assigned to named profiles with a source and local images ex
   assert(HISTORY.questions.some(q => q.id === 'ganpat-link' && /grandfather/.test(q.title)));
   assert.match(people.get('prem').date, /^Deceased/);
 });
+
+test('old register searches have exact source locators and bilingual labels', () => {
+  for (const entry of v.oldRegisters) {
+    assert(sandbox.window.ARCHIVE_HINDI.oldRegisters[entry.id]?.body);
+    checkRefs(entry.refs);
+    for (const id of entry.people || []) assert(people.has(id));
+  }
+  assert(v.oldRegisters.find(entry => entry.id === 'bihar').refs.includes('CS 123 · reproduced list, p. 183'));
+  assert(v.oldRegisters.find(entry => entry.id === 'rajasthan').refs.includes('Rajasthan land records · Form O-22, p. 136'));
+  assert.equal(v.portraits.nipun.signIn,true);
+  assert.equal(v.portraits.nipun.image,undefined);
+});

@@ -53,3 +53,7 @@ Open [Daughters’ records](http://127.0.0.1:4002/#daughters-research) for the s
 Profiles with a named portrait show **Photo available** in the tree. Arjeet’s profile opens the portrait on Oracle’s author page. Shruti’s profile shows the portrait from XISS and links to the original brochure page. “Deceased” is used for known deceased relatives.
 
 The ancestry page links the saved 1912 Bhagalpur settlement report and Rajasthan land-record rules. These PDFs are stored locally under `assets/archives/`.
+
+Open [Old registers](http://127.0.0.1:4002/#old-registers) for the cadastral notice, current survey searches and Chapoli village-file locator. [Family photos](http://127.0.0.1:4002/#photo-sources) links to the named portraits and records the photo search. Nipun’s profile links to LinkedIn and may require sign-in.
+
+The old-register notes link Bihar’s RS khatiyan search category and the 2021 notification placing Chapoli patwar mandal in Udaipurwati. The availability of the original Alamnagar register and the filled-in Chapoli inventory still awaits a record-room or catalogue check.

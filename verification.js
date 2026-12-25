@@ -2,8 +2,50 @@
 window.FAMILY_VERIFICATION = {
   portraits: {
     arjeet: {ref:'Oracle · Arjeet Anand author bio'},
-    shruti: {ref:'XISS · Shruti Harnathka placement profile', image:'assets/portraits/shruti-xiss.png'}
+    shruti: {ref:'XISS · Shruti Harnathka placement profile', image:'assets/portraits/shruti-xiss.png'},
+    nipun: {ref:'Nipun Banka · LinkedIn', signIn:true}
   },
+  oldRegisters: [
+    {
+      id:'bihar',
+      title:'Alamnagar 72/1 · cadastral khatiyan',
+      body:'The Bihar department’s list of unavailable or damaged cadastral khatiyans has Alamnagar at serial 6778 and Gangapur at serial 6773, both on PDF page 183 of a readable reproduction. The department’s original PDF link returned 404. The modern public draft index lists Alamnagar (0287, thana 72/1) and Gangapur (0234, thana 83) separately. The exact correspondence between the old name Shah Alamnagar and mauza 72/1 remains unverified.',
+      refs:['Bihar cadastral notice · department announcement','CS 123 · reproduced list, p. 183','Bihar draft khatiyan search']
+    },
+    {
+      id:'search',
+      title:'Bihar · names checked and surviving leads',
+      body:'The public draft name search in Alamnagar 72/1 returned no holders for गोकुल, गोखूल, गणपत or भजन. A search for प्रेम reproduced khatas 999 and 1000, which name Gokul as Prem’s father. The Gangapur 83 search also yielded no linked holder. Its गनपत results name Ganpat Sah and Ganpati Mochi with different fathers. The draft gives no father for Gokul. The digitized archive requires mobile sign-in. A revisional khatiyan, succession entry or earlier copy could still carry the name.',
+      people:['gokul','ganpat','prem'],
+      refs:['Bhu Abhilekh · Public Login','Bihar draft khatiyan search','5/7457','5/7458','4/5941']
+    },
+    {
+      id:'map',
+      title:'Original survey map · Aalam Nagar 72/1',
+      body:'Cadastral sheet 1 (CS1112040507201) lists Aalam Nagar, Kishunganj, Saharsa and pargana Chhāl. The catalogue lists 11 cadastral and seven revisional sheets. The map identifies land parcels. It gives no holder or family names.',
+      refs:['DLRS · Aalam Nagar cadastral map, sheet 1','DLRS · survey map catalogue','Bhagalpur gazetteer · Alamnagar, printed p. 157']
+    },
+    {
+      id:'rs-custody',
+      title:'Alamnagar 72/1 · revisional register',
+      body:'Revisional map sheet 1 (RS1112040507201) gives Aalam Nagar 72/1, historical Saharsa district and Kishunganj thana, dated 1965–1966. The final-publication year and survival of the written register remain unverified. BiharBhumi’s booklet lists रिविजनल सर्वे खतियान as document type 2 in Bhu Abhilekh. The catalogue or Circle Office can be checked under mauza 0287, thana 72/1, using both the historical and present district names.',
+      people:['gokul','ganpat'],
+      refs:['DLRS · Alamnagar RS sheet 1, 1965–66','BiharBhumi booklet · RS khatiyan, p. 19','Bihar survey law · revisional period, PDF p. 16','Alamnagar Circle Office · district directory']
+    },
+    {
+      id:'chapoli-candidate',
+      title:'Chapoli namesake · Gokul Chand, son of Datt Ram',
+      body:'The 2002 roll, part 138 page 6, lists Gokul Chand with father Datt Ram (entry 241), and Surendra Kumar with father Gokul Chand (entry 243, age 52) in the same household. The 2026 roll, part 225 page 4, names a Surendra Kumar with father Gokul Chand (entry 55, age 78). The rolls support a Chapoli namesake lead. Neither links him to Prem Chand, Tara Chand or Alamnagar.',
+      refs:['2002 Chapoli roll · Part 138, PDF p. 6','Chapoli 2026 · Part 225, PDF p. 4']
+    },
+    {
+      id:'rajasthan',
+      title:'Chapoli · Shajra Nasab genealogy',
+      body:'The filled-in Chapoli inventory and genealogy did not surface in the public search. The 2021 notification (PDF page 36) locates Chapoli patwar mandal in the Udaipurwati revenue inspector circle. Form O‑22 (rules PDF page 136) records the year and disposition of each item in the village file. The Udaipurwati Office Qanungo can locate that inventory for village code 071735. Rule 211 directs the genealogical tree and four-year jamabandi to the Sadar Qanungo. If the inventory identifies an original settlement record held in Jaipur, Rule 28(bbb) identifies the Settlement Commissioner’s copy route.',
+      people:['ganpat','gokul'],
+      refs:['Udaipurwati · Chapoli patwar mandal, PDF p. 36','Rajasthan land records · Form O-22, p. 136','Rajasthan land records · Rule 232, p. 116','Rajasthan land records · p. 111','Rajasthan land records · original settlement copies, p. 9','Jhunjhunu Collectorate · Udaipurwati Tehsil desk, p. 1']
+    }
+  ],
   // A comparison household only. No link to the Bihar family has been proved.
   khatu: {
     father:['Shyo Pratap','श्यो प्रताप'],
@@ -142,6 +184,22 @@ window.FAMILY_VERIFICATION = {
     }
   ],
   sources: {
+    'https://dlrs.bihar.gov.in/dms1/Handler.ashx?val=11%20%20&val2=36%20%20%20&val3=208%20%20&val4=1%20+%20&val5=RS':['DLRS · Alamnagar RS sheet 1, 1965–66'],
+    'https://voters.eci.gov.in/eroll/2026/s20/sir-finalroll/30/2026-EROLLGEN-S20-30-SIR-FinalRoll-Revision1-HIN-225-WI.pdf#page=4':['Chapoli 2026 · Part 225, PDF p. 4'],
+    'https://biharbhumi.bihar.gov.in/BiharBhumi/CitizenInfoDoc/BiharBhumi-Booklet-V1.1.pdf#page=19':['BiharBhumi booklet · RS khatiyan, p. 19'],
+    'https://dlrs.bihar.gov.in/attachments/Training/%28Training%20Material%20Special%20Survey%20ASO%20-%201%29.pdf#page=16':['Bihar survey law · revisional period, PDF p. 16'],
+    'https://madhepura.nic.in/whoswho/co-alamnagar/':['Alamnagar Circle Office · district directory'],
+    'https://landrevenue.rajasthan.gov.in/content/dam/landrevenue/revenuedepartment/Revenue-New/Notification/Revenue_2023/KT-1%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8B%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A4%A4%20%E0%A4%A4%E0%A4%B9%E0%A4%B8%E0%A5%80%E0%A4%B2%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B5%E0%A5%80%E0%A4%B0%20%E0%A4%9C%E0%A5%80%20%28%E0%A4%95%E0%A4%B0%E0%A5%8C%E0%A4%B2%E0%A5%80%29-merged002.pdf#page=36':['Udaipurwati · Chapoli patwar mandal, PDF p. 36'],
+    'https://landrevenue.rajasthan.gov.in/content/dam/landrevenue/revenuedepartment/pdf/Rules/land%20records%20rules%2C1957%20updated%202023.pdf#page=9':['Rajasthan land records · original settlement copies, p. 9'],
+    'https://jankalyanfile.rajasthan.gov.in/Content/UploadFolder/DepartmentMenu/Collectorate__Jhunjhunu/10851_SubMenu_02764053-3202-45a5-991e-57e5470d4f1e.pdf#page=1':['Jhunjhunu Collectorate · Udaipurwati Tehsil desk, p. 1'],
+    'https://dlrs.bihar.gov.in/dms1/Handler.ashx?val=11%20%20&val2=36%20%20%20&val3=208%20%20&val4=1%20+%20&val5=CS':['DLRS · Aalam Nagar cadastral map, sheet 1'],
+    'https://dlrs.bihar.gov.in/dms1/Default.aspx':['DLRS · survey map catalogue'],
+    'https://www.linkedin.com/posts/revenue-and-land-reforms-department-govt-of-bihar_biharbhumi-revenueandlandreforms-bihargovernment-activity-7496740432916312064-kRwu':['Bihar cadastral notice · department announcement'],
+    'https://www.scribd.com/document/1064721261/CS-123':['CS 123 · reproduced list, p. 183'],
+    'https://bhuabhilekh.bihar.gov.in/bhu-lekh/':['Bhu Abhilekh · Public Login'],
+    'https://landrevenue.rajasthan.gov.in/content/dam/landrevenue/revenuedepartment/pdf/Rules/land%20records%20rules%2C1957%20updated%202023.pdf#page=136':['Rajasthan land records · Form O-22, p. 136'],
+    'https://landrevenue.rajasthan.gov.in/content/dam/landrevenue/revenuedepartment/pdf/Rules/land%20records%20rules%2C1957%20updated%202023.pdf#page=116':['Rajasthan land records · Rule 232, p. 116'],
+    'https://jkk.artandculture.rajasthan.gov.in/content/ArtandCulture/en/rajasthan-state-archives-bikaner/services/inspection-copying-record-sec.html':['Rajasthan State Archives · Inspection and copies'],
     'https://icvtestingold.nvli.in/system/files/nvli_pdfs/SR165.pdf#page=68':['Bhagalpur settlement report · 1912 scan'],
     'https://dspace.gipe.ac.in/xmlui/bitstream/handle/1/38317/GIPE-017797.pdf?isAllowed=y&sequence=3#page=166':['Bhagalpur gazetteer · Alamnagar, printed p. 157'],
     'https://www.eci.gov.in/sir/f3/S20/data/OLDSIRROLL/S20/26/S20_26_138.pdf#page=7':['2002 Chapoli roll · Part 138, PDF p. 7'],

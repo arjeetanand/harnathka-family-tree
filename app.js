@@ -279,6 +279,17 @@ function renderDaughtersResearch() {
   $('#daughters-research').innerHTML = '<summary>'+t('Daughters and their families · records checked',
     'बेटियाँ और उनके परिवार · देखे गए दस्तावेज़')+'</summary><div class="land-notes">'+cards+'</div>';
 }
+function renderPhotoSources() {
+  $('#photo-results').innerHTML = '<p>'+t(
+    'The profiles below have a named portrait or a link to one. Nipun’s LinkedIn photo may require sign-in.',
+    'नीचे दिए परिचयों में नाम वाली तस्वीर या उसका लिंक है। निपुण की तस्वीर के लिए लिंक्डइन में साइन इन करना पड़ सकता है।')+
+    '</p>'+familyLinks(Object.keys(verification.portraits))+'<p>'+t(
+    'The Avenue Mail’s showroom photo accompanies a report naming Sandeep and Bal Chand. The photo has no individual face labels.',
+    'द एवेन्यू मेल की शोरूम खबर में संदीप और बाल चंद के नाम हैं। समूह की तस्वीर में चेहरों के साथ नाम नहीं दिए गए हैं।')+
+    '</p>'+refs(verification.sharedEvents.showroom.refs)+'<p>'+t(
+    'Public Facebook results, local news and professional profiles yielded no attributable portraits for the daughters of Prem or Tara and their children.',
+    'फेसबुक की सार्वजनिक खोज, स्थानीय खबरों और काम के परिचयों में प्रेम या तारा की बेटियों और उनकी संतानों की पहचानी हुई तस्वीरें नहीं मिलीं।')+'</p>';
+}
 function ageLabel(person) {
   if (person.id === 'arjeet') return t('You','आप');
   if (['prem','tara','uma'].includes(person.id)) return displayedPerson(person).date;
@@ -432,7 +443,8 @@ function renderProfile(person) {
   const photo = portrait?.image ? '<a class="profile-portrait" href="'+escape(portrait.image)+'" target="_blank" rel="noopener"><img src="'+
     escape(portrait.image)+'" alt="'+escape(t('Open portrait of ','तस्वीर खोलें · ')+display.name)+'" width="137" height="169"></a>' : '';
   const picture = '<div class="profile-heading">'+photo+'<div><h3>'+escape(display.name)+'</h3><p>'+escape(display.role)+'</p>'+
-    evidenceLabel(person)+(portrait ? '<div class="profile-photo-source">'+t('Photo source','तस्वीर का स्रोत')+refs([portrait.ref])+'</div>' : '')+'</div></div>';
+    evidenceLabel(person)+(portrait ? '<div class="profile-photo-source">'+t('Photo source','तस्वीर का स्रोत')+
+    (portrait.signIn ? ' · '+t('Sign-in may be required','साइन इन करना पड़ सकता है') : '')+refs([portrait.ref])+'</div>' : '')+'</div></div>';
   const info = [
     [t('Dates','उम्र और तारीख़'), escape([...new Set([ageLabel(person),display.date].filter(Boolean))].join(' · '))],
     [person.id === 'gokul' ? t('Reported father','परिवार के अनुसार पिता') : t('Parent','पिता या माता'),
@@ -462,7 +474,7 @@ function renderProfile(person) {
       verification.nameMatches.filter(m => m.event === key).map(m => escape(t(m.name,m.hi))).join(' · ')+'</p>'+refs(event.refs)).join('');
   const reports = mentions ? '<details class="inline-details"><summary>'+t('In the same reports · relationship unknown','एक ही खबर में नाम · रिश्ता अज्ञात')+'</summary>'+mentions+'</details>' : '';
   const research = ['ganpat','gokul','rameshwar'].includes(person.id) ?
-    '<a class="button" href="#chapoli">'+t('Ancestry and surname records','पूर्वज और उपनाम के दस्तावेज़')+'</a>' : '';
+    '<a class="button" href="#old-registers">'+t('Old registers and ancestry','पुराने अभिलेख और वंशावली')+'</a>' : '';
   const daughterLink = daughterRecord ? '<a class="button" href="#daughter-review-'+daughterRecord.id+'">'+
     t('Daughters’ records','बेटियों के दस्तावेज़')+'</a>' : '';
   return picture+rows+siblingList+childList+reports+paper+'<div class="profile-actions">'+daughterLink+
@@ -599,6 +611,7 @@ function renderHistory() {
       '<strong>'+escape(display.title)+'</strong></summary><p>'+escape(display.body)+'</p>'+refs(item.refs,true)+'</details></li>';
   }).join('');
   $('#chapoli-facts').innerHTML = articles(verification.chapoli,hindi.chapoli);
+  $('#old-register-results').innerHTML = articles(verification.oldRegisters,hindi.oldRegisters);
   $('#civil-records').innerHTML = articles(verification.civil,hindi.civil);
   const fatherNames = ['साँवर मल','दत्त राम','देवी सहाय','मंगल चन्द','कालू राम','भेरू राम'];
   $('#chapoli-rows').innerHTML = verification.chapoliRoll.map(([part,page,serial,age,father],index) =>
@@ -861,6 +874,7 @@ function renderGuides() {
 function renderArchive() {
   renderRollCoverage();
   renderDaughtersResearch();
+  renderPhotoSources();
   const openEvidence = $('#evidence-list details[open]')?.id.slice('evidence-'.length);
   renderTree();
   if (profileDialog.open) showProfile(selected);
