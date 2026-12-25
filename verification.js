@@ -28,9 +28,22 @@ window.FAMILY_VERIFICATION = {
     {
       id:'rs-custody',
       title:'Alamnagar 72/1 · revisional register',
-      body:'Revisional map sheet 1 (RS1112040507201) gives Aalam Nagar 72/1, historical Saharsa district and Kishunganj thana, dated 1965–1966. The final-publication year and survival of the written register remain unverified. BiharBhumi’s booklet lists रिविजनल सर्वे खतियान as document type 2 in Bhu Abhilekh. The catalogue or Circle Office can be checked under mauza 0287, thana 72/1, using both the historical and present district names.',
+      body:'The signed-in Bhu Abhilekh search for Revisional Survey Khatiyan returned seven file entries for Madhepura → Alamnagar → आलमनगर (72/1). The handwritten Continuous Khatian is viewable. The 1965–1966 dates come from RS map sheet 1 (RS1112040507201). Separate searches for Cadastral Survey Khatiyan and Revisional Survey Panji returned “not yet scanned.” The khatiyan’s party-name filter returned a portal error, so a separate entry for Gokul has not been located.',
       people:['gokul','ganpat'],
-      refs:['DLRS · Alamnagar RS sheet 1, 1965–66','BiharBhumi booklet · RS khatiyan, p. 19','Bihar survey law · revisional period, PDF p. 16','Alamnagar Circle Office · district directory']
+      refs:['Bhu Abhilekh · Revisional khatiyan search (sign-in)','DLRS · Alamnagar RS sheet 1, 1965–66','BiharBhumi booklet · RS khatiyan, p. 19','Alamnagar Circle Office · district directory']
+    },
+    {
+      id:'rs-family',
+      title:'Original RS pages · Prem and Tara’s father',
+      body:'In 620_CRCD000726300350.pdf, PDF page 214 (khata 999) records Prem Chand and Tara Chand with father गोखुल अग्रवाल. PDF page 216 (khata 1000) records the father’s name across two lines as गोखुल चन्द अग्रवाल. These are entries about Gokul’s sons. No page naming Gokul’s own father has been established.',
+      people:['gokul','prem','tara'],
+      refs:['Bhu Abhilekh · Revisional khatiyan search (sign-in)','5/7457','5/7458']
+    },
+    {
+      id:'rs-inventory',
+      title:'Revisional scans · inventory and search coverage',
+      body:'The seven viewer entries show 2,881 PDF pages in total. File endings and PDF page counts are 348 (432), 349 (419), 350 (336), 351 (491), 352 (447), 353 (365) and the separately named RS file with 349 in its filename (391). The two 349 entries have different page counts. The catalogue returned no item indexed under Gokul, Gokhul Agarwal or Ganpat Ram. A Hindi query returned a portal error. The catalogue searches file metadata and the viewer’s OCR garbles handwriting. Spot checks, including PDF pages 13–16 of file 353, found no entry naming Gokul’s father. The visual review is partial. The official copy form accepts exact page numbers.',
+      refs:['Bhu Abhilekh · Revisional khatiyan search (sign-in)','Bhu Abhilekh manual · copy application, PDF p. 16']
     },
     {
       id:'chapoli-candidate',
@@ -66,17 +79,19 @@ window.FAMILY_VERIFICATION = {
     festival: {en:'Shakambhari festival · Jamshedpur', hi:'शाकंभरी उत्सव · जमशेदपुर', people:['sandeep','neetu'], refs:['Shakambhari event']}
   },
   nameMatches: [
+    {name:'Manoj Harnathka',hi:'मनोज हरनाथका',clue:'JSERC · page 95, row 42. Parentage unknown.',hindi:'पृष्ठ 95, क्रमांक 42। पिता का नाम नहीं दिया गया।',refs:['JSERC · 2018, p. 95']},
+
+    {name:'Rajesh · possible son of “Sureshn”',hi:'राजेश · “सुरेशन” के संभावित पुत्र',clue:'Jharkhand 2003 search index · part 49, PDF p. 9, serial 392, age 26. The relative is transcribed as “सूर्शन”; no Harnathka surname or link to Sita Ram is shown.',hindi:'झारखंड 2003 खोज-सूची · भाग 49, PDF पृ. 9, क्रमांक 392, उम्र 26। पिता का नाम “सूर्शन” पढ़ा गया है। हरनाथका उपनाम या सीताराम जी से रिश्ता नहीं दिया है।',refs:['Jharkhand 2003 roll search index','Jharkhand index · AC 49, Part 150, p. 9']},
+    {name:'Prem Chand · possible son of “Sureshn”',hi:'प्रेम चंद · “सुरेशन” के संभावित पुत्र',clue:'Jharkhand 2003 search index · part 49, PDF p. 9, serial 391, age 28. The relative is transcribed as “सूर्शन”; no Harnathka surname or family link is shown.',hindi:'झारखंड 2003 खोज-सूची · भाग 49, PDF पृ. 9, क्रमांक 391, उम्र 28। पिता का नाम “सूर्शन” पढ़ा गया है। हरनाथका उपनाम या परिवार से रिश्ता नहीं दिया है।',refs:['Jharkhand 2003 roll search index','Jharkhand index · AC 49, Part 150, p. 9']},
+    {name:'Amit Agarwal · son of an Anand Kumar Agarwal',hi:'अमित अग्रवाल · आनंद कुमार अग्रवाल के पुत्र',clue:'Jharkhand 2003 search index · part 49, PDF p. 14, serial 636. No record links this household to the family’s Anand, son of Ram Niranjan.',hindi:'झारखंड 2003 खोज-सूची · भाग 99, PDF पृ. 14, क्रमांक 636। इस घर का परिवार के राम निरंजन जी के पुत्र आनंद जी से कोई दर्ज रिश्ता नहीं मिला।',refs:['Jharkhand 2003 roll search index','Jharkhand index · AC 49, Part 99, p. 14']},
     {name:'Naresh Harnathka',hi:'नरेश हरनाथका',clue:'Tatanagar · treasurer of the dharamshala committee in 2015. No family link established.',hindi:'टाटानगर · 2015 में धर्मशाला समिति के कोषाध्यक्ष। रिश्ता अज्ञात है।',refs:['Tatanagar committee · 2015']},
     {name:'Suresh Harnathka',hi:'सुरेश हरनाथका',clue:'Tatanagar · named with Sitaram and Naresh in 2015. No link to Khatu proved.',hindi:'टाटानगर · 2015 में सीताराम और नरेश के साथ नाम है। खाटू से संबंध अज्ञात है।',refs:['Tatanagar committee · 2015']},
     {name:'Sitaram Harnathka',hi:'सीताराम हरनाथका',clue:'Tatanagar · trustee in the 2015 report.',hindi:'टाटानगर · 2015 की खबर में ट्रस्टी।',refs:['Tatanagar committee · 2015']},
     {name:'Abhishek Kumar Harnathka',hi:'अभिषेक कुमार हरनाथका',clue:'Jamshedpur · CA, Harnathka & Associates. Possible match for Abhishek.',hindi:'जमशेदपुर · सीए, हरनाथका एंड एसोसिएट्स। अभिषेक से मिलान बाकी है।',refs:['ASL Industries · 2022, p. 10']},
     {name:'Anubhav Harnathka',hi:'अनुभव हरनाथका',event:'showroom',clue:'Listed among the guests.',hindi:'अतिथियों की सूची में नाम है।'},
-    {name:'Hari Harnathka',hi:'हरि हरनाथका',event:'showroom',clue:'Listed among the guests.',hindi:'अतिथियों की सूची में नाम है।'},
     {name:'Tanvi Harnathka',hi:'तन्वी हरनाथका',event:'festival',clue:'Honoured at the festival.',hindi:'उत्सव में सम्मानित हुईं।'},
     {name:'Anand Harnathka',hi:'आनंद हरनाथका',event:'festival',clue:'The report lists Pooja and Anand together.',hindi:'खबर में पूजा और आनंद का नाम साथ लिखा है।'},
     {name:'Pooja Harnathka',hi:'पूजा हरनाथका',event:'festival',clue:'The report lists Pooja and Anand together.',hindi:'खबर में पूजा और आनंद का नाम साथ लिखा है।'},
-    {name:'Lalak Harnathka', hi:'ललक हरनाथका', clue:'IIT Roorkee · 2019 department gold medal, Process Engineering with MBA', hindi:'आईआईटी रुड़की · 2019 में प्रोसेस इंजीनियरिंग और एमबीए के लिए विभागीय स्वर्ण पदक', refs:['IIT Roorkee · 2019 medals']},
-    {name:'Vatika Harnathka', hi:'वाटिका हरनाथका', clue:'St. Xavier’s College, Kolkata · 2020 quiz list, entry 116', hindi:'सेंट ज़ेवियर्स कॉलेज, कोलकाता · 2020 की प्रश्नोत्तरी सूची, क्रमांक 116', refs:['St. Xavier’s · p. 10']},
     {name:'Nivedan Harnathka', hi:'निवेदन हरनाथका', clue:'LinkedIn · Eli Lilly, Bengaluru', hindi:'LinkedIn · एली लिली, बेंगलुरु', refs:['Nivedan · LinkedIn']},
     {name:'Harsh Harnathka', hi:'हर्ष हरनाथका', clue:'ARKA Jain University · MBA project at Tata Steel, Jamshedpur, 2021', hindi:'अर्का जैन विश्वविद्यालय · 2021 में टाटा स्टील, जमशेदपुर में एमबीए प्रोजेक्ट', refs:['ARKA Jain · p. 5']}
   ],
@@ -116,13 +131,13 @@ window.FAMILY_VERIFICATION = {
       "title": "Usha Agarwal · Surat",
       "people": [
         "usha",
-        "aibhai",
+        "vaibhav",
         "shubham"
       ],
       "refs": [
         "Gujarat CEO · 2002 name search"
       ],
-      "body": "Gujarat’s 2002 search covered ACs 169–172 (Surat North, East, West and Chorasi). અગ્રવાલ ઉષા returned 17 entries. All 10 entries for ઉષા with relative પ્રેમ recorded Prem as husband. No result named Prem Chand as Usha’s father. Searches for શુભમ with relative ઉષા and the tentative spelling આઈભાઈ returned no results in those four seats."
+      "body": "Gujarat’s 2002 search covered ACs 169–172 (Surat North, East, West and Chorasi). અગ્રવાલ ઉષા returned 17 entries. All 10 entries for ઉષા with relative પ્રેમ recorded Prem as husband. No result named Prem Chand as Usha’s father. The voter searches did not independently verify the children reported by the family."
     },
     {
       "id": "meera",
@@ -184,6 +199,8 @@ window.FAMILY_VERIFICATION = {
     }
   ],
   sources: {
+    'https://bhuabhilekh.bihar.gov.in/bhu-lekh/assets/images/User%20Manual%20Bihar_Public%20Login_%20Version_3.2.pdf#page=16':['Bhu Abhilekh manual · copy application, PDF p. 16'],
+    'https://bhuabhilekh.bihar.gov.in/bhu-lekh/dashboard':['Bhu Abhilekh · Revisional khatiyan search (sign-in)'],
     'https://dlrs.bihar.gov.in/dms1/Handler.ashx?val=11%20%20&val2=36%20%20%20&val3=208%20%20&val4=1%20+%20&val5=RS':['DLRS · Alamnagar RS sheet 1, 1965–66'],
     'https://voters.eci.gov.in/eroll/2026/s20/sir-finalroll/30/2026-EROLLGEN-S20-30-SIR-FinalRoll-Revision1-HIN-225-WI.pdf#page=4':['Chapoli 2026 · Part 225, PDF p. 4'],
     'https://biharbhumi.bihar.gov.in/BiharBhumi/CitizenInfoDoc/BiharBhumi-Booklet-V1.1.pdf#page=19':['BiharBhumi booklet · RS khatiyan, p. 19'],
@@ -231,9 +248,11 @@ window.FAMILY_VERIFICATION = {
     'https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_142.pdf#page=1':['Jamshedpur East · 142, p. 1'],
     'https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_148.pdf#page=1':['Jamshedpur East · 148, p. 1'],
     'https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_220.pdf#page=2':['Jamshedpur East · 220, p. 2'],
+    'https://voter-search.sujaykumar.net/':['Jharkhand 2003 roll search index','Jharkhand index · AC 47, Part 133, p. 6','Jharkhand index · AC 49, Part 150, p. 9','Jharkhand index · AC 49, Part 99, p. 14'],
     'https://www.ludlowjute.com/pdf/unpaid_dividend/2009-2010.pdf#page=81':['Ludlow · 2009–10, p. 81'],
     'https://www.ludlowjute.com/pdf/unpaid_dividend/2012-2013.pdf#page=71':['Ludlow · 2012–13, p. 71'],
 
+    'https://jserc.org/pdf/tariff_order/jusco2018.pdf#page=95':['JSERC · 2018, p. 95'],
     'https://www.iitr.ac.in/convocation2019/Medals.html':['IIT Roorkee · 2019 medals'],
     'https://www.sxccal.edu/wp-content/uploads/2020/12/NAMES-OF-STUDENTS-WHO-GAVE-ALL-CORRECT-ANSWERS-FOR-THE-QUIZ-ON-HUMAN-RIGHT-SEM-I-and-III_MAIN-CAMPUS.pdf#page=10':['St. Xavier’s · p. 10'],
     'https://in.linkedin.com/in/nivedan-harnathka':['Nivedan · LinkedIn'],
@@ -320,7 +339,7 @@ window.FAMILY_VERIFICATION = {
   },
   claims: {
     ganpat:[['Father of Gokul and brother of Rameshwar','Family account. Draft Alamnagar searches for गणपत and गनपत did not yield a linked Ganpat Ram. The गनपत result was गनपत कोइरी, father लहु कोइरी, khata 106. The 2002 Chapoli name matches also lacked the required relationship.',['Bihar draft khatiyan search','140','141']]],
-    gokul:[['Father of Prem and Tara','Draft khata 999 names गौखूल अग्रवाल in the father/husband field for both men. Khata 1000 uses गोखूल अग्रवाल. Khata 699 uses गोकुलचन्द्र अग्रवाल. Register II repeats the pairing.',['Bihar draft khatiyan search','5/7457','5/7458','4/5941']],['Gokul’s father and birth','The family identifies Ganpat Ram as Gokul’s father. No named original was accessible in the public Alamnagar birth and death register search. The register spelling, page, dates and father’s field remain unknown.',['Bihar State Archives · Holdings and regional archives','Bihar Police Order 186 of 1962 · Printed p. 104, PDF p. 102']]],
+    gokul:[['Original revisional khatiyan','Alamnagar 72/1, file 620_CRCD000726300350.pdf. Khata 999, PDF page 214, names गोखुल अग्रवाल as father of Prem and Tara. Khata 1000, PDF page 216, gives गोखुल चन्द अग्रवाल.',['Bhu Abhilekh · Revisional khatiyan search (sign-in)']],['Father of Prem and Tara','Draft khata 999 names गौखूल अग्रवाल in the father/husband field for both men. Khata 1000 uses गोखूल अग्रवाल. Khata 699 uses गोकुलचन्द्र अग्रवाल. Register II repeats the pairing.',['Bihar draft khatiyan search','5/7457','5/7458','4/5941']],['Gokul’s father and birth','The family identifies Ganpat Ram as Gokul’s father. No named original was accessible in the public Alamnagar birth and death register search. The register spelling, page, dates and father’s field remain unknown.',['Bihar State Archives · Holdings and regional archives','Bihar Police Order 186 of 1962 · Printed p. 104, PDF p. 102']]],
     prem:[['Father and name','Draft khata 999 has प्रेमचन्दर् अग्रवाल and father गौखूल अग्रवाल. Khata 1000 has प्रेमचन्द्र अग्रवाल and father गोखूल अग्रवाल. Madhepura Abtak calls the same family’s grandfather प्रेमचंद हरनाथका in the article about the early district office.',['Bihar draft khatiyan search','5/7458','Madhepura Abtak · 43rd district foundation anniversary']]],
     patasi:[['Marriage and age','The family names Patasi Devi as Prem’s wife. A matching birth, marriage or death record has yet to be located.',[]]],
     binod:[['Name and parentage','The voter roll uses Vinod and the mutation pages use Binod Kumar Agrawal. Both name Prem Chand as father. The independent business listings also use Binod. Search both spellings.',['53/96','Business index','Shriram Farm Solutions']],['Children in the voter roll','Part 52, PDF p. 18, serials 803–805 name Vinod as father of Nimisha Kumari, Manisha Kumari and Manish Kumar. The mother’s name is unavailable in these entries.',['2003 Alamnagar roll · Part 52, PDF p. 18']]],
@@ -340,6 +359,11 @@ window.FAMILY_VERIFICATION = {
     tara:[['Older land and father field','Khata 699 records ताराचन्द्र अग्रवाल and गोकुलचन्द्र अग्रवाल in the father/husband field, with plot 3145. Khata 999 lists Tara with Prem. The record names Tara as Sushil’s father while the family supplies the adoption history.',['Bihar draft khatiyan search','4/5941','54/38']],
     ],
     shant:[['Adoption history','The roll documents Tara as Shant’s husband. The family identifies her as Sushil’s adoptive mother. No adoption paper was found.',['2003 Alamnagar roll · Part 52, PDF p. 11']]],
+    'suresh-tata':[['2003 electoral search','Searching the full relative name “Suresh Harnathka” and the user-reported “Sureshn” spelling did not establish a Harnathka household. A loose search found a father transcribed as “सूर्शन”; the same part 49, PDF p. 9, lists Kamli Devi as his wife (serial 390), and sons Rajesh (age 26) and Prem Chand (age 28) (serials 392 and 391). No surname or link to Sita Ram Ji is shown, so they remain outside the tree.',['Jharkhand 2003 roll search index','Jharkhand index · AC 49, Part 150, p. 9']]],
+    'bajesh-tata':[['2003 electoral search','No exact relative-name match for “Barjesh Harnath” appeared in the East Singhbhum 2003 index. The broader Barjesh search returned unrelated names without a Harnathka link. Vatika Ji remains the only child reported by the family.',['Jharkhand 2003 roll search index']]],
+    'rajesh-tata':[['2003 electoral search','No exact relative-name match for “Rajesh Harnath” appeared in the East Singhbhum 2003 index. A separate Rajesh under the index spelling “सूर्शन” is not linked to this Rajesh Ji or to Sita Ram Ji.',['Jharkhand 2003 roll search index','Jharkhand index · AC 49, Part 150, p. 9']]],
+    'manoj-tata':[['Likely match in the 2003 electoral index','The index gives “मनोज कु. अग्रवाल”, age 32, as son of “राम निरंजन अग्रवाल”, part 133, PDF p. 6, serial 237. This matches the family-reported Manoj Ji in the Ram Niranjan Ji branch. The scan still needs a visual check.',['Jharkhand 2003 roll search index','Jharkhand index · AC 47, Part 133, p. 6']]],
+    'anand-tata':[['Likely match and children search','The same part 133 page gives “आनन्द अग्रवाल”, age 27, as son of “राम निरंजन अग्रवाल”, serial 238. This matches the family-reported Anand Ji. A separate search result names Amit as a son of “श्री आनन्द कुमार अग्रवाल” in another part, but no record connects him to this Anand Ji. No child has been added. The original page still needs a visual check.',['Jharkhand 2003 roll search index','Jharkhand index · AC 47, Part 133, p. 6','Jharkhand index · AC 49, Part 99, p. 14']]],
     sushil:[['Father and businesses','The original roll and Register II both name Tara as father. The business directory lists Jay Ambay Agency and Balaji Distributor under Sushil. His public profile and dealer listings support the Hero affiliation. A role title and dealership ownership are separate questions.', ['54/38','Business index','Sushil Kumar Harnathka · LinkedIn','Autocar India · Jay Ambey Agency listing']]],
     seema:[['Spouse and children','The family identifies Seema as Sushil’s second wife. The first spouse’s name, marriage dates and mothers of the children remain open.',[]]],
     rameshwar:[['Recorded spelling','The draft khata 1857 and Register II 7/7105 both give Rameshwar Ram Marwari as Lakhi’s father. The family confirms he was also called Rameshwar Lal. The separate draft khata 1832 names a Rameshwar Ram whose father was Vinhu Ram. That account remains separate.',['Bihar draft khatiyan search','7/7105','7/6990']]],
@@ -356,7 +380,7 @@ window.FAMILY_VERIFICATION = {
   conflicts: ['minu','nimisha','ghanshyam','manish','sambhi','balchand','ramniwas','murari','shyam','neetu'],
   confirmed: [
     {id:'office-history', title:'Prem Chand’s house near Jeevan Sadan',body:'Madhepura Abtak reports that the SP office rented the neighbouring house for several years before moving to the collectorate by 1989. Its 2023 account names Prem Chand. Exact rental dates are unknown.',refs:['Madhepura Abtak · 10 May 2019','Madhepura historical article'],people:['prem']},
-    {id:'gokul-sons',title:'Gokul is named as father of Prem and Tara',body:'The joint land register names Gokhul Agarwal in the father field. The individual pages for Prem and Tara repeat the link.',refs:['5/7457','5/7458','4/5941'],people:['gokul','prem','tara']},
+    {id:'gokul-sons',title:'Gokul is named as father of Prem and Tara',body:'The original Continuous Khatian, file 620_CRCD000726300350.pdf, gives गोखुल अग्रवाल on PDF page 214 for khata 999 and गोखुल चन्द अग्रवाल on PDF page 216 for khata 1000. The later Register II entries support the same relationship.',refs:['Bhu Abhilekh · Revisional khatiyan search (sign-in)','5/7457','5/7458','4/5941'],people:['gokul','prem','tara']},
     {id:'sushil-father',title:'The records name Tara Chand as Sushil’s father',body:'Sushil’s 2003 voter entry and Register II both name Tara Chand. No adoption paper was found.',refs:['2003 Alamnagar roll · Part 52, PDF p. 11','54/38'],people:['sushil','tara']},
     {id:'vedika-father',title:'The Bihar Gazette names Bimal as Vedika’s father',body:'Name-change notice 1025 identifies Vedika as Bimal’s daughter and Prem Chand as Bimal’s father.',refs:['Bihar Gazette · issue 38, notice 1025, PDF p. 16'],people:['vedika','bimal','prem']},
     {id:'chapoli-village',title:'Chapoli is listed in the 1951 census',body:'The census names Chapoli as village 58 and gives 681 households. The family’s home address remains open.',refs:['1951 Chapoli · Households, PDF p. 46'],people:[]},
@@ -398,7 +422,7 @@ window.FAMILY_VERIFICATION = {
   ],
   chapoli: [
     {title:'Ganpat Ram · father or grandfather?',body:'The earlier family account names Ganpat as Gokul’s father. The grandfather possibility would require an intervening parent whose name is still unknown. The three Alamnagar records identify Gokul’s sons. They give no parent for Gokul.',people:['ganpat','gokul'],refs:['5/7457','5/7458','4/5941']},
-    {title:'Where does Harnathka come from?',body:'In 1938, Satyaketu Vidyalankar described Agarwal family names that came from a forebear or a place. See बंक और अल्ल, scans 268–269. The passage does not trace Harnathka. Garg is the family’s gotra. No record places a Harnath seven generations back.',refs:['Vidyalankar · 1938, pp. 266–267']},
+    {title:'Where does Harnathka come from?',body:'The family says the surname comes from Harnath Ji. His generation is unknown. In 1938, Satyaketu Vidyalankar described Agarwal family names that came from a forebear or a place. See बंक और अल्ल, scans 268–269. The passage does not trace Harnathka. Garg is the family’s gotra. No record places a Harnath seven generations back.',refs:['Vidyalankar · 1938, pp. 266–267']},
     {title:'Ganpat, Har Nath and Gokul namesakes',body:'Part 141 records Ganpat (84, entry 172), father Mangla, and Har Nath (39, entry 173), father Ganpat. Har Nath was around Binod’s generation. The oldest Gokul Chand in the Chapoli parts was 77 (part 138, entry 241), with father Datt Ram. The two elders’ ages are seven years apart. Those entries give no support to a grandfather–grandson match and no link to our Gokul.',refs:['Chapoli · Part 141, p. 5','2002 Chapoli roll · Part 138, PDF p. 6','2003 Alamnagar roll · Part 52, PDF p. 11']},
     {title:'Where to look in older records',body:'The Bhagalpur gazetteer places Alamnagar in pargana Chhāl. The 1912 settlement report, PDF page 68, says cultivators in Shah Alamnagar and Gangapur received separate khatians. Shah Alamnagar’s relationship to today’s mauza 72/1 is undetermined. In Chapoli, Rule 211 points to the village file index and the शजरा नसब (genealogy) sent to the Sadar Qanungo. These sources locate record series. A family entry still needs to be found. Bihar’s online genealogy lookup requires a filing reference.',refs:['Bhagalpur gazetteer · Alamnagar, printed p. 157','Bhagalpur settlement report · 1912 scan','Rajasthan land records · p. 111','Bihar survey · genealogy lookup','Genealogy form 3(1)']},
     {title:'Mother, wife and age',body:'Gokul’s mother, wife and dates remain unknown. The family remembers Patasi Devi as Prem’s wife.'},

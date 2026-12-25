@@ -18,6 +18,7 @@ window.PEOPLE = [
     "status": "record",
     "notes": "Alamnagar Register II names Gokul Chand as the father of Prem Chand and Tara Chand. Ganpat Ram is the reported father. Gokul’s own father is undocumented, so the possibility that Ganpat was his grandfather remains open.",
     "refs": [
+      "Bhu Abhilekh · Revisional khatiyan search (sign-in)",
       "5/7457",
       "5/7458",
       "4/5941",
@@ -25,6 +26,109 @@ window.PEOPLE = [
     ],
     "parent": "ganpat",
     "aliases": "Gokul Chand Agarwal · Gokhul Agarwal · गोकुल चंद्र अग्रवाल · गोखुल अग्रवाल · गौखूल अग्रवाल · गोखूल अग्रवाल · गोकुलचन्द्र अग्रवाल"
+  },
+  {
+    "id": "dwarka",
+    "name": "Dwarka Das",
+    "branch": "prem",
+    "role": "Reported brother of Gokul Chand · parentage under review",
+    "status": "family",
+    "notes": "The family identifies Dwarka Das as Gokul Chand’s brother. The same father has not been documented, so his placement with Ganpat Ram’s generation is a family-reported link.",
+    "refs": [],
+    "parent": "ganpat"
+  },
+  {
+    "id": "sitaram-tata",
+    "name": "Sita Ram Harnathka",
+    "branch": "prem",
+    "role": "Reported son of Dwarka Das",
+    "status": "family",
+    "notes": "The family identifies Sita Ram as Dwarka Das’s son. A public Tatanagar listing has a Sitaram Harnathka, but that person has not been linked to this family branch.",
+    "refs": ["Tatanagar committee · 2015"],
+    "parent": "dwarka"
+  },
+  {
+    "id": "suresh-tata",
+    "name": "Suresh Harnathka",
+    "branch": "prem",
+    "role": "Reported son of Sita Ram · Tata",
+    "status": "family",
+    "notes": "The family reports Suresh as Sita Ram’s son. The spelling ‘Sureshn’ may be a family or typing variant. The public Tatanagar Suresh name match remains unlinked.",
+    "refs": ["Tatanagar committee · 2015"],
+    "parent": "sitaram-tata",
+    "aliases": "Sureshn (reported spelling)"
+  },
+  {
+    "id": "bajesh-tata",
+    "name": "Barjesh Harnathka",
+    "aliases": "Bajesh Harnathka · बाजेश हरनाथका",
+    "branch": "prem",
+    "role": "Reported son of Sita Ram · Tata",
+    "status": "family",
+    "notes": "The family confirms the spelling Barjesh and identifies Vatika as his daughter.",
+    "refs": [],
+    "parent": "sitaram-tata"
+  },
+  {
+    "id": "rajesh-tata",
+    "name": "Rajesh Harnathka",
+    "branch": "prem",
+    "role": "Reported son of Sita Ram · Tata",
+    "status": "family",
+    "notes": "The family reports Rajesh as Sita Ram’s son and supplied the spelling Harnataka. This is kept separate from Rajesh Harnathka in the 2003 Alamnagar roll, whose recorded father is Ramniwas.",
+    "refs": [],
+    "parent": "sitaram-tata",
+    "aliases": "Rajesh Harnataka"
+  },
+  {
+    "id": "kunj",
+    "name": "Kunj Bihari Lal",
+    "branch": "prem",
+    "role": "Reported brother of Gokul Chand · parentage under review",
+    "status": "family",
+    "notes": "The family identifies Kunj Bihari Lal as Gokul Chand’s brother. The same father has not been documented, so his placement with Ganpat Ram’s generation is a family-reported link.",
+    "refs": [],
+    "parent": "ganpat"
+  },
+  {
+    "id": "ram-niranjan",
+    "name": "Ram Niranjan",
+    "branch": "prem",
+    "role": "Reported son of Kunj Bihari Lal",
+    "status": "family",
+    "notes": "The family identifies Ram Niranjan as Kunj Bihari Lal’s son. No independent record or birth details have been added.",
+    "refs": [],
+    "parent": "kunj"
+  },
+  {
+    "id": "naresh-tata",
+    "name": "Naresh",
+    "branch": "prem",
+    "role": "Reported son of Ram Niranjan · Tata",
+    "status": "family",
+    "notes": "The family names Naresh as one of Ram Niranjan’s sons. No surname, birth details or independent record have been added.",
+    "refs": [],
+    "parent": "ram-niranjan"
+  },
+  {
+    "id": "manoj-tata",
+    "name": "Manoj",
+    "branch": "prem",
+    "role": "Reported son of Ram Niranjan · Tata",
+    "status": "family",
+    "notes": "The family names Manoj as one of Ram Niranjan’s sons. No surname, birth details or independent record have been added.",
+    "refs": [],
+    "parent": "ram-niranjan"
+  },
+  {
+    "id": "anand-tata",
+    "name": "Anand",
+    "branch": "prem",
+    "role": "Reported son of Ram Niranjan · Tata",
+    "status": "family",
+    "notes": "The family names Anand as one of Ram Niranjan’s sons. No surname, birth details or independent record have been added.",
+    "refs": [],
+    "parent": "ram-niranjan"
   },
   {
     "id": "prem",
@@ -813,12 +917,16 @@ window.PEOPLE = [
     "date": "2003 records disagree · 21 in original PDF, 18 in indexed candidate",
     "aliases": "Shyam Kumar Harnayka · श्याम कुमार हरनायका"
   },
+  {"id": "vatika", "name": "Vatika Harnathka", "branch": "prem", "role": "Daughter of Barjesh · granddaughter of Sita Ram", "status": "family", "notes": "The family supplied the relationship. The college list gives the spelling only.", "refs": ["St. Xavier’s · p. 10"], "parent": "bajesh-tata"},
+  {"id": "hari", "name": "Hari Harnathka", "branch": "hari", "role": "Grandfather of Lalak", "status": "family", "notes": "The family identifies Hari as Lalak’s grandfather. His link to the three brothers is unknown. The showroom guest of this name remains unidentified.", "refs": ["The Avenue Mail, 7 August 2024, p. 7"]},
+  {"id": "lalak-parent", "name": "Parent of Lalak", "branch": "hari", "role": "Name unknown", "status": "family", "notes": "The family has not identified this generation.", "refs": [], "parent": "hari"},
+  {"id": "lalak", "name": "Lalak Harnathka", "branch": "hari", "role": "Grandson of Hari", "status": "family", "notes": "The family supplied the relationship. The IIT list gives the spelling only.", "refs": ["IIT Roorkee · 2019 medals"], "parent": "lalak-parent"},
   {"id": "neelam", "name": "Neelam Bohra", "branch": "prem", "role": "Daughter of Prem Chand · Patna", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "prem"},
   {"id": "krishna", "name": "Krishna Bohra", "branch": "prem", "role": "Child of Neelam", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "neelam"},
   {"id": "nidhi", "name": "Nidhi Saraf", "branch": "prem", "role": "Child of Neelam", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "neelam"},
   {"id": "surbhi", "name": "Surbhi Bohra", "branch": "prem", "role": "Child of Neelam", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "neelam"},
-  {"id": "usha", "name": "Usha Agarwal", "branch": "prem", "role": "Daughter of Prem Chand · Surat", "status": "family", "notes": "Arjeet named two children. The total and the spelling of Aibhai need checking.", "refs": [], "parent": "prem"},
-  {"id": "aibhai", "name": "Aibhai Agarwal", "branch": "prem", "role": "Child of Usha · spelling uncertain", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "usha", "aliases": "Aibhai Agrwal"},
+  {"id": "usha", "name": "Usha Agarwal", "branch": "prem", "role": "Daughter of Prem Chand · Surat", "status": "family", "notes": "The family names Vaibhav and Shubham as her children. No independent record located.", "refs": [], "parent": "prem"},
+  {"id": "vaibhav", "name": "Vaibhav Agarwal", "branch": "prem", "role": "Child of Usha", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "usha"},
   {"id": "shubham", "name": "Shubham", "branch": "prem", "role": "Child of Usha", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "usha"},
   {"id": "meera", "name": "Meera", "branch": "prem", "role": "Daughter of Prem Chand · Naugachia", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "prem", "aliases": "Nauchagia"},
   {"id": "priyum", "name": "Priyum", "branch": "prem", "role": "Child of Meera", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "meera"},

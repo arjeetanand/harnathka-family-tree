@@ -17,7 +17,33 @@ let language = 'en';
 try { language = localStorage.getItem('archive-language') === 'hi' ? 'hi' : 'en'; } catch {}
 const t = (english, translation) => language === 'hi' && translation ? translation : english;
 const localize = (original, translation) => language === 'hi' && translation ? {...original, ...translation} : original;
-const displayedPerson = person => localize(person, hindi.people?.[person.id]);
+const personNameContinuations = new Map();
+for (const name of people.filter(person => person.role !== 'Name unknown')
+  .flatMap(person => [person.name, hindi.people?.[person.id]?.name]).filter(Boolean)) {
+  const words = name.split(/\s+/);
+  personNameContinuations.set(name, personNameContinuations.get(name) || new Set());
+  for (let index = 1; index < words.length; index++) {
+    const prefix = words.slice(0,index).join(' ');
+    const continuations = personNameContinuations.get(prefix) || new Set();
+    continuations.add(words[index]);
+    personNameContinuations.set(prefix, continuations);
+  }
+}
+const personNameForms = [...personNameContinuations.keys()].sort((a,b) => b.length-a.length);
+const respectfulName = (name, locale = language) =>
+  String(name ?? '').replace(/(?:\s+Ji|\s+जी)$/iu,'')+(locale === 'hi' ? ' जी' : ' Ji');
+const respectfulText = text => personNameForms.reduce((result, name) => {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const continuation = [...personNameContinuations.get(name)].map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const pattern = new RegExp('(^|[^\\p{L}\\p{N}])('+escaped+')(?![\\p{L}\\p{N}]|\\s+(?:Ji\\b|जी)'+
+    (continuation ? '|\\s+(?:'+continuation+')(?![\\p{L}\\p{N}])' : '')+')', 'giu');
+  const suffix = language === 'hi' ? ' जी' : ' Ji';
+  return result.replace(pattern, (_, boundary, matched) => boundary+matched+suffix);
+}, String(text ?? ''));
+const displayedPerson = person => {
+  const display = localize(person, hindi.people?.[person.id]);
+  return {...display, name:person.role === "Name unknown" ? display.name : respectfulName(display.name), role:respectfulText(display.role)};
+};
 const named = person => displayedPerson(person).name;
 const mapURL = query => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query);
 const coordinates = point => point.lat+', '+point.lon;
@@ -216,7 +242,10 @@ const familyLinks = (ids = []) => ids.length ?
 function personMatches(query, person) {
   const job = workFor.get(person.id);
   const translation = hindi.people?.[person.id];
-  return fieldMatch(query, person.name, person.role, person.aliases, person.notes, translation?.notes, translation?.name, translation?.role, job?.title, ...(verification.roll[person.id] || []));
+  const display = displayedPerson(person);
+  return fieldMatch(query, person.name, person.role, person.aliases, person.notes,
+    display.name, display.role, respectfulName(person.name,'en'),
+    translation?.name && respectfulName(translation.name,'hi'), job?.title, ...(verification.roll[person.id] || []));
 }
 function treeRow(person) {
   const display = displayedPerson(person);
@@ -263,7 +292,7 @@ function renderRollCoverage() {
   $('#jamshedpur').innerHTML = '<summary>'+t('Jamshedpur East · 2003 voter lists','जमशेदपुर पूर्व · 2003 की मतदाता सूची')+'</summary><p>'+
     t('We searched the available text of 85 parts (1,558 pages), including Telco Colony. We could not verify an entry for Sandeep or Tarun naming Balchand as father.',
       'टेल्को कॉलोनी सहित 85 भागों के 1,558 पन्नों में उपलब्ध पाठ खोजा। संदीप या तरुण के पिता के रूप में बालचंद की पुष्टि करने वाली प्रविष्टि नहीं मिली।')+
-    '</p><a href="#name-matches">'+t('Tatanagar names awaiting a link','टाटानगर के नाम जिनका रिश्ता पता नहीं')+'</a>'+familyLinks(['balchand','sandeep','tarun'])+'<p>'+t('Part 220, page 2, entry 13 names Har Nath Agarwal as Satyanarayan’s father. No link to this family is known.',
+    '</p><p>'+t('A fresh text search of 35 scanned pages in parts 142, 148 and 220 found no clear match for the two Tata branches or their spouses. Scans can miss spellings.', 'भाग 142, 148 और 220 के 35 पन्नों की दोबारा खोज में टाटा की दोनों शाखाओं या जीवनसाथियों की पहचान पक्की नहीं हुई। स्कैन में नाम छूट सकते हैं।')+'</p><a href="#name-matches">'+t('Tatanagar names awaiting a link','टाटानगर के नाम जिनका रिश्ता पता नहीं')+'</a>'+familyLinks(['balchand','sandeep','tarun','sitaram-tata','bajesh-tata','vatika','hari','lalak'])+'<p>'+t('Part 220, page 2, entry 13 names Har Nath Agarwal as Satyanarayan’s father. No link to this family is known.',
       'भाग 220, पृष्ठ 2, क्रमांक 13 में सत्यनारायण के पिता हरनाथ अग्रवाल हैं। हमारे परिवार से कोई कड़ी नहीं मिली।')+
     '</p>'+refs(['Jamshedpur East · 142, p. 1','Jamshedpur East · 148, p. 1','Jamshedpur East · 220, p. 2'])+
     '<details class="inline-details"><summary>'+t('Which parts were searched?','कौन से भाग देखे गए?')+'</summary><p>19, 28, 39, 47, 59, 68, 79, 88, 98, 108–154, 156, 170, 185, 201, 209–230, 237, 252, 263</p><p>'+
@@ -306,7 +335,7 @@ function treeHousehold({person,partner,count,pending,expanded}) {
     (verification.portraits[p.id] ? '<small class="photo-label">'+t('Photo available','तस्वीर उपलब्ध')+'</small>' : '')+'</button>';
   const uncertain = window.childLinkStatus(person) === 'open';
   const note = uncertain ? t('Check link','रिश्ते की जाँच बाकी') :
-    person.id === 'gokul' ? t('Link to Ganpat under review','गणपत से रिश्ते की जाँच बाकी') :
+    person.parent === 'ganpat' ? t('Link to Ganpat under review','गणपत से रिश्ते की जाँच बाकी') :
     ['ganpat','balchand'].includes(person.id) ? t('Family account','परिवार के अनुसार') : '';
   const spouse = partner?.possibleSpouse ? t('Possible spouse','संभावित जीवनसाथी') : t('Spouse','जीवनसाथी');
   const known = count - pending;
@@ -326,15 +355,15 @@ function generation(members,label) {
 function khatuChart() {
   const records = verification.khatu;
   const node = ([en,hi,serial,age,wife,wifeHi,wifeSerial],active=false) =>
-    '<li class="household'+(active?' expanded':'')+'"><strong>'+escape(t(en,hi))+'</strong><small>'+
+    '<li class="household'+(active?' expanded':'')+'"><strong>'+escape(respectfulName(t(en,hi)))+'</strong><small>'+
     (serial ? t('Age '+age+' · #'+serial,'उम्र '+age+' · #'+serial) : t('Father in entry 611','क्रमांक 611 में पिता'))+'</small>'+
-    (wife ? '<small class="roll-spouse">'+escape(t('Wife · '+wife,'पत्नी · '+wifeHi))+' #'+wifeSerial+'</small>' : '')+'</li>';
+    (wife ? '<small class="roll-spouse">'+escape(t('Wife','पत्नी')+' · '+respectfulName(t(wife,wifeHi)))+' #'+wifeSerial+'</small>' : '')+'</li>';
   return '<div id="khatu"><h3>'+t('Khatu Shyamji · 2002','खाटूश्यामजी · 2002')+'</h3><p>'+
     t('The Khatu roll lists Ganpat Lal. Our Bihar family remembers Ganpat Ram. No record yet connects the two.',
       'यह अलग परिवार है। यहाँ गणपत लाल का नाम है। बिहार में परिवार गणपत राम को याद करता है। कोई साझा पूर्वज अभी प्रमाणित नहीं है।')+'</p></div>'+
     generation([node(records.father,true)],t('Father','पिता'))+
-    generation([node(records.ganpat,true)],t('Ganpat Lal','गणपत लाल'))+
-    generation(records.sons.map(row=>node(row)),t('Sons listed with Ganpat Lal','गणपत लाल के नाम से दर्ज बेटे'))+
+    generation([node(records.ganpat,true)],respectfulName(t('Ganpat Lal','गणपत लाल')))+
+    generation(records.sons.map(row=>node(row)),t('Sons listed with Ganpat Lal Ji','गणपत लाल जी के नाम से दर्ज बेटे'))+
     '<div class="tree-citation"><p>'+t('Ages are from 2002. Entry 622 names Mukesh without Kumar. Entry 625 names Govardhan as Sangeeta Devi’s husband, a possible match for Gordhan. These entries omit surnames. The six names also appear with close spelling variants in petition 14303/2025. Petition 14297/2025 names Puran Mal Harnathka, son of Ganpat Lal Harnathka.',
       'उम्र 2002 की है। क्रमांक 622 में मुकेश के साथ कुमार नहीं लिखा है। 625 में संगीतादेवी के पति गोवर्धन हैं, जो गोरधन हो सकते हैं। सूची में उपनाम नहीं हैं। याचिका 14303/2025 में इन छह नामों से मिलते नाम हैं। याचिका 14297/2025 में पूरण मल हरनाथका के पिता गणपत लाल हरनाथका हैं।')+
     '</p>'+refs(records.refs)+'<details class="inline-details"><summary>'+t('Where the surname appears in Khatu','खाटू में हरनाथका उपनाम कहाँ मिला?')+'</summary><p>'+
@@ -393,20 +422,20 @@ function renderTree() {
     count.textContent = t('Dantaramgarh · Part 99 · pages 15–16','दांतारामगढ़ · भाग 99 · पृष्ठ 15–16');
   } else {
     const rows = window.familyRows(people,expandedId);
-    tree.innerHTML = lines + '<div class="tree-key"><a href="#question-ganpat-link">'+
+    tree.innerHTML = lines + (branch === 'hari' ? '<p>'+t('The link to the main tree is unknown.','मुख्य वंश से रिश्ता पता नहीं है।')+'</p>' : '<div class="tree-key"><a href="#question-ganpat-link">'+
       t('Ganpat and Gokul · relationship under review','गणपत और गोकुल · रिश्ते की जाँच बाकी')+'</a><small>'+
       t('Approximate ages use the 2003 roll, projected to ','अनुमानित उम्र 2003 की सूची से ')+new Date().getFullYear()+
-      t(' if living.',' तक है, यदि जीवित हैं।')+'</small></div>' + rows.map((row,i) => {
+      t(' if living.',' तक है, यदि जीवित हैं।')+'</small></div>') + rows.map((row,i) => {
       const parent = rows[i-1]?.find(group => group.expanded)?.person;
       const label = parent?.id === 'ganpat' ? t('Family line · exact link unverified','पारिवारिक वंश · रिश्ते की पुष्टि बाकी') :
-        parent ? t('Children of '+named(parent),named(parent)+' की संतानें') : t('Brothers according to the family','परिवार के अनुसार दोनों भाई थे');
+        parent ? t('Children of '+named(parent),named(parent)+' की संतानें') : branch === 'hari' ? t('Family account','परिवार के अनुसार') : t('Brothers according to the family','परिवार के अनुसार दोनों भाई थे');
       return (parent ? '<div class="generation-caption">'+escape(label)+'</div>' : '<p class="brothers">'+label+'</p>')+
         generation(row.map(treeHousehold),label);
     }).join('');
     count.textContent = t(rows.length+' generations in view · Select a name for sources',rows.length+' पीढ़ियाँ · स्रोत के लिए नाम दबाएँ');
   }
   connectRows();
-  $$('#branches button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.branch === branch && !query)));
+  $$('#branches button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.branch === (['hari','khatu'].includes(branch) ? branch : 'gokul') && !query)));
 }
 function needsCheck(person) {
   return verification.conflicts.includes(person.id) || person.status === 'open';
@@ -447,7 +476,7 @@ function renderProfile(person) {
     (portrait.signIn ? ' · '+t('Sign-in may be required','साइन इन करना पड़ सकता है') : '')+refs([portrait.ref])+'</div>' : '')+'</div></div>';
   const info = [
     [t('Dates','उम्र और तारीख़'), escape([...new Set([ageLabel(person),display.date].filter(Boolean))].join(' · '))],
-    [person.id === 'gokul' ? t('Reported father','परिवार के अनुसार पिता') : t('Parent','पिता या माता'),
+    [person.parent === 'ganpat' ? t('Possible ancestor','संभावित पूर्वज') : t('Parent','पिता या माता'),
       parent && personAnchor(parent)+' '+badge(window.childLinkStatus(person))],
     [t('Brother','भाई'), brother && personAnchor(brother)+' '+badge('family')],
     [person.adoptiveMother ? t('Adoptive mother','दत्तक माता') : t('Other parent','दूसरे अभिभावक'),
@@ -458,7 +487,7 @@ function renderProfile(person) {
   const rows = '<dl class="profile-rows">'+info.map(([title,value]) => '<div><dt>'+title+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
   const siblings = parent && person.id !== 'manish' && person.status !== 'open' ? childrenOf(parent).filter(child => child.id !== person.id && child.id !== 'manish' && child.status !== 'open') : [];
   const siblingList = siblings.length ? '<h4>'+t('Siblings shown in this branch','इस शाखा के भाई-बहन')+'</h4>'+familyLinks(siblings.map(child=>child.id)) : '';
-  const childList = children.length ? '<h4>'+(person.id === 'ganpat' ? t('Reported descendant','परिवार के अनुसार वंशज') :
+  const childList = children.length ? '<h4>'+(person.id === 'ganpat' ? t('Possible descendants','संभावित वंशज') :
     t('Children listed','दर्ज बच्चे'))+' ('+children.length+')</h4>'+
     '<ul class="child-evidence">'+children.map(child => childEvidence(child,person)).join('')+'</ul>' : '';
   const paper = '<details class="inline-details"><summary>'+t('Story and source links','जानकारी और मूल स्रोत')+'</summary><p class="profile-story">'+escape(display.notes)+'</p>'+

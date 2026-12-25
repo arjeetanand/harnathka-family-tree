@@ -10,6 +10,7 @@ window.localArchives = {
   "https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_148.pdf": "assets/archives/s27_48_148.pdf",
   "https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_220.pdf": "assets/archives/s27_48_220.pdf",
 
+  "https://bhuabhilekh.bihar.gov.in/bhu-lekh/assets/images/User%20Manual%20Bihar_Public%20Login_%20Version_3.2.pdf": "assets/archives/bhu-abhilekh-public-manual-v3-2.pdf",
   "https://biharbhumi.bihar.gov.in/Biharbhumi/CitizenInfoDoc/BiharBhumi-Booklet-V1.1.pdf": "assets/archives/biharbhumi-booklet-v1-1.pdf",
   "https://cdn.s3waas.gov.in/s38eefcfdf5990e441f0fb6f3fad709e21/uploads/2018/05/2018051758.pdf": "assets/archives/2018051758.pdf",
   "https://censusindia.gov.in/nada/index.php/catalog/1036/download/3158/DH_2011_0805_PART_A_DCHB_JHUNJHUNUN.pdf": "assets/archives/dh_2011_0805_part_a_dchb_jhunjhunun.pdf",
