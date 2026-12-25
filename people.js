@@ -2,10 +2,11 @@ window.PEOPLE = [
   {
     "id": "ganpat",
     "name": "Ganpat Ram",
+    "familyBrother": "rameshwar",
     "branch": "prem",
-    "role": "Great-great-grandfather",
+    "role": "Reported ancestor · exact generation under review",
     "status": "family",
-    "notes": "The family identifies Ganpat as Gokul’s father and Rameshwar Lal’s brother. Ganpat or his father is said to have moved from Rajasthan to Bihar. The migration year and both family links still lack a matching record.",
+    "notes": "The earlier family account identifies Ganpat as Gokul’s father and Rameshwar Lal’s brother. Arjeet also suggested Ganpat could be Gokul’s grandfather. The exact generation, sibling relationship and migration date still lack documentary confirmation.",
     "refs": [],
     "aliases": "Ganpat Ram Ji · गणपत राम · गनपत राम"
   },
@@ -15,7 +16,7 @@ window.PEOPLE = [
     "branch": "prem",
     "role": "Great-grandfather",
     "status": "record",
-    "notes": "Alamnagar Register II names Gokul Chand as the father of Prem Chand and Tara Chand. The family identifies Ganpat Ram as Gokul’s father.",
+    "notes": "Alamnagar Register II names Gokul Chand as the father of Prem Chand and Tara Chand. Ganpat Ram is the reported father. Gokul’s own father is undocumented, so the possibility that Ganpat was his grandfather remains open.",
     "refs": [
       "5/7457",
       "5/7458",
@@ -40,7 +41,7 @@ window.PEOPLE = [
       "SP list"
     ],
     "parent": "gokul",
-    "date": "Died before 1999, per family",
+    "date": "Deceased before 1999, per family",
     "aliases": "Prem Chand Harnathka · Prem Chandra Agrawal · प्रेमचंद्र अग्रवाल"
   },
   {
@@ -135,6 +136,7 @@ window.PEOPLE = [
     "status": "family",
     "notes": "The family identifies Chahat as the daughter of Manisha and Govind.",
     "refs": [],
+    "otherParent": "govind-tylsiyan",
     "parent": "manisha"
   },
   {
@@ -167,6 +169,7 @@ window.PEOPLE = [
   },
   {
     "id": "ghanshyam",
+    "birth": [1971,4,16],
     "name": "Ghanshyam Kumar Harnathka",
     "branch": "prem",
     "role": "Father of Arjeet and Shruti",
@@ -187,6 +190,7 @@ window.PEOPLE = [
   },
   {
     "id": "minu",
+    "birth": [1978,10,5],
     "name": "Minu Harnathka",
     "branch": "prem",
     "role": "Wife of Ghanshyam",
@@ -210,6 +214,7 @@ window.PEOPLE = [
     "status": "family",
     "notes": "Arjeet supplied the family account and the latest confirmations incorporated in this archive.",
     "refs": [],
+    "otherParent": "minu",
     "parent": "ghanshyam"
   },
   {
@@ -223,6 +228,7 @@ window.PEOPLE = [
       "XISS · Shruti Harnathka placement profile",
       "Shruti Banka · LinkedIn"
     ],
+    "otherParent": "minu",
     "parent": "ghanshyam",
     "date": "23 in the XISS placement brochure · as-of date unstated",
     "aliases": "Shruti Harnathka · Shruti Banka"
@@ -346,6 +352,8 @@ window.PEOPLE = [
       "BikeJi",
       "2003 Alamnagar roll · Part 52, PDF p. 11"
     ],
+    "otherParent": "shant",
+    "adoptiveMother": true,
     "parent": "tara",
     "date": "40 in 2003 · born about 1962–63",
     "aliases": "Sushil Kumar Agarwal · सुशील कु अग्रवाल · Sushil Kumar Harnathaka"
@@ -647,12 +655,12 @@ window.PEOPLE = [
     "branch": "lakhi",
     "role": "Possible wife of Sandeep",
     "status": "open",
-    "notes": "An indexed affidavit notice and a Shakambhari event listing suggest the marriage. The original notice remains unchecked. The tree retains a separate Nitu, Bimal’s wife.",
+    "notes": "The Avenue Mail lists Nitu and Sandeep together as festival contributors. An indexed affidavit notice suggests marriage. The original notice remains unchecked. The tree retains a separate Nitu, Bimal’s wife.",
     "refs": [
       "indexed affidavit notice, p. 2",
-      "Shakambhari event"
+      "Shakambhari event", "The Avenue Mail · 14 Jan 2025, p. 5"
     ],
-    "spouse": "sandeep"
+    "possibleSpouse": "sandeep"
   },
   {
     "id": "tarun",
@@ -660,7 +668,7 @@ window.PEOPLE = [
     "branch": "lakhi",
     "role": "Son of Bal Chand",
     "status": "family",
-    "notes": "The family identifies Tarun as Bal Chand’s son. Evidence about the Jamshedpur showroom establishes the business name Tarun Auto Distributor. Tarun’s relationship remains family information.",
+    "notes": "The family confirms that Tarun is Bal Chand’s son and lives in Hyderabad. The Jamshedpur newspaper names the business Tarun Auto Distributor.",
     "refs": [
       "The Avenue Mail, 7 August 2024, p. 7"
     ],
@@ -804,5 +812,67 @@ window.PEOPLE = [
     "parent": "ramniwas",
     "date": "2003 records disagree · 21 in original PDF, 18 in indexed candidate",
     "aliases": "Shyam Kumar Harnayka · श्याम कुमार हरनायका"
-  }
+  },
+  {"id": "neelam", "name": "Neelam Bohra", "branch": "prem", "role": "Daughter of Prem Chand · Patna", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "prem"},
+  {"id": "krishna", "name": "Krishna Bohra", "branch": "prem", "role": "Child of Neelam", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "neelam"},
+  {"id": "nidhi", "name": "Nidhi Saraf", "branch": "prem", "role": "Child of Neelam", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "neelam"},
+  {"id": "surbhi", "name": "Surbhi Bohra", "branch": "prem", "role": "Child of Neelam", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "neelam"},
+  {"id": "usha", "name": "Usha Agarwal", "branch": "prem", "role": "Daughter of Prem Chand · Surat", "status": "family", "notes": "Arjeet named two children. The total and the spelling of Aibhai need checking.", "refs": [], "parent": "prem"},
+  {"id": "aibhai", "name": "Aibhai Agarwal", "branch": "prem", "role": "Child of Usha · spelling uncertain", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "usha", "aliases": "Aibhai Agrwal"},
+  {"id": "shubham", "name": "Shubham", "branch": "prem", "role": "Child of Usha", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "usha"},
+  {"id": "meera", "name": "Meera", "branch": "prem", "role": "Daughter of Prem Chand · Naugachia", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "prem", "aliases": "Nauchagia"},
+  {"id": "priyum", "name": "Priyum", "branch": "prem", "role": "Child of Meera", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "meera"},
+  {"id": "happy", "name": "Happy", "branch": "prem", "role": "Child of Meera", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "meera"},
+  {"id": "meera-third", "name": "Third child of Meera", "branch": "prem", "role": "Name unknown", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "meera"},
+  {"id": "uma", "name": "Uma", "branch": "prem", "role": "Daughter of Prem Chand · Supaul", "status": "family", "notes": "Arjeet mentioned CA or accounting work in this household. The person is unclear.", "refs": [], "parent": "prem", "date": "Deceased · year unknown"},
+  {"id": "anil", "name": "Anil", "branch": "prem", "role": "Child of Uma", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "uma"},
+  {"id": "sunil", "name": "Sunil", "branch": "prem", "role": "Child of Uma", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "uma"},
+  {"id": "madhuri", "name": "Madhuri Agarwal", "branch": "tara", "role": "Daughter of Tara Chand · Raxaul", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "tara", "aliases": "Madhuri Agarwkla Raxual"},
+  {"id": "prashant", "name": "Prashant Kumar Harnathka", "branch": "tara", "role": "Son of Sushil", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "sushil", "aliases": "Prashant Kumar Harnthka"},
+  {"id": "shalini", "name": "Shalini", "branch": "tara", "role": "Wife of Ankit", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "spouse": "ankit"},
+  {"id": "ankit-child", "name": "Child of Ankit and Shalini", "branch": "tara", "role": "Name unknown", "status": "family", "notes": "Reported by Arjeet Anand. No independent record located.", "refs": [], "parent": "ankit", "otherParent": "shalini"}
 ];
+
+// A documented name can still have an uncertain link to this particular parent.
+window.childLinkStatus = function childLinkStatus(person) {
+  if (person.status === 'open' || person.id === 'manish' || person.parent === 'sambhi') return 'open';
+  if (person.id === 'gokul' || person.id === 'balchand') return 'family';
+  return person.status;
+};
+
+// One primary descent per person. A spouse never becomes a child of their partner.
+window.familyRows = function familyRows(people, focusId) {
+  const find = id => people.find(p => p.id === id);
+  const focus = find(focusId);
+  const path = [];
+  for (let p = find(focus.spouse || focus.possibleSpouse) || focus; p; p = find(p.parent)) {
+    path.unshift(p);
+  }
+  const root = path[0];
+  const rows = [people.filter(p => p === root || p.id === root.familyBrother || p.familyBrother === root.id)];
+  for (const parent of path) {
+    const children = people.filter(child => child.parent === parent.id);
+    if (children.length) rows.push(children);
+  }
+  return rows.map((members, index) => members.map(person => {
+    const children = people.filter(child => child.parent === person.id);
+    return {
+      person,
+      partner: people.find(p => p.spouse === person.id || p.possibleSpouse === person.id),
+      count: children.length,
+      pending: children.filter(child => window.childLinkStatus(child) === 'open').length,
+      expanded: rows[index + 1]?.[0].parent === person.id
+    };
+  }));
+};
+
+window.ageAt = function ageAt(person, roll, today = new Date()) {
+  const year = today.getFullYear();
+  if (person.birth) {
+    const [birthYear, month, day] = person.birth;
+    const before = today.getMonth()+1 < month || (today.getMonth()+1 === month && today.getDate() < day);
+    return year - birthYear - Number(before);
+  }
+  if (!roll || ['nimisha','shyam'].includes(person.id)) return null;
+  return roll[4] + year - 2003;
+};

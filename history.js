@@ -55,8 +55,8 @@ window.HISTORY = {
     },
     {
       when: 'Before 1999',
-      title: 'Prem Chand’s death',
-      body: 'The family recalls that Prem Chand died before 1999 and was married to Patasi Devi. His birth and death dates remain open. Alamnagar Register II records him and Tara Chand as sons of Gokul Chand.',
+      title: 'Prem Chand · deceased before 1999',
+      body: 'The family remembers Prem Chand as deceased before 1999 and names Patasi Devi as his wife. His exact dates remain unknown. Alamnagar Register II records him and Tara Chand as sons of Gokul Chand.',
       refs: ['5/7457', '5/7458', '4/5941']
     },
     {
@@ -172,6 +172,17 @@ window.HISTORY = {
   ],
   questions: [
     {
+      id:'ganpat-link', title:'Was Ganpat Ram Gokul Chand’s father or grandfather?',
+      body:'The earlier family account names Ganpat Ram as Gokul’s father. Arjeet also suggested that Ganpat could be Gokul’s grandfather. The Alamnagar pages name Gokul as the father of Prem and Tara and give no name for Gokul’s own father. I searched OCR from all 189 pages of the 1912 Bhagalpur report and found no family match. Its Shah Alamnagar entry helps locate the older village khatians that could carry the missing names.',
+      refs:['5/7457','5/7458','4/5941','Bhagalpur settlement report · 1912 scan','Bhagalpur gazetteer · Alamnagar, printed p. 157'],
+      people:['ganpat','gokul','prem','tara']
+    },
+    {
+      id:'bhajan-lal', title:'Was Bhajan Lal the father of Ganpat Ram?',
+      body:'Arjeet suggested Bhajan Lal (भजन लाल). No link appeared in 17 saved Bihar land reports or the searchable text of Chapoli parts 138–141. In part 141, entry 172 names Mangla as Ganpat’s father. Part 140, entries 952–954 list Ganpat Ram as a father. Neither identifies our Ganpat Ram.',
+      refs:['Chapoli · Part 141, p. 5','Chapoli · Part 140, p. 24'], people:['ganpat']
+    },
+    {
       id: 'grandfather-sisters',
       title: 'Did Prem Chand and Tara Chand have sisters?',
       body: 'No sister’s name was confirmed in the records checked. The Alamnagar land register names Gokul Chand as the brothers’ father. The 2003 roll lists Shant Devi as Tara Chand’s wife. In Chapoli’s 2002 roll, part 138, entries 130 and 242 give Gokul Chand as the husband. Does anyone remember a sister’s given name, married surname or the town where she lived?',
@@ -189,9 +200,9 @@ window.HISTORY = {
     {
       id: 'harnath-ancestor',
       title: 'Was there an ancestor named Harnath?',
-      body: 'Some records shorten Harnathka to Harnath. A family book or older record naming an ancestor and their children could establish the connection.',
-      refs: ['ECI historical roll' ],
-      people: []
+      body: 'In 2002 Chapoli part 141, entry 172 lists Ganpat, 84, with father Mangla. Entry 173 lists Har Nath, 39, with father Ganpat. Har Nath was roughly Binod’s generation. The roll supplies no link between that household and Gokul Chand. An older, named genealogy would be needed to trace a Har Nath ancestor.',
+      refs: ['Chapoli · Part 141, p. 5','2003 Alamnagar roll · Part 52, PDF p. 11','Vidyalankar · 1938, pp. 266–267'],
+      people: ['ganpat','gokul']
     },
     {
       id: 'lakhi-branch',

@@ -1,4 +1,15 @@
 window.localArchives = {
+  "https://icvtestingold.nvli.in/system/files/nvli_pdfs/SR165.pdf": "assets/archives/bhagalpur-settlement-murphy-1912.pdf",
+  "https://landrevenue.rajasthan.gov.in/content/dam/landrevenue/revenuedepartment/pdf/Rules/land%20records%20rules%2C1957%20updated%202023.pdf": "assets/archives/rajasthan-land-records-rules.pdf",
+  "https://www.eci.gov.in/eci-backend/public/ER/s04/14%20Supaul/14%20Supaul/14%20Supaul_A112_A1120064.pdf": "assets/archives/supaul-2003-part64.pdf",
+  "https://www.eci.gov.in/eci-backend/public/ER/s04/21%20Bhagalpur/21%20Bhagalpur/21%20Bhagalpur_A151_A1510104.pdf": "assets/archives/naugachia-2003-part104.pdf",
+  "https://www.eci.gov.in/eci-backend/public/ER/s04/02%20East%20Champaran/02%20East%20Champaran/02%20East%20Champaran_A010_A0100109.pdf": "assets/archives/raxaul-2003-part109.pdf",
+  "https://epaper.rashtradoot.com/uploads/newspaper/1274526571RDJaipur-4jan23.pdf": "assets/archives/rashtradoot-20230104.pdf",
+  "https://www.eci.gov.in/sir/f3/S20/data/OLDSIRROLL/S20/34/S20_34_99.pdf": "assets/archives/s20_34_99.pdf",
+  "https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_142.pdf": "assets/archives/s27_48_142.pdf",
+  "https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_148.pdf": "assets/archives/s27_48_148.pdf",
+  "https://www.eci.gov.in/sir/f3/S27/data/OLDSIRROLL/S27/48/S27_48_220.pdf": "assets/archives/s27_48_220.pdf",
+
   "https://biharbhumi.bihar.gov.in/Biharbhumi/CitizenInfoDoc/BiharBhumi-Booklet-V1.1.pdf": "assets/archives/biharbhumi-booklet-v1-1.pdf",
   "https://cdn.s3waas.gov.in/s38eefcfdf5990e441f0fb6f3fad709e21/uploads/2018/05/2018051758.pdf": "assets/archives/2018051758.pdf",
   "https://censusindia.gov.in/nada/index.php/catalog/1036/download/3158/DH_2011_0805_PART_A_DCHB_JHUNJHUNUN.pdf": "assets/archives/dh_2011_0805_part_a_dchb_jhunjhunun.pdf",

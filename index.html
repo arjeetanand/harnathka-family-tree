@@ -72,25 +72,34 @@
 
     <section class="archive-page" id="family-tree" aria-labelledby="family-title">
       <div class="section-head">
-        <div><h2 id="family-title" data-hi="परिवार की वंशावली">Family tree</h2><p data-hi="शाखा चुनें या नाम खोजें। जानकारी के लिए नाम पर दबाएँ।">Choose a branch or search for a name. Select a person for their details.</p></div>
-        <div class="page-actions"><div class="guide-slot" data-guide="family-tree"></div><a class="button" href="#evidence" data-hi="रिश्तों के दस्तावेज़">Family records</a></div>
+        <div><h2 id="family-title" data-hi="परिवार की वंशावली">Family tree</h2><p data-hi="नाम दबाकर जानकारी देखें। अगली पीढ़ी के लिए बच्चों की संख्या दबाएँ।">Select a name for details or the number of children to follow a branch.</p></div>
+        <div class="page-actions"><div class="guide-slot" data-guide="family-tree"></div><a class="button" href="#evidence" data-hi="दस्तावेज़">Records</a><a class="button" href="#chapoli" data-hi="हरनाथका नाम">Surname</a><a class="button" href="#daughters-research" data-hi="बेटियों के दस्तावेज़">Daughters’ records</a></div>
       </div>
       <div class="tree-frame">
-        <div class="tree-main">
-          <div class="tree-tools">
-            <div class="segments" id="branches" role="group" aria-label="Family branches" data-hi-label="परिवार की शाखाएँ">
-              <button type="button" data-branch="prem" aria-pressed="true" data-hi="प्रेम चन्द">Prem Chand</button>
-              <button type="button" data-branch="tara" aria-pressed="false" data-hi="तारा चन्द">Tara Chand</button>
-              <button type="button" data-branch="lakhi" aria-pressed="false" data-hi="लखी राम">Lakhi Ram</button>
-            </div>
-            <label for="people-search" data-hi="किसी का नाम खोजें">Find a person</label>
-            <div class="finder"><span data-icon="search"></span><input id="people-search" type="search" placeholder="Name or alternate spelling" data-hi-placeholder="नाम या उसकी दूसरी वर्तनी"></div>
-            <p id="people-count" class="count" role="status"></p>
+        <div class="tree-tools">
+          <div class="segments" id="branches" role="group" aria-label="Family branches" data-hi-label="परिवार की शाखाएँ">
+            <button type="button" data-branch="prem" aria-pressed="true" data-hi="प्रेम चन्द">Prem Chand</button>
+            <button type="button" data-branch="tara" aria-pressed="false" data-hi="तारा चन्द">Tara Chand</button>
+            <button type="button" data-branch="lakhi" aria-pressed="false" data-hi="लखी राम">Lakhi Ram</button>
+            <button type="button" data-branch="khatu" aria-pressed="false" data-hi="खाटू · अलग परिवार">Khatu · separate tree</button>
           </div>
-          <div id="tree-list" class="tree-scroll" aria-label="Family members" data-hi-label="परिवार के सदस्य" tabindex="0"></div>
+          <label for="people-search" class="sr-only" data-hi="किसी का नाम खोजें">Find a person</label>
+          <div class="finder"><span data-icon="search"></span><input id="people-search" type="search" placeholder="Find a name or spelling" data-hi-placeholder="नाम या दूसरी वर्तनी खोजें"></div>
         </div>
-        <aside class="profile" id="profile" aria-label="Selected family member" data-hi-label="चुने हुए सदस्य की जानकारी"></aside>
+        <div id="tree-list" aria-label="Family members" data-hi-label="परिवार के सदस्य"></div>
+        <div class="tree-footer">
+          <p id="people-count" class="count" role="status"></p>
+          <a href="#jamshedpur" data-hi="जमशेदपुर की खोज">Jamshedpur records</a>
+        </div>
       </div>
+      <details id="name-matches" class="inline-details"></details>
+      <details class="inline-details" id="photo-sources">
+        <summary data-hi="परिवार की तस्वीरें · स्रोत और खोज">Family photos · sources checked</summary>
+        <div id="photo-results"></div>
+      </details>
+      <details id="daughters-research" class="inline-details"></details>
+      <details id="roll-coverage" class="inline-details"></details>
+      <details id="jamshedpur" class="inline-details"></details>
       <p class="reading-note"><a href="#open-questions" data-hi="बाकी सवाल देखें">See questions we’re still looking into</a></p>
     </section>
 
@@ -209,6 +218,11 @@
         <div class="guide-slot" data-guide="chapoli"></div>
       </div>
       <div class="section-links"><a href="#evidence" data-review-person="gokul" data-hi="गोकुल चन्द के दस्तावेज़">Gokul Chand’s records</a><a href="#vital-records" data-hi="जन्म और मृत्यु रजिस्टर">Birth and death registers</a><a href="#places" data-hi="गाँव का नक्शा">Village map</a></div>
+      <div class="section-links"><a href="#old-registers" data-hi="पुराना खतियान और शजरा नसब">Old khatiyan and Shajra Nasab</a><a href="#khatu" data-hi="खाटू की अलग वंशावली देखें">Compare the separate Khatu tree</a></div>
+      <details class="disclosure" id="old-registers">
+        <summary><span data-hi="पुराने अभिलेख · क्या मिला">Old registers · what the search found</span><span data-icon="chevron"></span></summary>
+        <div class="detail-pad land-notes" id="old-register-results"></div>
+      </details>
       <div class="land-notes" id="chapoli-facts"></div>
       <details class="disclosure">
         <summary><span data-hi="1951 की जनगणना · छापोली के मूल पन्ने">1951 census pages for Chapoli</span><span data-icon="chevron"></span></summary>
@@ -296,7 +310,7 @@
   </dialog>
   <dialog id="profile-dialog" aria-labelledby="mobile-profile-title">
     <div class="dialog-head"><h2 id="mobile-profile-title" data-hi="परिवार का सदस्य">Family member</h2><form method="dialog"><button class="icon-button" aria-label="Close profile" data-hi-label="जानकारी बंद करें" type="submit"><span data-icon="close"></span></button></form></div>
-    <div id="mobile-profile"></div>
+    <div id="profile"></div>
   </dialog>
   <noscript><p class="wrap">Turn on JavaScript to open the family tree, land papers, and language controls.</p></noscript>
 </body>
