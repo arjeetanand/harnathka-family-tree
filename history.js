@@ -2,7 +2,7 @@ window.HISTORY = {
   roots: [
     {
       title: 'Chapoli, Rajasthan',
-      body: 'The family identifies Chapoli as its ancestral village and says Prem Chand was born in Rajasthan. The Gazette of India gives Chapoli and Chhapoli as spellings of the same village in Udaipurwati. Ganpat Ram or his father may have moved to Bihar. The migration date and Prem’s exact birthplace remain open.',
+      body: 'The family identifies Chapoli as its ancestral village and says Prem Chand was born in Rajasthan. The Gazette of India gives Chapoli and Chhapoli as spellings of the same village in Udaipurwati. The family now recalls a route from Chapoli through Khuran to Alamnagar. Khuran’s spelling, location and the dates remain unverified.',
       refs: ['Gazette of India, p. 2940', '138', '139', '140', '141']
     },
     {
@@ -19,8 +19,8 @@ window.HISTORY = {
   timeline: [
     {
       when: 'Date unknown',
-      title: 'From Chapoli to Alamnagar',
-      body: 'Family memory places the move to Bihar in the generation of Ganpat Ram or his father. Gokul Chand is the earliest documented person in the direct line. Bihar Register II names him as father of Prem Chand and Tara Chand. The family’s Ganpat–Gokul link awaits a record.',
+      title: 'Chapoli → Khuran → Alamnagar',
+      body: 'The family reports this route. Khuran’s exact spelling and location, and the dates at each stop, have not been verified. Family memory places the move to Bihar in the generation of Ganpat Ram or his father. Gokul Chand is the earliest documented person in the direct line. Bihar Register II names him as father of Prem Chand and Tara Chand. The family’s Ganpat–Gokul link awaits a record.',
       refs: ['5/7457', '5/7458', '4/5941']
     },
     {
@@ -199,8 +199,8 @@ window.HISTORY = {
     },
     {
       id: 'harnath-ancestor',
-      title: 'Was there an ancestor named Harnath?',
-      body: 'In 2002 Chapoli part 141, entry 172 lists Ganpat, 84, with father Mangla. Entry 173 lists Har Nath, 39, with father Ganpat. Har Nath was roughly Binod’s generation. The roll supplies no link between that household and Gokul Chand. An older, named genealogy would be needed to trace a Har Nath ancestor.',
+      title: 'Which generation did Harnath Ji belong to?',
+      body: 'The family traces the surname Harnathka to Harnath Ji. In 2002 Chapoli part 141, entry 172 lists Ganpat, 84, with father Mangla. Entry 173 lists Har Nath, 39, with father Ganpat. Har Nath was roughly Binod’s generation. The roll supplies no link between that household and Gokul Chand. An older, named genealogy would be needed to trace a Har Nath ancestor.',
       refs: ['Chapoli · Part 141, p. 5','2003 Alamnagar roll · Part 52, PDF p. 11','Vidyalankar · 1938, pp. 266–267'],
       people: ['ganpat','gokul']
     },
@@ -213,8 +213,8 @@ window.HISTORY = {
     },
     {
       id: 'chapoli-migration',
-      title: 'Where did the family live in Chapoli, and when did they move?',
-      body: 'The family remembers Chapoli. An old address, rent receipt or family book could identify the house and help date the move to Bihar.',
+      title: 'Where were Chapoli and Khuran stops, and when did the family move?',
+      body: 'The family reports the route Chapoli → Khuran → Alamnagar. Khuran’s exact spelling and location are uncertain. An old address, rent receipt or family book could identify each stop and help date the move to Bihar.',
       refs: ['1951 Chapoli · Households, PDF p. 46' ],
       people: ['ganpat', 'gokul', 'prem']
     },

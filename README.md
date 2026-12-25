@@ -12,7 +12,7 @@ The main address is http://127.0.0.1:4002. Test instances use ./run.sh 5002 or .
 
 Choose English or हिन्दी in the header. The site remembers the choice in this browser. Each of the 11 sections has a short narration and a written transcript. The bundled MP3s use the Briefly Voice project’s local Kokoro af_heart narrator for English and Hindi. Hindi uses Kokoro’s Hindi pronunciation pipeline with the same speaker. Playback uses local files. Source links open the original documents, where the language and spellings are those of the source.
 
-In the [family tree](http://127.0.0.1:4002/#family-tree), select a name for the profile or the child count to follow a branch. Ganpat Ram and Rameshwar Lal appear together as brothers according to the family. Partners appear beside the person they married. Possible links are labelled. The [Khatu chart](http://127.0.0.1:4002/#khatu) stays separate. [Surname research](http://127.0.0.1:4002/#chapoli) includes Gokul Chand’s records and the limits of the Chapoli evidence.
+In the [family tree](http://127.0.0.1:4002/#family-tree), select a name for the profile or the child count to follow a branch. Family names display with Ji in English and जी in Hindi. Ganpat Ram and Rameshwar Lal appear together as brothers according to the family. The Dwarka Das and Kunj Bihari Lal branches, including their Tata descendants, are also family-reported. The Chapoli → Khuran → Alamnagar route is family memory; Khuran and its dates are unverified. Partners appear beside the person they married. Possible links are labelled. Use Main tree for the three brothers. Follow Sita Ram → Barjesh → Vatika. Hari and Lalak have a separate view until the intermediate parent and connection are known. The [Khatu chart](http://127.0.0.1:4002/#khatu) stays separate. [Surname research](http://127.0.0.1:4002/#chapoli) includes Gokul Chand’s records and the limits of the Chapoli evidence.
 
 The [Alamnagar roll index](http://127.0.0.1:4002/#roll-coverage) groups 2003 records by part and serial. The [Jamshedpur search](http://127.0.0.1:4002/#jamshedpur) lists the parts searched and links to three examples. Tree search separates public name matches with no established relationship (`#name-matches`). Child profiles link both parents only when identified. Manish Kumar remains listed under his documented 2003 voter entry.
 
@@ -46,7 +46,7 @@ Land shows the checked Register II entries first. Use the multiple-row filter fo
 
 ### Ages and family reports
 
-The tree marks Arjeet as “You”. Ages from family birth dates change on birthdays. Estimates project a 2003 roll age to the current year if living. Conflicting roll ages stay in profiles. The latest family account includes Prem Chand’s four daughters, Madhuri, Prashant and Shalini. Two unnamed children have placeholders. Bhajan Lal is a research question. Tatanagar name matches remain outside the tree until a family link is established.
+The tree marks Arjeet as “You”. Ages from family birth dates change on birthdays. Estimates project a 2003 roll age to the current year if living. Conflicting roll ages stay in profiles. The latest family account includes Prem Chand’s four daughters, Madhuri, Prashant and Shalini. Two unnamed children have placeholders. Bhajan Lal is a research question. The 2003 Jharkhand search index gives likely matches for Manoj and Anand as sons of Ram Niranjan; these remain family-reported profiles until the original pages are checked. A “Sureshn” household and an Anand Kumar Agarwal household stay unlinked.
 
 Open [Daughters’ records](http://127.0.0.1:4002/#daughters-research) for the searches in Patna, Surat, Naugachia, Supaul, Raxaul, Chapoli and Alamnagar. The Supaul voter page identifies a possible household for Uma. Its connection to Prem Chand awaits a record. The archive caches that Supaul PDF and one sample each from Naugachia and Raxaul in `assets/archives/`.
 
@@ -56,4 +56,6 @@ The ancestry page links the saved 1912 Bhagalpur settlement report and Rajasthan
 
 Open [Old registers](http://127.0.0.1:4002/#old-registers) for the cadastral notice, current survey searches and Chapoli village-file locator. [Family photos](http://127.0.0.1:4002/#photo-sources) links to the named portraits and records the photo search. Nipun’s profile links to LinkedIn and may require sign-in.
 
-The old-register notes link Bihar’s RS khatiyan search category and the 2021 notification placing Chapoli patwar mandal in Udaipurwati. The availability of the original Alamnagar register and the filled-in Chapoli inventory still awaits a record-room or catalogue check.
+The old-register notes record the signed-in Alamnagar 72/1 catalogue results and the original RS scan for khatas 999 and 1000, file `620_CRCD000726300350.pdf`, PDF pp. 214 and 216. The portal provides a viewer and a separate copy request. The filled-in Chapoli inventory and the name of Gokul’s own father remain unverified.
+
+The scan inventory records the seven viewer page counts and the limits of the catalogue name filters. The page counts include overlapping material. The saved Bhu Abhilekh manual explains the official page-range copy request on PDF p. 16.

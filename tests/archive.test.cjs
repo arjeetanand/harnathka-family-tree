@@ -44,6 +44,17 @@ test('every displayed reference and original roll locator resolves', () => {
   }
 });
 
+test('Usha’s child is Vaibhav in both language records', () => {
+  assert.equal(people.get('vaibhav').name,'Vaibhav Agarwal');
+  assert.equal(people.get('vaibhav').parent,'usha');
+  assert.equal(people.get('vaibhav').status,'family');
+  assert.equal(people.has('aibhai'),false);
+  assert.equal(sandbox.window.ARCHIVE_HINDI.people.vaibhav.name,'वैभव अग्रवाल');
+  const review = v.daughters.find(entry=>entry.id==='usha');
+  assert(review.people.includes('vaibhav'));
+  assert(!review.people.includes('aibhai'));
+});
+
 test('conflicting ages and new names stay visible without assuming aliases or household maternity', () => {
   assert.equal(v.roll.nimisha[4], 21);
   assert.match(people.get('nimisha').date, /37 in Manesar 2024/);
@@ -80,6 +91,24 @@ test('Chapoli namesakes have page links and stay separate from Gokul’s family'
   }
   assert(!v.roll.gokul && !people.get('gokul').date);
   assert.deepEqual([...PEOPLE].filter(person => person.parent === 'gokul').map(person => person.id), ['prem','tara']);
+});
+
+test('new sibling branches and the Chapoli–Khuran route stay family-reported', () => {
+  const children = id => Array.from(PEOPLE.filter(person => person.parent === id),person => person.id);
+  assert.deepEqual(children('dwarka'), ['sitaram-tata']);
+  assert.deepEqual(children('sitaram-tata'), ['suresh-tata','bajesh-tata','rajesh-tata']);
+  assert.deepEqual(children('kunj'), ['ram-niranjan']);
+  assert.deepEqual(children('ram-niranjan'), ['naresh-tata','manoj-tata','anand-tata']);
+  for (const id of ['dwarka','sitaram-tata','suresh-tata','bajesh-tata','rajesh-tata','kunj','ram-niranjan','naresh-tata','manoj-tata','anand-tata']) {
+    assert.equal(people.get(id).status,'family');
+    assert(sandbox.window.ARCHIVE_HINDI.people[id]?.name,id);
+  }
+  assert.equal(people.get('rajesh-tata').parent,'sitaram-tata');
+  assert.equal(people.get('rajesh').parent,'ramniwas');
+  assert.equal(people.get('suresh-tata').aliases,'Sureshn (reported spelling)');
+  const route = HISTORY.timeline.find(item => item.title === 'Chapoli → Khuran → Alamnagar');
+  assert(route && /not been verified/.test(route.body) && /Khuran/.test(route.body));
+  assert(sandbox.window.ARCHIVE_HINDI.history.timeline.some(item => item.title === 'छापोली → Khuran → आलमनगर'));
 });
 
 test('shared plots, separate lines and repeated amounts are distinct', () => {
@@ -179,7 +208,13 @@ test('unplaced names stay outside the lineage and tentative spouses are separate
     const refs = report ? report.refs : item.refs;
     assert(refs.length);
     checkRefs(refs);
-    assert(!PEOPLE.some(person => person.name === item.name));
+    const sameName = PEOPLE.filter(person => person.name === item.name);
+    if (item.name === 'Suresh Harnathka') {
+      assert.deepEqual(Array.from(sameName,person => person.id), ['suresh-tata']);
+      assert.equal(sameName[0].status,'family');
+      assert(sameName[0].refs.includes('Tatanagar committee · 2015'));
+      assert.equal(v.roll[sameName[0].id],undefined);
+    } else assert.equal(sameName.length,0);
   }
   for (const person of PEOPLE.filter(p => p.possibleSpouse)) {
     assert(people.has(person.possibleSpouse));
@@ -293,6 +328,35 @@ test('old register searches have exact source locators and bilingual labels', ()
   }
   assert(v.oldRegisters.find(entry => entry.id === 'bihar').refs.includes('CS 123 · reproduced list, p. 183'));
   assert(v.oldRegisters.find(entry => entry.id === 'rajasthan').refs.includes('Rajasthan land records · Form O-22, p. 136'));
+  const original = v.oldRegisters.find(entry => entry.id === 'rs-family');
+  assert.match(original.body, /620_CRCD000726300350\.pdf.*214.*999.*216.*1000/);
+  assert(original.people.includes('gokul'));
   assert.equal(v.portraits.nipun.signIn,true);
   assert.equal(v.portraits.nipun.image,undefined);
+});
+
+test('Tata descent preserves the missing generation and separate roots', () => {
+  assert.equal(people.get('vatika').parent,'bajesh-tata');
+  assert.equal(people.get('bajesh-tata').name,'Barjesh Harnathka');
+  const rows = sandbox.window.familyRows(PEOPLE,'lalak');
+  assert.deepEqual(Array.from(rows,row=>row[0].person.id),['hari','lalak-parent','lalak']);
+  assert.equal(people.get('lalak-parent').role,'Name unknown');
+  assert.equal(PEOPLE.filter(p=>p.parent==='ganpat').length,3);
+});
+test('Jharkhand roll leads support the Ram Niranjan branch without adding namesakes', () => {
+  const claims = v.claims;
+  for (const id of ['manoj-tata','anand-tata','suresh-tata','rajesh-tata','bajesh-tata']) {
+    assert(claims[id]?.length, id);
+    checkRefs(claims[id].flatMap(([, , refs]) => refs));
+    assert(sandbox.window.ARCHIVE_HINDI.claims[id]?.length, id);
+  }
+  assert.match(claims['manoj-tata'][0][1], /part 133.*serial 237/);
+  assert.match(claims['anand-tata'][0][1], /serial 238/);
+  assert.match(claims['suresh-tata'][0][1], /सूर्शन/);
+  assert.equal(people.get('manoj-tata').parent,'ram-niranjan');
+  assert.equal(people.get('anand-tata').parent,'ram-niranjan');
+  assert.equal(PEOPLE.filter(person=>person.parent==='suresh-tata').length,0);
+  assert.equal(PEOPLE.filter(person=>person.parent==='rajesh-tata').length,0);
+  assert.equal(PEOPLE.filter(person=>person.parent==='bajesh-tata').map(person=>person.id).join(','),'vatika');
+  assert(v.nameMatches.some(entry=>entry.name.includes('son of “Sureshn”')));
 });
